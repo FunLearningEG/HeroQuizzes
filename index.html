@@ -394,45 +394,51 @@
   <script>
     const CURRICULUM_STRUCTURE = [
       {
+        slug: "kg",
         stage: "المرحلة التمهيدية",
         description: "أنشطة وتدريبات تأسيسية مبسطة لمرحلة رياض الأطفال KG1 و KG2.",
-        grades: ["KG1", "KG2"]
-      },
-      {
-        stage: "المرحلة الابتدائية",
-        description: "اختبارات تفاعلية ومراجعات شاملة من الصف الأول حتى الصف السادس الابتدائي.",
         grades: [
-          "الصف الأول الابتدائي",
-          "الصف الثاني الابتدائي",
-          "الصف الثالث الابتدائي",
-          "الصف الرابع الابتدائي",
-          "الصف الخامس الابتدائي",
-          "الصف السادس الابتدائي"
+          { slug: "kg1", name: "KG1" },
+          { slug: "kg2", name: "KG2" }
         ]
       },
       {
+        slug: "primary",
+        stage: "المرحلة الابتدائية",
+        description: "اختبارات تفاعلية ومراجعات شاملة من الصف الأول حتى الصف السادس الابتدائي.",
+        grades: [
+          { slug: "grade-1", name: "الصف الأول الابتدائي" },
+          { slug: "grade-2", name: "الصف الثاني الابتدائي" },
+          { slug: "grade-3", name: "الصف الثالث الابتدائي" },
+          { slug: "grade-4", name: "الصف الرابع الابتدائي" },
+          { slug: "grade-5", name: "الصف الخامس الابتدائي" },
+          { slug: "grade-6", name: "الصف السادس الابتدائي" }
+        ]
+      },
+      {
+        slug: "prep",
         stage: "المرحلة الإعدادية",
         description: "اختبارات وتدريبات متدرجة من الصف الأول حتى الصف الثالث الإعدادي.",
         grades: [
-          "الصف الأول الإعدادي",
-          "الصف الثاني الإعدادي",
-          "الصف الثالث الإعدادي"
+          { slug: "grade-1", name: "الصف الأول الإعدادي" },
+          { slug: "grade-2", name: "الصف الثاني الإعدادي" },
+          { slug: "grade-3", name: "الصف الثالث الإعدادي" }
         ]
       }
     ];
 
     const ORDERED_SUBJECTS = [
-      "اللغة العربية",
-      "التربية الدينية الإسلامية",
-      "الدراسات الاجتماعية",
-      "الرياضة",
-      "العلوم",
-      "تكنولوجيا المعلومات والاتصالات",
-      "English",
-      "English \"Connect Plus\"",
-      "Math",
-      "Science",
-      "ICT"
+      { slug: "arabic", name: "اللغة العربية" },
+      { slug: "religion", name: "التربية الدينية الإسلامية" },
+      { slug: "social-studies", name: "الدراسات الاجتماعية" },
+      { slug: "math-ar", name: "الرياضة" },
+      { slug: "science-ar", name: "العلوم" },
+      { slug: "ict-ar", name: "تكنولوجيا المعلومات والاتصالات" },
+      { slug: "english", name: "English" },
+      { slug: "connect-plus", name: "English \"Connect Plus\"" },
+      { slug: "math", name: "Math" },
+      { slug: "science", name: "Science" },
+      { slug: "ict", name: "ICT" }
     ];
 
     const DEFAULT_STAGE = "المرحلة الابتدائية";
@@ -450,7 +456,7 @@
     let selectedSubject = null;
     let selectedUnit = "الكل";
     let searchTerm = "";
-    let isHandlingPopState = false;
+    let isSyncingFromUrl = false;
 
     const heroTitleEl = document.getElementById("hero-title");
     const heroSubtitleEl = document.getElementById("hero-subtitle");
@@ -489,46 +495,123 @@
         .toLowerCase();
     }
 
-    function syncHistoryState(replace = false) {
-      if (isHandlingPopState) return;
-      try {
-        const state = {
-          stage: selectedStage,
-          grade: selectedGrade,
-          subject: selectedSubject
-        };
-        const currentState = history.state;
-        const isSame =
-          currentState &&
-          currentState.stage === state.stage &&
-          currentState.grade === state.grade &&
-          currentState.subject === state.subject;
+    function slugifyFallback(text) {
+      return encodeURIComponent(String(text || "").trim());
+    }
 
-        if (replace) {
-          history.replaceState(state, "", "");
-        } else if (!isSame) {
-          history.pushState(state, "", "");
+    function getStageSlug(stageName) {
+      const found = CURRICULUM_STRUCTURE.find((s) => normalizeKey(s.stage) === normalizeKey(stageName));
+      return found ? found.slug : slugifyFallback(stageName);
+    }
+
+    function getStageNameFromSlug(slug) {
+      const clean = decodeURIComponent(String(slug || "").trim());
+      const found = CURRICULUM_STRUCTURE.find(
+        (s) => s.slug.toLowerCase() === clean.toLowerCase() || normalizeKey(s.stage) === normalizeKey(clean)
+      );
+      return found ? found.stage : clean;
+    }
+
+    function getGradeSlug(stageName, gradeName) {
+      const stageObj = CURRICULUM_STRUCTURE.find((s) => normalizeKey(s.stage) === normalizeKey(stageName));
+      if (stageObj) {
+        const found = stageObj.grades.find((g) => normalizeKey(g.name) === normalizeKey(gradeName));
+        if (found) return found.slug;
+      }
+      return slugifyFallback(gradeName);
+    }
+
+    function getGradeNameFromSlug(stageName, slug) {
+      const clean = decodeURIComponent(String(slug || "").trim());
+      const stageObj = CURRICULUM_STRUCTURE.find((s) => normalizeKey(s.stage) === normalizeKey(stageName));
+      if (stageObj) {
+        const found = stageObj.grades.find(
+          (g) => g.slug.toLowerCase() === clean.toLowerCase() || normalizeKey(g.name) === normalizeKey(clean)
+        );
+        if (found) return found.name;
+      }
+      return clean;
+    }
+
+    function getSubjectSlug(subjectName) {
+      const found = ORDERED_SUBJECTS.find((s) => normalizeKey(s.name) === normalizeKey(subjectName));
+      return found ? found.slug : slugifyFallback(subjectName);
+    }
+
+    function getSubjectNameFromSlug(slug) {
+      const clean = decodeURIComponent(String(slug || "").trim());
+      const found = ORDERED_SUBJECTS.find(
+        (s) => s.slug.toLowerCase() === clean.toLowerCase() || normalizeKey(s.name) === normalizeKey(clean)
+      );
+      return found ? found.name : clean;
+    }
+
+    function buildRouteHash() {
+      if (!selectedStage) return "";
+      const parts = [getStageSlug(selectedStage)];
+      if (selectedGrade) {
+        parts.push(getGradeSlug(selectedStage, selectedGrade));
+      }
+      if (selectedSubject) {
+        parts.push(getSubjectSlug(selectedSubject));
+      }
+      return `#${parts.join("/")}`;
+    }
+
+    function updateUrlAndTitle(replace = false) {
+      const baseTitle = "منصة الاختبارات التفاعلية";
+      if (!selectedStage) {
+        document.title = baseTitle;
+      } else if (!selectedGrade) {
+        document.title = `${selectedStage} | ${baseTitle}`;
+      } else if (!selectedSubject) {
+        document.title = `${selectedGrade} — ${selectedStage} | ${baseTitle}`;
+      } else {
+        document.title = `${selectedSubject} — ${selectedGrade} | ${baseTitle}`;
+      }
+
+      if (isSyncingFromUrl) return;
+
+      const targetHash = buildRouteHash();
+      const baseUrl = window.location.pathname + window.location.search;
+      const targetUrl = targetHash ? `${baseUrl}${targetHash}` : baseUrl;
+
+      try {
+        if (window.location.hash !== targetHash) {
+          if (replace) {
+            history.replaceState(null, "", targetUrl);
+          } else {
+            history.pushState(null, "", targetUrl);
+          }
         }
       } catch (e) {
-        // تجاهل القيود في حال الفتح المباشر عبر file://
+        if (window.location.hash !== targetHash) {
+          window.location.hash = targetHash;
+        }
       }
     }
 
     function getStagesList() {
-      const structure = CURRICULUM_STRUCTURE.map((s) => ({ ...s, grades: [...s.grades] }));
+      const structure = CURRICULUM_STRUCTURE.map((s) => ({
+        slug: s.slug,
+        stage: s.stage,
+        description: s.description,
+        grades: s.grades.map((g) => ({ ...g }))
+      }));
 
       lessons.forEach((item) => {
         const stageFound = structure.find((s) => normalizeKey(s.stage) === normalizeKey(item.stage));
         if (!stageFound && item.stage) {
           structure.push({
+            slug: slugifyFallback(item.stage),
             stage: item.stage,
             description: "اختبارات تفاعلية ومراجعات شاملة لهذه المرحلة.",
-            grades: item.grade ? [item.grade] : []
+            grades: item.grade ? [{ slug: slugifyFallback(item.grade), name: item.grade }] : []
           });
         } else if (stageFound && item.grade) {
-          const gradeExists = stageFound.grades.some((g) => normalizeKey(g) === normalizeKey(item.grade));
+          const gradeExists = stageFound.grades.some((g) => normalizeKey(g.name) === normalizeKey(item.grade));
           if (!gradeExists) {
-            stageFound.grades.push(item.grade);
+            stageFound.grades.push({ slug: slugifyFallback(item.grade), name: item.grade });
           }
         }
       });
@@ -541,7 +624,7 @@
           order: idx + 1,
           name: cfg.stage,
           description: cfg.description,
-          grades: cfg.grades,
+          grades: cfg.grades.map((g) => g.name),
           items,
           subjectsCount: activeSubjects.size,
           questionsCount
@@ -587,7 +670,7 @@
         grouped.get(key).push(item);
       });
 
-      const orderedNames = [...ORDERED_SUBJECTS];
+      const orderedNames = ORDERED_SUBJECTS.map((s) => s.name);
       gradeItems.forEach((item) => {
         const rawName = String(item.subject || "").trim();
         if (!rawName) return;
@@ -678,7 +761,7 @@
       }
     }
 
-    function renderStagesView(pushHistory = true) {
+    function renderStagesView(updateHistory = true) {
       selectedStage = null;
       selectedGrade = null;
       selectedSubject = null;
@@ -725,10 +808,10 @@
         stagesGridEl.appendChild(card);
       });
 
-      if (pushHistory) syncHistoryState(false);
+      if (updateHistory) updateUrlAndTitle(false);
     }
 
-    function openStage(stageName, pushHistory = true) {
+    function openStage(stageName, updateHistory = true) {
       selectedStage = stageName;
       selectedGrade = null;
       selectedSubject = null;
@@ -781,10 +864,10 @@
         gradesGridEl.appendChild(card);
       });
 
-      if (pushHistory) syncHistoryState(false);
+      if (updateHistory) updateUrlAndTitle(false);
     }
 
-    function openGrade(gradeName, pushHistory = true) {
+    function openGrade(gradeName, updateHistory = true) {
       selectedGrade = gradeName;
       selectedSubject = null;
       selectedUnit = "الكل";
@@ -836,10 +919,10 @@
         subjectsGridEl.appendChild(card);
       });
 
-      if (pushHistory) syncHistoryState(false);
+      if (updateHistory) updateUrlAndTitle(false);
     }
 
-    function openSubject(subjectName, pushHistory = true) {
+    function openSubject(subjectName, updateHistory = true) {
       selectedSubject = subjectName;
       selectedUnit = "الكل";
       searchTerm = "";
@@ -861,7 +944,7 @@
       renderUnitFilters();
       renderCards();
 
-      if (pushHistory) syncHistoryState(false);
+      if (updateHistory) updateUrlAndTitle(false);
     }
 
     function renderUnitFilters() {
@@ -938,25 +1021,39 @@
       });
     }
 
-    window.addEventListener("popstate", (event) => {
-      isHandlingPopState = true;
-      const st = event.state;
+    function applyRouteFromUrl() {
+      isSyncingFromUrl = true;
+      const rawHash = window.location.hash.replace(/^#\/?/, "").trim();
+      const segments = rawHash ? rawHash.split("/").filter(Boolean) : [];
 
-      if (!st || !st.stage) {
+      if (segments.length === 0) {
         renderStagesView(false);
-      } else if (!st.grade) {
-        openStage(st.stage, false);
-      } else if (!st.subject) {
-        selectedStage = st.stage;
-        openGrade(st.grade, false);
+        updateUrlAndTitle(true);
+      } else if (segments.length === 1) {
+        const stageName = getStageNameFromSlug(segments[0]);
+        openStage(stageName, false);
+        updateUrlAndTitle(true);
+      } else if (segments.length === 2) {
+        const stageName = getStageNameFromSlug(segments[0]);
+        const gradeName = getGradeNameFromSlug(stageName, segments[1]);
+        selectedStage = stageName;
+        openGrade(gradeName, false);
+        updateUrlAndTitle(true);
       } else {
-        selectedStage = st.stage;
-        selectedGrade = st.grade;
-        openSubject(st.subject, false);
+        const stageName = getStageNameFromSlug(segments[0]);
+        const gradeName = getGradeNameFromSlug(stageName, segments[1]);
+        const subjectName = getSubjectNameFromSlug(segments[2]);
+        selectedStage = stageName;
+        selectedGrade = gradeName;
+        openSubject(subjectName, false);
+        updateUrlAndTitle(true);
       }
 
-      isHandlingPopState = false;
-    });
+      isSyncingFromUrl = false;
+    }
+
+    window.addEventListener("popstate", applyRouteFromUrl);
+    window.addEventListener("hashchange", applyRouteFromUrl);
 
     backToStagesBtnEl.addEventListener("click", () => renderStagesView(true));
     backToGradesBtnEl.addEventListener("click", () => {
@@ -981,8 +1078,7 @@
       renderCards();
     });
 
-    renderStagesView(false);
-    syncHistoryState(true);
+    applyRouteFromUrl();
   </script>
 </body>
 </html>
