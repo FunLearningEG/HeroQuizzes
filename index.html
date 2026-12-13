@@ -76,7 +76,13 @@
       font-size: 0.98rem;
     }
 
-    .btn-switch-subject {
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-nav {
       font-family: inherit;
       font-size: 0.9rem;
       font-weight: 700;
@@ -84,13 +90,13 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border-soft);
       border-radius: 11px;
-      padding: 8px 16px;
+      padding: 8px 15px;
       cursor: pointer;
       display: none;
       transition: background 0.18s, border-color 0.18s;
     }
 
-    .btn-switch-subject:hover {
+    .btn-nav:hover {
       background: var(--bg-hover);
       border-color: rgba(125, 211, 252, 0.35);
     }
@@ -128,13 +134,16 @@
       color: var(--text-main);
     }
 
-    .subjects-grid {
+    .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 16px;
     }
 
-    .subject-card {
+    .stage-card,
+    .grade-card,
+    .subject-card,
+    .lesson-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 18px;
@@ -146,24 +155,28 @@
       transition: transform 0.15s ease, border-color 0.18s ease;
     }
 
-    .subject-card:hover {
+    .stage-card:hover,
+    .grade-card:hover,
+    .subject-card:hover,
+    .lesson-card:hover {
       transform: translateY(-2px);
       border-color: rgba(110, 231, 183, 0.35);
     }
 
-    .subject-num {
-      font-size: 0.78rem;
+    .badge,
+    .card-tag {
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--badge-text);
       background: var(--badge-bg);
       border: 1px solid var(--badge-border);
-      padding: 2px 10px;
+      padding: 3px 12px;
       border-radius: 999px;
       display: inline-block;
       margin-bottom: 8px;
     }
 
-    .subject-meta {
+    .card-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -173,28 +186,37 @@
       font-weight: 700;
     }
 
-    .subject-meta span {
+    .card-meta span {
       background: var(--bg-elevated);
       border: 1px solid var(--border-soft);
       padding: 3px 10px;
       border-radius: 999px;
     }
 
-    .subject-card h2 {
+    .stage-card h2,
+    .grade-card h2,
+    .subject-card h2,
+    .lesson-card h2 {
       font-size: 1.2rem;
       font-weight: 800;
       margin-bottom: 6px;
     }
 
-    .subject-card p {
+    .stage-card p,
+    .grade-card p,
+    .subject-card p,
+    .lesson-card p {
       color: var(--text-muted);
       font-size: 0.9rem;
     }
 
-    .btn-open-subject {
+    .btn-primary,
+    .start-link {
       width: 100%;
+      display: block;
       font-family: inherit;
       text-align: center;
+      text-decoration: none;
       font-weight: 700;
       font-size: 0.96rem;
       color: #f8fafc;
@@ -206,11 +228,14 @@
       transition: filter 0.15s ease, transform 0.15s ease;
     }
 
-    .btn-open-subject:hover {
+    .btn-primary:hover,
+    .start-link:hover {
       filter: brightness(1.08);
       transform: translateY(-1px);
     }
 
+    #grades-view,
+    #subjects-view,
     #subject-view {
       display: none;
     }
@@ -271,29 +296,6 @@
       border-color: var(--accent-sage);
     }
 
-    .lessons-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 16px;
-    }
-
-    .lesson-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.15s ease, border-color 0.18s ease;
-    }
-
-    .lesson-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(110, 231, 183, 0.35);
-    }
-
     .card-top {
       display: flex;
       align-items: center;
@@ -302,50 +304,14 @@
       margin-bottom: 10px;
     }
 
-    .badge {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      border: 1px solid var(--badge-border);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
+    .card-top .badge {
+      margin-bottom: 0;
     }
 
     .q-count {
       font-size: 0.82rem;
       color: var(--accent-sky);
       font-weight: 700;
-    }
-
-    .lesson-card h2 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .lesson-card p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .start-link {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: #f8fafc;
-      background: var(--cta-gradient);
-      border: 1px solid var(--cta-border);
-      padding: 10px 16px;
-      border-radius: 12px;
-      transition: filter 0.15s ease, transform 0.15s ease;
-    }
-
-    .start-link:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
     }
 
     .empty-state {
@@ -365,14 +331,18 @@
     <section class="hero">
       <div class="hero-top">
         <h1 id="hero-title">منصة الاختبارات التفاعلية</h1>
-        <button type="button" class="btn-switch-subject" id="switch-subject-btn">← جميع المواد</button>
+        <div class="nav-actions">
+          <button type="button" class="btn-nav" id="back-to-stages-btn">← المراحل التعليمية</button>
+          <button type="button" class="btn-nav" id="back-to-grades-btn">← صفوف المرحلة</button>
+          <button type="button" class="btn-nav" id="back-to-subjects-btn">← مواد الصف</button>
+        </div>
       </div>
-      <p id="hero-subtitle">اختر المادة الدراسية أولاً لعرض وحداتها ودروسها وتقييماتها التفاعلية.</p>
+      <p id="hero-subtitle">اختر المرحلة التعليمية أولاً لاستعراض الصفوف والمواد والاختبارات المتاحة بها.</p>
 
       <div class="stats-row">
         <div class="stat-box">
           <div class="stat-value" id="stat-primary-val">0</div>
-          <div class="stat-label" id="stat-primary-label">إجمالي المواد</div>
+          <div class="stat-label" id="stat-primary-label">إجمالي المراحل</div>
         </div>
         <div class="stat-box">
           <div class="stat-value" id="stat-secondary-val">0</div>
@@ -385,13 +355,25 @@
       </div>
     </section>
 
-    <!-- شاشة اختيار المواد بنفس الترتيب المطلوب -->
-    <section id="subjects-view">
-      <h2 class="section-title">المواد الدراسية</h2>
-      <div class="subjects-grid" id="subjects-grid"></div>
+    <!-- 1. شاشة اختيار المرحلة التعليمية -->
+    <section id="stages-view">
+      <h2 class="section-title">المراحل التعليمية</h2>
+      <div class="cards-grid" id="stages-grid"></div>
     </section>
 
-    <!-- شاشة دروس وتقييمات المادة المختارة -->
+    <!-- 2. شاشة اختيار الصف الدراسي داخل المرحلة -->
+    <section id="grades-view">
+      <h2 class="section-title" id="grades-section-title">الصفوف الدراسية</h2>
+      <div class="cards-grid" id="grades-grid"></div>
+    </section>
+
+    <!-- 3. شاشة اختيار مواد الصف -->
+    <section id="subjects-view">
+      <h2 class="section-title" id="subjects-section-title">المواد الدراسية</h2>
+      <div class="cards-grid" id="subjects-grid"></div>
+    </section>
+
+    <!-- 4. شاشة دروس وتقييمات المادة المختارة -->
     <section id="subject-view">
       <div class="toolbar">
         <div class="filters" id="unit-filters"></div>
@@ -403,13 +385,42 @@
         />
       </div>
 
-      <div class="lessons-grid" id="lessons-grid"></div>
+      <div class="cards-grid" id="lessons-grid"></div>
       <div class="empty-state" id="lessons-empty">لا توجد اختبارات مضافة لهذه المادة أو مطابقة للبحث حالياً.</div>
     </section>
   </div>
 
   <script src="lessons.js"></script>
   <script>
+    const CURRICULUM_STRUCTURE = [
+      {
+        stage: "المرحلة التمهيدية",
+        description: "أنشطة وتدريبات تأسيسية مبسطة لمرحلة رياض الأطفال KG1 و KG2.",
+        grades: ["KG1", "KG2"]
+      },
+      {
+        stage: "المرحلة الابتدائية",
+        description: "اختبارات تفاعلية ومراجعات شاملة من الصف الأول حتى الصف السادس الابتدائي.",
+        grades: [
+          "الصف الأول الابتدائي",
+          "الصف الثاني الابتدائي",
+          "الصف الثالث الابتدائي",
+          "الصف الرابع الابتدائي",
+          "الصف الخامس الابتدائي",
+          "الصف السادس الابتدائي"
+        ]
+      },
+      {
+        stage: "المرحلة الإعدادية",
+        description: "اختبارات وتدريبات متدرجة من الصف الأول حتى الصف الثالث الإعدادي.",
+        grades: [
+          "الصف الأول الإعدادي",
+          "الصف الثاني الإعدادي",
+          "الصف الثالث الإعدادي"
+        ]
+      }
+    ];
+
     const ORDERED_SUBJECTS = [
       "اللغة العربية",
       "التربية الدينية الإسلامية",
@@ -424,14 +435,27 @@
       "ICT"
     ];
 
-    const lessons = Array.isArray(window.QUIZ_LESSONS) ? window.QUIZ_LESSONS : [];
+    const DEFAULT_STAGE = "المرحلة الابتدائية";
+    const DEFAULT_GRADE = "الصف الخامس الابتدائي";
+
+    const rawLessons = Array.isArray(window.QUIZ_LESSONS) ? window.QUIZ_LESSONS : [];
+    const lessons = rawLessons.map((item) => ({
+      ...item,
+      stage: String(item.stage || DEFAULT_STAGE).trim(),
+      grade: String(item.grade || DEFAULT_GRADE).trim()
+    }));
+
+    let selectedStage = null;
+    let selectedGrade = null;
     let selectedSubject = null;
     let selectedUnit = "الكل";
     let searchTerm = "";
 
     const heroTitleEl = document.getElementById("hero-title");
     const heroSubtitleEl = document.getElementById("hero-subtitle");
-    const switchSubjectBtnEl = document.getElementById("switch-subject-btn");
+    const backToStagesBtnEl = document.getElementById("back-to-stages-btn");
+    const backToGradesBtnEl = document.getElementById("back-to-grades-btn");
+    const backToSubjectsBtnEl = document.getElementById("back-to-subjects-btn");
 
     const statPrimaryValEl = document.getElementById("stat-primary-val");
     const statPrimaryLabelEl = document.getElementById("stat-primary-label");
@@ -439,7 +463,15 @@
     const statSecondaryLabelEl = document.getElementById("stat-secondary-label");
     const statQuestionsValEl = document.getElementById("stat-questions-val");
 
+    const stagesViewEl = document.getElementById("stages-view");
+    const stagesGridEl = document.getElementById("stages-grid");
+
+    const gradesViewEl = document.getElementById("grades-view");
+    const gradesSectionTitleEl = document.getElementById("grades-section-title");
+    const gradesGridEl = document.getElementById("grades-grid");
+
     const subjectsViewEl = document.getElementById("subjects-view");
+    const subjectsSectionTitleEl = document.getElementById("subjects-section-title");
     const subjectsGridEl = document.getElementById("subjects-grid");
 
     const subjectViewEl = document.getElementById("subject-view");
@@ -448,7 +480,7 @@
     const filtersEl = document.getElementById("unit-filters");
     const searchEl = document.getElementById("search-input");
 
-    function normalizeSubjectKey(name) {
+    function normalizeKey(name) {
       return String(name || "")
         .replace(/[“”"]/g, "")
         .replace(/\s+/g, " ")
@@ -456,28 +488,73 @@
         .toLowerCase();
     }
 
-    function getUnitSortOrder(unitName, subjectName) {
-      const normalized = String(unitName || "").trim();
-      if (normalized === "الكل") return -100;
-
-      if (normalizeSubjectKey(subjectName) === "science") {
-        const chapterMatch = normalized.match(/^chapter\s+(\d+)/i);
-        if (chapterMatch) {
-          return Number(chapterMatch[1]);
-        }
-        if (/inquiry/i.test(normalized)) {
-          return 999;
-        }
-      }
-
-      return 500;
-    }
-
-    function getSubjectsList() {
-      const grouped = new Map();
+    function getStagesList() {
+      const structure = CURRICULUM_STRUCTURE.map((s) => ({ ...s, grades: [...s.grades] }));
 
       lessons.forEach((item) => {
-        const key = normalizeSubjectKey(item.subject);
+        const stageFound = structure.find((s) => normalizeKey(s.stage) === normalizeKey(item.stage));
+        if (!stageFound && item.stage) {
+          structure.push({
+            stage: item.stage,
+            description: "اختبارات تفاعلية ومراجعات شاملة لهذه المرحلة.",
+            grades: item.grade ? [item.grade] : []
+          });
+        } else if (stageFound && item.grade) {
+          const gradeExists = stageFound.grades.some((g) => normalizeKey(g) === normalizeKey(item.grade));
+          if (!gradeExists) {
+            stageFound.grades.push(item.grade);
+          }
+        }
+      });
+
+      return structure.map((cfg, idx) => {
+        const items = lessons.filter((item) => normalizeKey(item.stage) === normalizeKey(cfg.stage));
+        const activeSubjects = new Set(items.map((item) => normalizeKey(item.subject)).filter(Boolean));
+        const questionsCount = items.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
+        return {
+          order: idx + 1,
+          name: cfg.stage,
+          description: cfg.description,
+          grades: cfg.grades,
+          items,
+          subjectsCount: activeSubjects.size,
+          questionsCount
+        };
+      });
+    }
+
+    function getGradesListForStage(stageName) {
+      const stageObj = getStagesList().find((s) => normalizeKey(s.name) === normalizeKey(stageName));
+      const grades = stageObj ? stageObj.grades : [];
+
+      return grades.map((gradeName, idx) => {
+        const items = lessons.filter(
+          (item) =>
+            normalizeKey(item.stage) === normalizeKey(stageName) &&
+            normalizeKey(item.grade) === normalizeKey(gradeName)
+        );
+        const activeSubjects = new Set(items.map((item) => normalizeKey(item.subject)).filter(Boolean));
+        const questionsCount = items.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
+        return {
+          order: idx + 1,
+          name: gradeName,
+          items,
+          subjectsCount: activeSubjects.size,
+          questionsCount
+        };
+      });
+    }
+
+    function getSubjectsListForGrade(stageName, gradeName) {
+      const gradeItems = lessons.filter(
+        (item) =>
+          normalizeKey(item.stage) === normalizeKey(stageName) &&
+          normalizeKey(item.grade) === normalizeKey(gradeName)
+      );
+      const grouped = new Map();
+
+      gradeItems.forEach((item) => {
+        const key = normalizeKey(item.subject);
         if (!grouped.has(key)) {
           grouped.set(key, []);
         }
@@ -485,17 +562,17 @@
       });
 
       const orderedNames = [...ORDERED_SUBJECTS];
-      lessons.forEach((item) => {
+      gradeItems.forEach((item) => {
         const rawName = String(item.subject || "").trim();
         if (!rawName) return;
-        const exists = orderedNames.some((n) => normalizeSubjectKey(n) === normalizeSubjectKey(rawName));
+        const exists = orderedNames.some((n) => normalizeKey(n) === normalizeKey(rawName));
         if (!exists) {
           orderedNames.push(rawName);
         }
       });
 
       return orderedNames.map((name, idx) => {
-        const items = grouped.get(normalizeSubjectKey(name)) || [];
+        const items = grouped.get(normalizeKey(name)) || [];
         const units = new Set(items.map((item) => item.unit).filter(Boolean));
         const questionsCount = items.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
         return {
@@ -508,44 +585,198 @@
       });
     }
 
+    function getUnitSortOrder(unitName, subjectName) {
+      const normalized = String(unitName || "").trim();
+      if (normalized === "الكل") return -100;
+
+      if (normalizeKey(subjectName) === "science") {
+        const chapterMatch = normalized.match(/^chapter\s+(\d+)/i);
+        if (chapterMatch) {
+          return Number(chapterMatch[1]);
+        }
+        if (/inquiry/i.test(normalized)) {
+          return 999;
+        }
+      }
+
+      return 500;
+    }
+
     function renderStats() {
-      if (!selectedSubject) {
-        const subjects = getSubjectsList();
+      if (!selectedStage) {
+        const stages = getStagesList();
         const totalQuestions = lessons.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
-        statPrimaryValEl.textContent = subjects.length;
-        statPrimaryLabelEl.textContent = "إجمالي المواد";
+        statPrimaryValEl.textContent = stages.length;
+        statPrimaryLabelEl.textContent = "إجمالي المراحل";
         statSecondaryValEl.textContent = lessons.length;
         statSecondaryLabelEl.textContent = "إجمالي الاختبارات المتاحة";
         statQuestionsValEl.textContent = totalQuestions;
+      } else if (!selectedGrade) {
+        const stageGrades = getGradesListForStage(selectedStage);
+        const stageItems = lessons.filter(
+          (item) => normalizeKey(item.stage) === normalizeKey(selectedStage)
+        );
+        const stageQuestions = stageItems.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
+        statPrimaryValEl.textContent = stageGrades.length;
+        statPrimaryLabelEl.textContent = "صفوف المرحلة";
+        statSecondaryValEl.textContent = stageItems.length;
+        statSecondaryLabelEl.textContent = "اختبارات المرحلة";
+        statQuestionsValEl.textContent = stageQuestions;
+      } else if (!selectedSubject) {
+        const gradeSubjects = getSubjectsListForGrade(selectedStage, selectedGrade);
+        const gradeItems = lessons.filter(
+          (item) =>
+            normalizeKey(item.stage) === normalizeKey(selectedStage) &&
+            normalizeKey(item.grade) === normalizeKey(selectedGrade)
+        );
+        const gradeQuestions = gradeItems.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
+        statPrimaryValEl.textContent = gradeSubjects.length;
+        statPrimaryLabelEl.textContent = "مواد الصف";
+        statSecondaryValEl.textContent = gradeItems.length;
+        statSecondaryLabelEl.textContent = "اختبارات الصف";
+        statQuestionsValEl.textContent = gradeQuestions;
       } else {
         const subjectItems = lessons.filter(
-          (item) => normalizeSubjectKey(item.subject) === normalizeSubjectKey(selectedSubject)
+          (item) =>
+            normalizeKey(item.stage) === normalizeKey(selectedStage) &&
+            normalizeKey(item.grade) === normalizeKey(selectedGrade) &&
+            normalizeKey(item.subject) === normalizeKey(selectedSubject)
         );
         const unitsCount = new Set(subjectItems.map((item) => item.unit).filter(Boolean)).size;
         const subjectQuestions = subjectItems.reduce((acc, item) => acc + (Number(item.questionsCount) || 0), 0);
         statPrimaryValEl.textContent = unitsCount;
-        statPrimaryLabelEl.textContent = "عدد الوحدات والمراجعات";
+        statPrimaryLabelEl.textContent = "عدد الوحدات والفصول";
         statSecondaryValEl.textContent = subjectItems.length;
         statSecondaryLabelEl.textContent = "اختبارات المادة";
         statQuestionsValEl.textContent = subjectQuestions;
       }
     }
 
-    function renderSubjectsView() {
+    function renderStagesView() {
+      selectedStage = null;
+      selectedGrade = null;
       selectedSubject = null;
       selectedUnit = "الكل";
       searchTerm = "";
       searchEl.value = "";
 
       heroTitleEl.textContent = "منصة الاختبارات التفاعلية";
-      heroSubtitleEl.textContent = "اختر المادة الدراسية أولاً لعرض وحداتها ودروسها وتقييماتها التفاعلية.";
-      switchSubjectBtnEl.style.display = "none";
+      heroSubtitleEl.textContent = "اختر المرحلة التعليمية أولاً لعرض الصفوف والمواد والاختبارات المتاحة بها.";
 
-      subjectsViewEl.style.display = "block";
+      backToStagesBtnEl.style.display = "none";
+      backToGradesBtnEl.style.display = "none";
+      backToSubjectsBtnEl.style.display = "none";
+
+      stagesViewEl.style.display = "block";
+      gradesViewEl.style.display = "none";
+      subjectsViewEl.style.display = "none";
       subjectViewEl.style.display = "none";
+
       renderStats();
 
-      const subjects = getSubjectsList();
+      const stages = getStagesList();
+      stagesGridEl.innerHTML = "";
+
+      stages.forEach((stg) => {
+        const card = document.createElement("article");
+        card.className = "stage-card";
+        card.innerHTML = `
+          <div>
+            <span class="card-tag">مرحلة ${stg.order}</span>
+            <h2>${stg.name}</h2>
+            <p>${stg.description}</p>
+            <div class="card-meta">
+              <span>${stg.grades.length} صف دراسي</span>
+              <span>${stg.items.length} اختبار</span>
+              <span>${stg.questionsCount} سؤال</span>
+            </div>
+          </div>
+          <button type="button" class="btn-primary">دخول المرحلة</button>
+        `;
+        card.querySelector(".btn-primary").addEventListener("click", () => {
+          openStage(stg.name);
+        });
+        stagesGridEl.appendChild(card);
+      });
+    }
+
+    function openStage(stageName) {
+      selectedStage = stageName;
+      selectedGrade = null;
+      selectedSubject = null;
+      selectedUnit = "الكل";
+      searchTerm = "";
+      searchEl.value = "";
+
+      heroTitleEl.textContent = stageName;
+      heroSubtitleEl.textContent = "اختر الصف الدراسي لعرض المواد والاختبارات المتاحة.";
+      gradesSectionTitleEl.textContent = `صفوف ${stageName}`;
+
+      backToStagesBtnEl.style.display = "inline-block";
+      backToGradesBtnEl.style.display = "none";
+      backToSubjectsBtnEl.style.display = "none";
+
+      stagesViewEl.style.display = "none";
+      gradesViewEl.style.display = "block";
+      subjectsViewEl.style.display = "none";
+      subjectViewEl.style.display = "none";
+
+      renderStats();
+
+      const grades = getGradesListForStage(stageName);
+      gradesGridEl.innerHTML = "";
+
+      grades.forEach((grd) => {
+        const isReady = grd.items.length > 0;
+        const card = document.createElement("article");
+        card.className = "grade-card";
+        card.innerHTML = `
+          <div>
+            <span class="card-tag">صف ${grd.order}</span>
+            <h2>${grd.name}</h2>
+            <p>${
+              isReady
+                ? "استعرض المواد والدروس والاختبارات المتاحة لهذا الصف."
+                : "لم تُضف اختبارات لهذا الصف الدراسي بعد."
+            }</p>
+            <div class="card-meta">
+              <span>${grd.items.length} اختبار</span>
+              <span>${grd.activeSubjects ? grd.activeSubjects.size : grd.subjectsCount} مادة نشطة</span>
+              <span>${grd.questionsCount} سؤال</span>
+            </div>
+          </div>
+          <button type="button" class="btn-primary">دخول الصف</button>
+        `;
+        card.querySelector(".btn-primary").addEventListener("click", () => {
+          openGrade(grd.name);
+        });
+        gradesGridEl.appendChild(card);
+      });
+    }
+
+    function openGrade(gradeName) {
+      selectedGrade = gradeName;
+      selectedSubject = null;
+      selectedUnit = "الكل";
+      searchTerm = "";
+      searchEl.value = "";
+
+      heroTitleEl.textContent = `${selectedStage} — ${gradeName}`;
+      heroSubtitleEl.textContent = "اختر المادة الدراسية لعرض فصولها ووحداتها واختباراتها التفاعلية.";
+      subjectsSectionTitleEl.textContent = `مواد ${gradeName}`;
+
+      backToStagesBtnEl.style.display = "inline-block";
+      backToGradesBtnEl.style.display = "inline-block";
+      backToSubjectsBtnEl.style.display = "none";
+
+      stagesViewEl.style.display = "none";
+      gradesViewEl.style.display = "none";
+      subjectsViewEl.style.display = "block";
+      subjectViewEl.style.display = "none";
+
+      renderStats();
+
+      const subjects = getSubjectsListForGrade(selectedStage, gradeName);
       subjectsGridEl.innerHTML = "";
 
       subjects.forEach((subj) => {
@@ -554,22 +785,22 @@
         card.className = "subject-card";
         card.innerHTML = `
           <div>
-            <span class="subject-num">مادة ${subj.order}</span>
+            <span class="card-tag">مادة ${subj.order}</span>
             <h2>${subj.name}</h2>
             <p>${
               isReady
-                ? "استعرض الوحدات والدروس والتقييمات المتاحة وابدأ التدريب."
-                : "لم تُضف اختبارات هذه المادة بعد في lessons.js."
+                ? "استعرض الوحدات والفصول والدروس المتاحة وابدأ التدريب."
+                : "لم تُضف اختبارات هذه المادة في هذا الصف بعد."
             }</p>
-            <div class="subject-meta">
+            <div class="card-meta">
               <span>${subj.items.length} اختبار</span>
               <span>${subj.unitsCount} قسم/وحدة</span>
               <span>${subj.questionsCount} سؤال</span>
             </div>
           </div>
-          <button type="button" class="btn-open-subject">دخول المادة</button>
+          <button type="button" class="btn-primary">دخول المادة</button>
         `;
-        card.querySelector(".btn-open-subject").addEventListener("click", () => {
+        card.querySelector(".btn-primary").addEventListener("click", () => {
           openSubject(subj.name);
         });
         subjectsGridEl.appendChild(card);
@@ -582,10 +813,15 @@
       searchTerm = "";
       searchEl.value = "";
 
-      heroTitleEl.textContent = subjectName;
-      heroSubtitleEl.textContent = "اختر الدرس أو التقييم لبدء التدريب الفوري.";
-      switchSubjectBtnEl.style.display = "inline-block";
+      heroTitleEl.textContent = `${selectedGrade} — ${subjectName}`;
+      heroSubtitleEl.textContent = "اختر الفصل أو الدرس أو التقييم لبدء التدريب الفوري.";
 
+      backToStagesBtnEl.style.display = "inline-block";
+      backToGradesBtnEl.style.display = "inline-block";
+      backToSubjectsBtnEl.style.display = "inline-block";
+
+      stagesViewEl.style.display = "none";
+      gradesViewEl.style.display = "none";
       subjectsViewEl.style.display = "none";
       subjectViewEl.style.display = "block";
 
@@ -596,7 +832,10 @@
 
     function renderUnitFilters() {
       const subjectItems = lessons.filter(
-        (item) => normalizeSubjectKey(item.subject) === normalizeSubjectKey(selectedSubject)
+        (item) =>
+          normalizeKey(item.stage) === normalizeKey(selectedStage) &&
+          normalizeKey(item.grade) === normalizeKey(selectedGrade) &&
+          normalizeKey(item.subject) === normalizeKey(selectedSubject)
       );
       const uniqueUnits = [...new Set(subjectItems.map((item) => item.unit).filter(Boolean))];
 
@@ -626,7 +865,10 @@
 
     function renderCards() {
       const subjectItems = lessons.filter(
-        (item) => normalizeSubjectKey(item.subject) === normalizeSubjectKey(selectedSubject)
+        (item) =>
+          normalizeKey(item.stage) === normalizeKey(selectedStage) &&
+          normalizeKey(item.grade) === normalizeKey(selectedGrade) &&
+          normalizeKey(item.subject) === normalizeKey(selectedSubject)
       );
       const normalizedQuery = searchTerm.trim().toLowerCase();
 
@@ -662,14 +904,30 @@
       });
     }
 
-    switchSubjectBtnEl.addEventListener("click", renderSubjectsView);
+    backToStagesBtnEl.addEventListener("click", renderStagesView);
+    backToGradesBtnEl.addEventListener("click", () => {
+      if (selectedStage) {
+        openStage(selectedStage);
+      } else {
+        renderStagesView();
+      }
+    });
+    backToSubjectsBtnEl.addEventListener("click", () => {
+      if (selectedStage && selectedGrade) {
+        openGrade(selectedGrade);
+      } else if (selectedStage) {
+        openStage(selectedStage);
+      } else {
+        renderStagesView();
+      }
+    });
 
     searchEl.addEventListener("input", (e) => {
       searchTerm = e.target.value || "";
       renderCards();
     });
 
-    renderSubjectsView();
+    renderStagesView();
   </script>
 </body>
 </html>
