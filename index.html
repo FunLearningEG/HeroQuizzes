@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+# Update index.html -> index-v2.html to add quick search and unit/chapter filter while keeping stage -> subject flow
+
+index_v2_html = """<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -32,7 +34,7 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 28px 18px 60px;
     }
@@ -44,7 +46,7 @@
 
     header h1 {
       margin: 0 0 8px;
-      font-size: 1.9rem;
+      font-size: 1.95rem;
       color: var(--text-main);
     }
 
@@ -55,9 +57,9 @@
     }
 
     .section-title {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--accent);
-      margin: 22px 0 12px;
+      margin: 22px 0 10px;
       font-weight: 700;
     }
 
@@ -65,7 +67,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .pill-btn {
@@ -73,8 +75,8 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 0.98rem;
+      padding: 9px 17px;
+      font-size: 0.96rem;
       cursor: pointer;
       transition: all 0.18s ease;
     }
@@ -91,11 +93,63 @@
       font-weight: 700;
     }
 
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin: 14px 0 18px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      flex: 1 1 280px;
+    }
+
+    .search-input,
+    .unit-select {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+    }
+
+    .search-input:focus,
+    .unit-select:focus {
+      border-color: var(--accent);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .results-count {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
     .lessons-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 14px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .lesson-card {
@@ -122,6 +176,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 0.82rem;
       color: var(--text-muted);
     }
@@ -135,7 +190,7 @@
     }
 
     .lesson-title {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 700;
       margin: 0;
     }
@@ -147,6 +202,7 @@
     }
 
     .empty-state {
+      grid-column: 1 / -1;
       background: var(--bg-card);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
@@ -170,6 +226,22 @@
     <div id="subjectsContainer" class="pills-row"></div>
 
     <div class="section-title">٣. الدروس والاختبارات</div>
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <input
+          id="searchInput"
+          type="search"
+          class="search-input"
+          placeholder="ابحث باسم الدرس أو الوحدة أو رقم الملف..."
+          aria-label="بحث في الدروس"
+        />
+        <select id="unitSelect" class="unit-select" aria-label="تصفية حسب الوحدة أو الفصل">
+          <option value="">كل الوحدات / الفصول</option>
+        </select>
+      </div>
+      <div id="resultsCount" class="results-count"></div>
+    </div>
+
     <div id="lessonsContainer" class="lessons-grid"></div>
   </div>
 
@@ -177,10 +249,15 @@
   <script>
     const stagesContainer = document.getElementById("stagesContainer");
     const subjectsContainer = document.getElementById("subjectsContainer");
+    const unitSelect = document.getElementById("unitSelect");
+    const searchInput = document.getElementById("searchInput");
+    const resultsCount = document.getElementById("resultsCount");
     const lessonsContainer = document.getElementById("lessonsContainer");
 
     let selectedStage = null;
     let selectedSubject = null;
+    let selectedUnit = "";
+    let searchQuery = "";
 
     function renderStages() {
       const stages = getStages();
@@ -197,8 +274,10 @@
         btn.addEventListener("click", () => {
           selectedStage = st.stage;
           selectedSubject = null;
+          selectedUnit = "";
           renderStages();
           renderSubjects();
+          populateUnits();
           renderLessons();
         });
         stagesContainer.appendChild(btn);
@@ -219,23 +298,54 @@
         btn.textContent = sub.subjectLabel;
         btn.addEventListener("click", () => {
           selectedSubject = sub.subject;
+          selectedUnit = "";
           renderSubjects();
+          populateUnits();
           renderLessons();
         });
         subjectsContainer.appendChild(btn);
       });
     }
 
+    function populateUnits() {
+      const baseItems = getLessonsByStageAndSubject(selectedStage, selectedSubject);
+      const units = Array.from(new Set(baseItems.map(item => item.unit).filter(Boolean)));
+
+      unitSelect.innerHTML = '<option value="">كل الوحدات / الفصول</option>';
+      units.forEach(u => {
+        const opt = document.createElement("option");
+        opt.value = u;
+        opt.textContent = u;
+        if (u === selectedUnit) opt.selected = true;
+        unitSelect.appendChild(opt);
+      });
+    }
+
     function renderLessons() {
-      const items = getLessonsByStageAndSubject(selectedStage, selectedSubject);
+      const baseItems = getLessonsByStageAndSubject(selectedStage, selectedSubject);
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = baseItems.filter(item => {
+        const matchesUnit = !selectedUnit || item.unit === selectedUnit;
+        const matchesQuery =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.unit.toLowerCase().includes(q) ||
+          item.path.toLowerCase().includes(q) ||
+          item.id.toLowerCase().includes(q);
+        return matchesUnit && matchesQuery;
+      });
+
+      resultsCount.textContent = `عدد العناصر: ${filtered.length}`;
       lessonsContainer.innerHTML = "";
 
-      if (!items.length) {
-        lessonsContainer.innerHTML = '<div class="empty-state">لا توجد دروس متاحة لهذه المادة حالياً.</div>';
+      if (!filtered.length) {
+        lessonsContainer.innerHTML =
+          '<div class="empty-state">لا توجد دروس أو اختبارات مطابقة للتصفية الحالية.</div>';
         return;
       }
 
-      items.forEach(item => {
+      filtered.forEach(item => {
         const card = document.createElement("a");
         card.className = "lesson-card";
         card.href = item.path;
@@ -251,9 +361,26 @@
       });
     }
 
+    unitSelect.addEventListener("change", e => {
+      selectedUnit = e.target.value;
+      renderLessons();
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderLessons();
+    });
+
     renderStages();
     renderSubjects();
+    populateUnits();
     renderLessons();
   </script>
 </body>
 </html>
+"""
+
+with open("index-v2.html", "w", encoding="utf-8") as f:
+    f.write(index_v2_html)
+
+print("Generated index-v2.html successfully.")
