@@ -1,6 +1,6 @@
-# Update index.html -> index-v2.html to add quick search and unit/chapter filter while keeping stage -> subject flow
+# Update index-v2.html -> index-v3.html adding a "Reset Filters" button and localStorage progress tracking ("تمت المذاكرة" / "قيد المذاكرة")
 
-index_v2_html = """<!DOCTYPE html>
+index_v3_html = """<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -16,6 +16,8 @@ index_v2_html = """<!DOCTYPE html>
       --text-muted: #94a3b8;
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.14);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
       --border: rgba(148, 163, 184, 0.18);
       --radius: 14px;
     }
@@ -111,7 +113,7 @@ index_v2_html = """<!DOCTYPE html>
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      flex: 1 1 280px;
+      flex: 1 1 320px;
     }
 
     .search-input,
@@ -127,7 +129,7 @@ index_v2_html = """<!DOCTYPE html>
     }
 
     .search-input {
-      flex: 1 1 220px;
+      flex: 1 1 210px;
     }
 
     .search-input:focus,
@@ -139,10 +141,37 @@ index_v2_html = """<!DOCTYPE html>
       color: var(--text-muted);
     }
 
-    .results-count {
+    .reset-btn {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .results-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
       font-size: 0.9rem;
       color: var(--text-muted);
-      white-space: nowrap;
+    }
+
+    .progress-pill {
+      background: var(--success-soft);
+      color: var(--success);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
     }
 
     .lessons-grid {
@@ -156,12 +185,11 @@ index_v2_html = """<!DOCTYPE html>
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      text-decoration: none;
       color: var(--text-main);
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
@@ -170,6 +198,10 @@ index_v2_html = """<!DOCTYPE html>
       transform: translateY(-2px);
       background: var(--bg-card-hover);
       border-color: var(--accent);
+    }
+
+    .lesson-card.completed {
+      border-color: rgba(52, 211, 153, 0.45);
     }
 
     .lesson-meta {
@@ -195,9 +227,41 @@ index_v2_html = """<!DOCTYPE html>
       margin: 0;
     }
 
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
     .lesson-open {
       font-size: 0.9rem;
       color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .lesson-open:hover {
+      text-decoration: underline;
+    }
+
+    .status-toggle {
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .status-toggle.done {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: rgba(52, 211, 153, 0.4);
       font-weight: 600;
     }
 
@@ -238,8 +302,12 @@ index_v2_html = """<!DOCTYPE html>
         <select id="unitSelect" class="unit-select" aria-label="تصفية حسب الوحدة أو الفصل">
           <option value="">كل الوحدات / الفصول</option>
         </select>
+        <button id="resetBtn" type="button" class="reset-btn">إعادة ضبط</button>
       </div>
-      <div id="resultsCount" class="results-count"></div>
+      <div class="results-summary">
+        <span id="resultsCount"></span>
+        <span id="progressSummary" class="progress-pill"></span>
+      </div>
     </div>
 
     <div id="lessonsContainer" class="lessons-grid"></div>
@@ -247,17 +315,50 @@ index_v2_html = """<!DOCTYPE html>
 
   <script src="lessons.js"></script>
   <script>
+    const STORAGE_KEY = "funlearningeg_completed_lessons_v1";
+
     const stagesContainer = document.getElementById("stagesContainer");
     const subjectsContainer = document.getElementById("subjectsContainer");
     const unitSelect = document.getElementById("unitSelect");
     const searchInput = document.getElementById("searchInput");
+    const resetBtn = document.getElementById("resetBtn");
     const resultsCount = document.getElementById("resultsCount");
+    const progressSummary = document.getElementById("progressSummary");
     const lessonsContainer = document.getElementById("lessonsContainer");
 
     let selectedStage = null;
     let selectedSubject = null;
     let selectedUnit = "";
     let searchQuery = "";
+    let completedIds = new Set(loadCompleted());
+
+    function loadCompleted() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCompleted() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedIds)));
+      } catch {
+        // تجاهل أخطاء التخزين المحلي إن وجدت
+      }
+    }
+
+    function toggleCompleted(id) {
+      if (completedIds.has(id)) {
+        completedIds.delete(id);
+      } else {
+        completedIds.add(id);
+      }
+      saveCompleted();
+      renderLessons();
+    }
 
     function renderStages() {
       const stages = getStages();
@@ -336,7 +437,10 @@ index_v2_html = """<!DOCTYPE html>
         return matchesUnit && matchesQuery;
       });
 
-      resultsCount.textContent = `عدد العناصر: ${filtered.length}`;
+      const completedInSubject = baseItems.filter(item => completedIds.has(item.id)).length;
+      resultsCount.textContent = `عدد العناصر المعروضة: ${filtered.length}`;
+      progressSummary.textContent = `تم إنجاز ${completedInSubject} من ${baseItems.length} في هذه المادة`;
+
       lessonsContainer.innerHTML = "";
 
       if (!filtered.length) {
@@ -346,17 +450,29 @@ index_v2_html = """<!DOCTYPE html>
       }
 
       filtered.forEach(item => {
-        const card = document.createElement("a");
-        card.className = "lesson-card";
-        card.href = item.path;
+        const isDone = completedIds.has(item.id);
+        const card = document.createElement("div");
+        card.className = "lesson-card" + (isDone ? " completed" : "");
         card.innerHTML = `
-          <div class="lesson-meta">
-            <span>${item.subjectLabel}</span>
-            <span class="unit-badge">${item.unit}</span>
+          <div>
+            <div class="lesson-meta">
+              <span>${item.subjectLabel}</span>
+              <span class="unit-badge">${item.unit}</span>
+            </div>
+            <h3 class="lesson-title" style="margin-top: 10px;">${item.title}</h3>
           </div>
-          <h3 class="lesson-title">${item.title}</h3>
-          <span class="lesson-open">فتح الدرس ←</span>
+          <div class="card-footer">
+            <a class="lesson-open" href="${item.path}">فتح الدرس ←</a>
+            <button type="button" class="status-toggle ${isDone ? "done" : ""}" data-id="${item.id}">
+              ${isDone ? "✓ مكتمل" : "تعليم كمكتمل"}
+            </button>
+          </div>
         `;
+
+        card.querySelector(".status-toggle").addEventListener("click", () => {
+          toggleCompleted(item.id);
+        });
+
         lessonsContainer.appendChild(card);
       });
     }
@@ -371,6 +487,14 @@ index_v2_html = """<!DOCTYPE html>
       renderLessons();
     });
 
+    resetBtn.addEventListener("click", () => {
+      selectedUnit = "";
+      searchQuery = "";
+      unitSelect.value = "";
+      searchInput.value = "";
+      renderLessons();
+    });
+
     renderStages();
     renderSubjects();
     populateUnits();
@@ -380,7 +504,7 @@ index_v2_html = """<!DOCTYPE html>
 </html>
 """
 
-with open("index-v2.html", "w", encoding="utf-8") as f:
-    f.write(index_v2_html)
+with open("index-v3.html", "w", encoding="utf-8") as f:
+    f.write(index_v3_html)
 
-print("Generated index-v2.html successfully.")
+print("Generated index-v3.html successfully.")
