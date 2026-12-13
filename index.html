@@ -450,6 +450,7 @@
     let selectedSubject = null;
     let selectedUnit = "الكل";
     let searchTerm = "";
+    let isHandlingPopState = false;
 
     const heroTitleEl = document.getElementById("hero-title");
     const heroSubtitleEl = document.getElementById("hero-subtitle");
@@ -486,6 +487,31 @@
         .replace(/\s+/g, " ")
         .trim()
         .toLowerCase();
+    }
+
+    function syncHistoryState(replace = false) {
+      if (isHandlingPopState) return;
+      try {
+        const state = {
+          stage: selectedStage,
+          grade: selectedGrade,
+          subject: selectedSubject
+        };
+        const currentState = history.state;
+        const isSame =
+          currentState &&
+          currentState.stage === state.stage &&
+          currentState.grade === state.grade &&
+          currentState.subject === state.subject;
+
+        if (replace) {
+          history.replaceState(state, "", "");
+        } else if (!isSame) {
+          history.pushState(state, "", "");
+        }
+      } catch (e) {
+        // تجاهل القيود في حال الفتح المباشر عبر file://
+      }
     }
 
     function getStagesList() {
@@ -652,7 +678,7 @@
       }
     }
 
-    function renderStagesView() {
+    function renderStagesView(pushHistory = true) {
       selectedStage = null;
       selectedGrade = null;
       selectedSubject = null;
@@ -694,13 +720,15 @@
           <button type="button" class="btn-primary">دخول المرحلة</button>
         `;
         card.querySelector(".btn-primary").addEventListener("click", () => {
-          openStage(stg.name);
+          openStage(stg.name, true);
         });
         stagesGridEl.appendChild(card);
       });
+
+      if (pushHistory) syncHistoryState(false);
     }
 
-    function openStage(stageName) {
+    function openStage(stageName, pushHistory = true) {
       selectedStage = stageName;
       selectedGrade = null;
       selectedSubject = null;
@@ -741,20 +769,22 @@
             }</p>
             <div class="card-meta">
               <span>${grd.items.length} اختبار</span>
-              <span>${grd.activeSubjects ? grd.activeSubjects.size : grd.subjectsCount} مادة نشطة</span>
+              <span>${grd.subjectsCount} مادة نشطة</span>
               <span>${grd.questionsCount} سؤال</span>
             </div>
           </div>
           <button type="button" class="btn-primary">دخول الصف</button>
         `;
         card.querySelector(".btn-primary").addEventListener("click", () => {
-          openGrade(grd.name);
+          openGrade(grd.name, true);
         });
         gradesGridEl.appendChild(card);
       });
+
+      if (pushHistory) syncHistoryState(false);
     }
 
-    function openGrade(gradeName) {
+    function openGrade(gradeName, pushHistory = true) {
       selectedGrade = gradeName;
       selectedSubject = null;
       selectedUnit = "الكل";
@@ -801,13 +831,15 @@
           <button type="button" class="btn-primary">دخول المادة</button>
         `;
         card.querySelector(".btn-primary").addEventListener("click", () => {
-          openSubject(subj.name);
+          openSubject(subj.name, true);
         });
         subjectsGridEl.appendChild(card);
       });
+
+      if (pushHistory) syncHistoryState(false);
     }
 
-    function openSubject(subjectName) {
+    function openSubject(subjectName, pushHistory = true) {
       selectedSubject = subjectName;
       selectedUnit = "الكل";
       searchTerm = "";
@@ -828,6 +860,8 @@
       renderStats();
       renderUnitFilters();
       renderCards();
+
+      if (pushHistory) syncHistoryState(false);
     }
 
     function renderUnitFilters() {
@@ -904,21 +938,41 @@
       });
     }
 
-    backToStagesBtnEl.addEventListener("click", renderStagesView);
+    window.addEventListener("popstate", (event) => {
+      isHandlingPopState = true;
+      const st = event.state;
+
+      if (!st || !st.stage) {
+        renderStagesView(false);
+      } else if (!st.grade) {
+        openStage(st.stage, false);
+      } else if (!st.subject) {
+        selectedStage = st.stage;
+        openGrade(st.grade, false);
+      } else {
+        selectedStage = st.stage;
+        selectedGrade = st.grade;
+        openSubject(st.subject, false);
+      }
+
+      isHandlingPopState = false;
+    });
+
+    backToStagesBtnEl.addEventListener("click", () => renderStagesView(true));
     backToGradesBtnEl.addEventListener("click", () => {
       if (selectedStage) {
-        openStage(selectedStage);
+        openStage(selectedStage, true);
       } else {
-        renderStagesView();
+        renderStagesView(true);
       }
     });
     backToSubjectsBtnEl.addEventListener("click", () => {
       if (selectedStage && selectedGrade) {
-        openGrade(selectedGrade);
+        openGrade(selectedGrade, true);
       } else if (selectedStage) {
-        openStage(selectedStage);
+        openStage(selectedStage, true);
       } else {
-        renderStagesView();
+        renderStagesView(true);
       }
     });
 
@@ -927,7 +981,8 @@
       renderCards();
     });
 
-    renderStagesView();
+    renderStagesView(false);
+    syncHistoryState(true);
   </script>
 </body>
 </html>
