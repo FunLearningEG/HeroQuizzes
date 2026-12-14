@@ -433,7 +433,7 @@
     <header class="hero">
       <div class="brand-badge">HeroQuizzes • FunLearningEG</div>
       <h1>منصة الدروس والاختبارات التفاعلية</h1>
-      <p>اختر المرحلة الدراسية ثم المادة لعرض الدروس والاختبارات ومتابعة تقدمك.</p>
+      <p>اختر الصف الدراسي ثم المادة لعرض الدروس والاختبارات ومتابعة تقدمك.</p>
     </header>
 
     <section class="student-bar" aria-label="بيانات الطالب الحالي">
@@ -459,12 +459,12 @@
       <a id="resumeLink" class="resume-link" href="#">استئناف الدرس ←</a>
     </div>
 
-    <section class="step-section" aria-labelledby="step-stage-title">
-      <div class="step-header" id="step-stage-title">
+    <section class="step-section" aria-labelledby="step-grade-title">
+      <div class="step-header" id="step-grade-title">
         <span class="step-num">1</span>
-        <span>اختر المرحلة الدراسية</span>
+        <span>اختر الصف الدراسي</span>
       </div>
-      <div class="chips" id="stagesContainer"></div>
+      <div class="chips" id="gradesContainer"></div>
     </section>
 
     <section class="step-section" aria-labelledby="step-subject-title">
@@ -544,29 +544,31 @@
       activeStudent = Object.keys(profiles)[0];
     }
 
-    const stages = getStages();
-    const stageMap = {
-      kg: null,
-      primary: "grade5",
-      prep: "prep3"
+    const allGrades = getStages();
+    const stageToGradesMap = {
+      kg: [],
+      primary: ["grade5"],
+      prep: ["prep3"]
     };
 
     const rawStageChoice =
       paramStage ||
       localStorage.getItem(STORAGE_SELECTED_STAGE_KEY) ||
       profiles[activeStudent]?.stage ||
-      "";
-    const mappedStage = stageMap[rawStageChoice] !== undefined ? stageMap[rawStageChoice] : rawStageChoice;
+      "primary";
 
     const noticeBanner = document.getElementById("noticeBanner");
-    let selectedStage = stages[0]?.stage || "";
+    let availableGrades = allGrades;
 
     if (rawStageChoice === "kg") {
       noticeBanner.textContent =
-        "تم اختيار المرحلة التمهيدية (KG1 & KG2). لا توجد دروس تمهيدية مضافة في lessons.js بعد، لذلك تم عرض المرحلة المتاحة حالياً.";
+        "تم اختيار المرحلة التمهيدية (KG1 & KG2). لا توجد صفوف أو دروس تمهيدية مضافة في lessons.js بعد، لذلك تم عرض الصفوف المتاحة حالياً.";
       noticeBanner.classList.add("visible");
-    } else if (mappedStage && stages.some((s) => s.stage === mappedStage)) {
-      selectedStage = mappedStage;
+    } else if (stageToGradesMap[rawStageChoice]) {
+      const matched = allGrades.filter((g) => stageToGradesMap[rawStageChoice].includes(g.stage));
+      if (matched.length > 0) {
+        availableGrades = matched;
+      }
     }
 
     if (rawStageChoice) {
@@ -576,6 +578,7 @@
       }
     }
 
+    let selectedGrade = availableGrades[0]?.stage || allGrades[0]?.stage || "";
     let selectedSubject = "";
     let selectedUnit = "";
     let selectedStatus = "all";
@@ -600,7 +603,7 @@
     const importBtn = document.getElementById("importBtn");
     const importFileInput = document.getElementById("importFileInput");
 
-    const stagesContainer = document.getElementById("stagesContainer");
+    const gradesContainer = document.getElementById("gradesContainer");
     const subjectsContainer = document.getElementById("subjectsContainer");
     const unitFilter = document.getElementById("unitFilter");
     const statusFilter = document.getElementById("statusFilter");
@@ -638,30 +641,29 @@
       resumeBanner.classList.add("visible");
     }
 
-    function renderStages() {
-      stagesContainer.innerHTML = "";
-      stages.forEach((st) => {
+    function renderGrades() {
+      gradesContainer.innerHTML = "";
+      availableGrades.forEach((gr) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `chip-btn ${st.stage === selectedStage ? "active" : ""}`;
-        btn.textContent = st.stageLabel;
+        btn.className = `chip-btn ${gr.stage === selectedGrade ? "active" : ""}`;
+        btn.textContent = gr.stageLabel;
         btn.onclick = () => {
-          selectedStage = st.stage;
-          noticeBanner.classList.remove("visible");
-          const subs = getSubjectsByStage(selectedStage);
+          selectedGrade = gr.stage;
+          const subs = getSubjectsByStage(selectedGrade);
           selectedSubject = subs[0]?.subject || "";
           selectedUnit = "";
-          renderStages();
+          renderGrades();
           renderSubjects();
           populateUnits();
           renderLessons();
         };
-        stagesContainer.appendChild(btn);
+        gradesContainer.appendChild(btn);
       });
     }
 
     function renderSubjects() {
-      const subjects = getSubjectsByStage(selectedStage);
+      const subjects = getSubjectsByStage(selectedGrade);
       if (!subjects.some((s) => s.subject === selectedSubject)) {
         selectedSubject = subjects[0]?.subject || "";
       }
@@ -683,7 +685,7 @@
     }
 
     function populateUnits() {
-      const subjectLessons = getLessonsByStageAndSubject(selectedStage, selectedSubject);
+      const subjectLessons = getLessonsByStageAndSubject(selectedGrade, selectedSubject);
       const units = [...new Set(subjectLessons.map((l) => l.unit).filter(Boolean))];
       unitFilter.innerHTML = `<option value="">كل الوحدات / الفصول</option>`;
       units.forEach((u) => {
@@ -698,7 +700,7 @@
     function renderLessons() {
       const profile = getCurrentProfile();
       const doneSet = new Set(profile.done || []);
-      const baseList = getLessonsByStageAndSubject(selectedStage, selectedSubject);
+      const baseList = getLessonsByStageAndSubject(selectedGrade, selectedSubject);
       const q = searchQuery.trim().toLowerCase();
 
       const doneInSubject = baseList.filter((l) => doneSet.has(l.id)).length;
@@ -845,7 +847,7 @@
 
     clearProgressBtn.addEventListener("click", () => {
       const profile = getCurrentProfile();
-      const baseIds = new Set(getLessonsByStageAndSubject(selectedStage, selectedSubject).map((l) => l.id));
+      const baseIds = new Set(getLessonsByStageAndSubject(selectedGrade, selectedSubject).map((l) => l.id));
       profile.done = (profile.done || []).filter((id) => !baseIds.has(id));
       saveAll();
       renderLessons();
@@ -864,7 +866,7 @@
 
     renderStudentBadge();
     renderResumeBanner();
-    renderStages();
+    renderGrades();
     renderSubjects();
     populateUnits();
     renderLessons();
