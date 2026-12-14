@@ -108,6 +108,19 @@
       color: #8fd3ea;
     }
 
+    .student-badge {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+    }
+
     .input-control,
     .select-control,
     .reset-btn,
@@ -134,16 +147,6 @@
       cursor: pointer;
       font-weight: 600;
       white-space: nowrap;
-    }
-
-    .action-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent-hover);
-      color: #fff;
-    }
-
-    .action-btn.primary:hover {
-      background: var(--accent-hover);
     }
 
     .action-btn:hover,
@@ -433,18 +436,10 @@
       <p>اختر المرحلة الدراسية ثم المادة لعرض الدروس والاختبارات ومتابعة تقدمك.</p>
     </header>
 
-    <section class="student-bar" aria-label="إدارة حسابات الطلاب">
+    <section class="student-bar" aria-label="بيانات الطالب الحالي">
       <div class="student-group">
-        <span class="student-label">حساب الطالب:</span>
-        <select id="studentSelect" class="select-control" aria-label="اختر حساب الطالب"></select>
-        <input
-          id="newStudentInput"
-          class="input-control"
-          type="text"
-          placeholder="اسم طالب جديد..."
-          aria-label="اسم طالب جديد"
-        />
-        <button id="addStudentBtn" class="action-btn primary" type="button">إضافة طالب</button>
+        <span class="student-label">الطالب الحالي:</span>
+        <span id="currentStudentBadge" class="student-badge">طالب افتراضي</span>
         <a id="switchStudentStageLink" class="action-btn" href="index.html">تبديل الطالب / المرحلة</a>
       </div>
 
@@ -600,9 +595,7 @@
 
     saveAll();
 
-    const studentSelect = document.getElementById("studentSelect");
-    const newStudentInput = document.getElementById("newStudentInput");
-    const addStudentBtn = document.getElementById("addStudentBtn");
+    const currentStudentBadge = document.getElementById("currentStudentBadge");
     const exportBtn = document.getElementById("exportBtn");
     const importBtn = document.getElementById("importBtn");
     const importFileInput = document.getElementById("importFileInput");
@@ -629,15 +622,8 @@
       return url.toString();
     }
 
-    function renderStudentSelect() {
-      studentSelect.innerHTML = "";
-      Object.keys(profiles).forEach((name) => {
-        const opt = document.createElement("option");
-        opt.value = name;
-        opt.textContent = name;
-        if (name === activeStudent) opt.selected = true;
-        studentSelect.appendChild(opt);
-      });
+    function renderStudentBadge() {
+      currentStudentBadge.textContent = activeStudent;
     }
 
     function renderResumeBanner() {
@@ -790,27 +776,6 @@
       });
     }
 
-    studentSelect.addEventListener("change", (e) => {
-      activeStudent = e.target.value;
-      saveAll();
-      renderResumeBanner();
-      renderLessons();
-    });
-
-    addStudentBtn.addEventListener("click", () => {
-      const name = newStudentInput.value.trim();
-      if (!name) return;
-      if (!profiles[name]) {
-        profiles[name] = { done: [], last: null, stage: rawStageChoice || "primary", scores: {} };
-      }
-      activeStudent = name;
-      newStudentInput.value = "";
-      saveAll();
-      renderStudentSelect();
-      renderResumeBanner();
-      renderLessons();
-    });
-
     exportBtn.addEventListener("click", () => {
       const payload = {
         student: activeStudent,
@@ -842,7 +807,7 @@
           profiles[targetName] = { done: doneList, last: lastObj, stage: stg, scores: scoresObj };
           activeStudent = targetName;
           saveAll();
-          renderStudentSelect();
+          renderStudentBadge();
           renderResumeBanner();
           renderLessons();
         } catch {
@@ -887,7 +852,7 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement !== searchInput && document.activeElement !== newStudentInput) {
+      if (e.key === "/" && document.activeElement !== searchInput) {
         e.preventDefault();
         searchInput.focus();
       } else if (e.key === "Escape" && document.activeElement === searchInput) {
@@ -897,7 +862,7 @@
       }
     });
 
-    renderStudentSelect();
+    renderStudentBadge();
     renderResumeBanner();
     renderStages();
     renderSubjects();
