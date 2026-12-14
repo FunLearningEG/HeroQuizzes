@@ -1,9 +1,9 @@
-// quiz-progress.js — ربط تقدم الاختبارات بحساب الطالب النشط في HeroQuizzes
+// quiz-progress.js — تسجيل إنجاز الاختبارات في حساب الطالب النشط
 (function () {
   const STORAGE_PROFILES_KEY = "heroquizzes_profiles_v1";
   const STORAGE_ACTIVE_KEY = "heroquizzes_active_student_v1";
 
-  function getLessonId() {
+  function getLessonIdFromQuery() {
     const params = new URLSearchParams(window.location.search);
     return (params.get("lessonId") || "").trim();
   }
@@ -19,7 +19,7 @@
 
   window.HeroQuizProgress = {
     markCompleted(options = {}) {
-      const lessonId = (options.lessonId || getLessonId()).trim();
+      const lessonId = String(options.lessonId || getLessonIdFromQuery()).trim();
       if (!lessonId) return false;
 
       const profiles = loadProfiles();
