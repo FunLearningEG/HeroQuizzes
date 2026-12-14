@@ -4,7 +4,7 @@
 
 const LESSONS = [
   // ==========================================
-  // الصف الخامس الابتدائي — اللغة العربية (arabic/)
+  // الصف الخامس الابتدائي — اللغة العربية (grade5/arabic/)
   // ==========================================
   {
     id: "g5-01-arabic-u1-l1",
@@ -14,7 +14,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-1",
     title: "الدرس الأول - الوحدة الأولى",
-    path: "arabic/01-Arabic-U1-L1.html"
+    path: "grade5/arabic/01-Arabic-U1-L1.html"
   },
   {
     id: "g5-02-arabic-u1-l2",
@@ -24,7 +24,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-1",
     title: "الدرس الثاني - الوحدة الأولى",
-    path: "arabic/02-Arabic-U1-L2.html"
+    path: "grade5/arabic/02-Arabic-U1-L2.html"
   },
   {
     id: "g5-03-arabic-u1-l3",
@@ -34,7 +34,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-1",
     title: "الدرس الثالث - الوحدة الأولى",
-    path: "arabic/03-Arabic-U1-L3.html"
+    path: "grade5/arabic/03-Arabic-U1-L3.html"
   },
   {
     id: "g5-04-arabic-u1-l4",
@@ -44,7 +44,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-1",
     title: "الدرس الرابع - الوحدة الأولى",
-    path: "arabic/04-Arabic-U1-L4.html"
+    path: "grade5/arabic/04-Arabic-U1-L4.html"
   },
   {
     id: "g5-05-arabic-u1-review",
@@ -54,7 +54,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-1",
     title: "مراجعة الوحدة الأولى",
-    path: "arabic/05-Arabic-U1-Review.html"
+    path: "grade5/arabic/05-Arabic-U1-Review.html"
   },
   {
     id: "g5-06-arabic-u1-stories",
@@ -64,7 +64,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-1",
     title: "قصص الوحدة الأولى",
-    path: "arabic/06-Arabic-U1-Stories.html"
+    path: "grade5/arabic/06-Arabic-U1-Stories.html"
   },
   {
     id: "g5-07-arabic-u2-l1",
@@ -74,7 +74,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-2",
     title: "الدرس الأول - الوحدة الثانية",
-    path: "arabic/07-Arabic-U2-L1.html"
+    path: "grade5/arabic/07-Arabic-U2-L1.html"
   },
   {
     id: "g5-08-arabic-u2-l2",
@@ -84,7 +84,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-2",
     title: "الدرس الثاني - الوحدة الثانية",
-    path: "arabic/08-Arabic-U2-L2.html"
+    path: "grade5/arabic/08-Arabic-U2-L2.html"
   },
   {
     id: "g5-09-arabic-u2-l3",
@@ -94,7 +94,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-2",
     title: "الدرس الثالث - الوحدة الثانية",
-    path: "arabic/09-Arabic-U2-L3.html"
+    path: "grade5/arabic/09-Arabic-U2-L3.html"
   },
   {
     id: "g5-10-arabic-u2-l4",
@@ -104,7 +104,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-2",
     title: "الدرس الرابع - الوحدة الثانية",
-    path: "arabic/10-Arabic-U2-L4.html"
+    path: "grade5/arabic/10-Arabic-U2-L4.html"
   },
   {
     id: "g5-11-arabic-u2-review",
@@ -114,7 +114,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-2",
     title: "مراجعة الوحدة الثانية",
-    path: "arabic/11-Arabic-U2-Review.html"
+    path: "grade5/arabic/11-Arabic-U2-Review.html"
   },
   {
     id: "g5-12-arabic-u2-stories",
@@ -124,7 +124,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-2",
     title: "قصص الوحدة الثانية",
-    path: "arabic/12-Arabic-U2-Stories.html"
+    path: "grade5/arabic/12-Arabic-U2-Stories.html"
   },
   {
     id: "g5-13-arabic-u3-l1",
@@ -134,7 +134,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-3",
     title: "الدرس الأول - الوحدة الثالثة",
-    path: "arabic/13-Arabic-U3-L1.html"
+    path: "grade5/arabic/13-Arabic-U3-L1.html"
   },
   {
     id: "g5-14-arabic-u3-l2",
@@ -144,7 +144,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-3",
     title: "الدرس الثاني - الوحدة الثالثة",
-    path: "arabic/14-Arabic-U3-L2.html"
+    path: "grade5/arabic/14-Arabic-U3-L2.html"
   },
   {
     id: "g5-15-arabic-u3-l3",
@@ -154,7 +154,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-3",
     title: "الدرس الثالث - الوحدة الثالثة",
-    path: "arabic/15-Arabic-U3-L3.html"
+    path: "grade5/arabic/15-Arabic-U3-L3.html"
   },
   {
     id: "g5-16-arabic-u3-l4",
@@ -164,7 +164,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-3",
     title: "الدرس الرابع - الوحدة الثالثة",
-    path: "arabic/16-Arabic-U3-L4.html"
+    path: "grade5/arabic/16-Arabic-U3-L4.html"
   },
   {
     id: "g5-17-arabic-u3-review",
@@ -174,7 +174,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-3",
     title: "مراجعة الوحدة الثالثة",
-    path: "arabic/17-Arabic-U3-Review.html"
+    path: "grade5/arabic/17-Arabic-U3-Review.html"
   },
   {
     id: "g5-18-arabic-u3-stories",
@@ -184,11 +184,11 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "unit-3",
     title: "قصص الوحدة الثالثة",
-    path: "arabic/18-Arabic-U3-Stories.html"
+    path: "grade5/arabic/18-Arabic-U3-Stories.html"
   },
 
   // ==========================================
-  // الصف الخامس الابتدائي — العلوم (science/)
+  // الصف الخامس الابتدائي — العلوم (grade5/science/)
   // ==========================================
   {
     id: "g5-01-science-ch1-l1",
@@ -198,7 +198,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-1",
     title: "Chapter 1 - Lesson 1",
-    path: "science/01-science-ch1-l1.html"
+    path: "grade5/science/01-science-ch1-l1.html"
   },
   {
     id: "g5-02-science-ch1-l2",
@@ -208,7 +208,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-1",
     title: "Chapter 1 - Lesson 2",
-    path: "science/02-science-ch1-l2.html"
+    path: "grade5/science/02-science-ch1-l2.html"
   },
   {
     id: "g5-03-science-ch1-l3",
@@ -218,7 +218,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-1",
     title: "Chapter 1 - Lesson 3",
-    path: "science/03-science-ch1-l3.html"
+    path: "grade5/science/03-science-ch1-l3.html"
   },
   {
     id: "g5-04-science-ch1-l4",
@@ -228,7 +228,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-1",
     title: "Chapter 1 - Lesson 4",
-    path: "science/04-science-ch1-l4.html"
+    path: "grade5/science/04-science-ch1-l4.html"
   },
   {
     id: "g5-05-science-ch1-review",
@@ -238,7 +238,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-1",
     title: "Chapter 1 - Review",
-    path: "science/05-science-ch1-review.html"
+    path: "grade5/science/05-science-ch1-review.html"
   },
   {
     id: "g5-06-science-ch1-enrichment",
@@ -248,7 +248,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-1",
     title: "Chapter 1 - Enrichment",
-    path: "science/06-science-ch1-enrichment.html"
+    path: "grade5/science/06-science-ch1-enrichment.html"
   },
   {
     id: "g5-07-science-ch2-l1",
@@ -258,7 +258,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-2",
     title: "Chapter 2 - Lesson 1",
-    path: "science/07-science-ch2-l1.html"
+    path: "grade5/science/07-science-ch2-l1.html"
   },
   {
     id: "g5-08-science-ch2-l2",
@@ -268,7 +268,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-2",
     title: "Chapter 2 - Lesson 2",
-    path: "science/08-science-ch2-l2.html"
+    path: "grade5/science/08-science-ch2-l2.html"
   },
   {
     id: "g5-09-science-ch2-review",
@@ -278,7 +278,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-2",
     title: "Chapter 2 - Review",
-    path: "science/09-science-ch2-review.html"
+    path: "grade5/science/09-science-ch2-review.html"
   },
   {
     id: "g5-10-science-ch2-enrichment",
@@ -288,7 +288,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-2",
     title: "Chapter 2 - Enrichment",
-    path: "science/10-science-ch2-enrichment.html"
+    path: "grade5/science/10-science-ch2-enrichment.html"
   },
   {
     id: "g5-11-science-ch3-l1",
@@ -298,7 +298,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-3",
     title: "Chapter 3 - Lesson 1",
-    path: "science/11-science-ch3-l1.html"
+    path: "grade5/science/11-science-ch3-l1.html"
   },
   {
     id: "g5-12-science-ch3-l2",
@@ -308,7 +308,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-3",
     title: "Chapter 3 - Lesson 2",
-    path: "science/12-science-ch3-l2.html"
+    path: "grade5/science/12-science-ch3-l2.html"
   },
   {
     id: "g5-13-science-ch3-l3",
@@ -318,7 +318,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-3",
     title: "Chapter 3 - Lesson 3",
-    path: "science/13-science-ch3-l3.html"
+    path: "grade5/science/13-science-ch3-l3.html"
   },
   {
     id: "g5-14-science-ch3-l4",
@@ -328,7 +328,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-3",
     title: "Chapter 3 - Lesson 4",
-    path: "science/14-science-ch3-l4.html"
+    path: "grade5/science/14-science-ch3-l4.html"
   },
   {
     id: "g5-15-science-ch3-l5",
@@ -338,7 +338,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-3",
     title: "Chapter 3 - Lesson 5",
-    path: "science/15-science-ch3-l5.html"
+    path: "grade5/science/15-science-ch3-l5.html"
   },
   {
     id: "g5-16-science-ch3-review",
@@ -348,7 +348,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-3",
     title: "Chapter 3 - Review",
-    path: "science/16-science-ch3-review.html"
+    path: "grade5/science/16-science-ch3-review.html"
   },
   {
     id: "g5-17-science-ch4-l1",
@@ -358,7 +358,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-4",
     title: "Chapter 4 - Lesson 1",
-    path: "science/17-science-ch4-l1.html"
+    path: "grade5/science/17-science-ch4-l1.html"
   },
   {
     id: "g5-18-science-ch4-l2",
@@ -368,7 +368,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-4",
     title: "Chapter 4 - Lesson 2",
-    path: "science/18-science-ch4-l2.html"
+    path: "grade5/science/18-science-ch4-l2.html"
   },
   {
     id: "g5-19-science-ch4-review",
@@ -378,7 +378,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-4",
     title: "Chapter 4 - Review",
-    path: "science/19-science-ch4-review.html"
+    path: "grade5/science/19-science-ch4-review.html"
   },
   {
     id: "g5-20-science-ch3-4-enrichment",
@@ -388,7 +388,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-3-4",
     title: "Chapters 3 & 4 - Enrichment",
-    path: "science/20-science-ch3&4-enrichment.html"
+    path: "grade5/science/20-science-ch3&4-enrichment.html"
   },
   {
     id: "g5-21-science-ch5-l1",
@@ -398,7 +398,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-5",
     title: "Chapter 5 - Lesson 1",
-    path: "science/21-science-ch5-l1.html"
+    path: "grade5/science/21-science-ch5-l1.html"
   },
   {
     id: "g5-22-science-ch5-l2",
@@ -408,7 +408,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-5",
     title: "Chapter 5 - Lesson 2",
-    path: "science/22-science-ch5-l2.html"
+    path: "grade5/science/22-science-ch5-l2.html"
   },
   {
     id: "g5-23-science-ch5-l3",
@@ -418,7 +418,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-5",
     title: "Chapter 5 - Lesson 3",
-    path: "science/23-science-ch5-l3.html"
+    path: "grade5/science/23-science-ch5-l3.html"
   },
   {
     id: "g5-24-science-ch5-review",
@@ -428,7 +428,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-5",
     title: "Chapter 5 - Review",
-    path: "science/24-science-ch5-review.html"
+    path: "grade5/science/24-science-ch5-review.html"
   },
   {
     id: "g5-25-science-ch6-l1",
@@ -438,7 +438,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-6",
     title: "Chapter 6 - Lesson 1",
-    path: "science/25-science-ch6-l1.html"
+    path: "grade5/science/25-science-ch6-l1.html"
   },
   {
     id: "g5-26-science-ch6-l2",
@@ -448,7 +448,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-6",
     title: "Chapter 6 - Lesson 2",
-    path: "science/26-science-ch6-l2.html"
+    path: "grade5/science/26-science-ch6-l2.html"
   },
   {
     id: "g5-27-science-ch6-l3",
@@ -458,7 +458,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-6",
     title: "Chapter 6 - Lesson 3",
-    path: "science/27-science-ch6-l3.html"
+    path: "grade5/science/27-science-ch6-l3.html"
   },
   {
     id: "g5-28-science-ch6-review",
@@ -468,7 +468,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-6",
     title: "Chapter 6 - Review",
-    path: "science/28-science-ch6-review.html"
+    path: "grade5/science/28-science-ch6-review.html"
   },
   {
     id: "g5-29-science-ch7-l1",
@@ -478,7 +478,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-7",
     title: "Chapter 7 - Lesson 1",
-    path: "science/29-science-ch7-l1.html"
+    path: "grade5/science/29-science-ch7-l1.html"
   },
   {
     id: "g5-30-science-ch7-l2",
@@ -488,7 +488,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-7",
     title: "Chapter 7 - Lesson 2",
-    path: "science/30-science-ch7-l2.html"
+    path: "grade5/science/30-science-ch7-l2.html"
   },
   {
     id: "g5-31-science-ch7-l3",
@@ -498,7 +498,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-7",
     title: "Chapter 7 - Lesson 3",
-    path: "science/31-science-ch7-l3.html"
+    path: "grade5/science/31-science-ch7-l3.html"
   },
   {
     id: "g5-32-science-ch7-review",
@@ -508,7 +508,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-7",
     title: "Chapter 7 - Review",
-    path: "science/32-science-ch7-review.html"
+    path: "grade5/science/32-science-ch7-review.html"
   },
   {
     id: "g5-33-science-ch8-l1",
@@ -518,7 +518,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-8",
     title: "Chapter 8 - Lesson 1",
-    path: "science/33-science-ch8-l1.html"
+    path: "grade5/science/33-science-ch8-l1.html"
   },
   {
     id: "g5-34-science-ch8-l2",
@@ -528,7 +528,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-8",
     title: "Chapter 8 - Lesson 2",
-    path: "science/34-science-ch8-l2.html"
+    path: "grade5/science/34-science-ch8-l2.html"
   },
   {
     id: "g5-35-science-ch8-l3",
@@ -538,7 +538,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-8",
     title: "Chapter 8 - Lesson 3",
-    path: "science/35-science-ch8-l3.html"
+    path: "grade5/science/35-science-ch8-l3.html"
   },
   {
     id: "g5-36-science-ch8-review",
@@ -548,7 +548,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-8",
     title: "Chapter 8 - Review",
-    path: "science/36-science-ch8-review.html"
+    path: "grade5/science/36-science-ch8-review.html"
   },
   {
     id: "g5-37-science-ch9-l1",
@@ -558,7 +558,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-9",
     title: "Chapter 9 - Lesson 1",
-    path: "science/37-science-ch9-l1.html"
+    path: "grade5/science/37-science-ch9-l1.html"
   },
   {
     id: "g5-38-science-ch9-l2",
@@ -568,7 +568,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-9",
     title: "Chapter 9 - Lesson 2",
-    path: "science/38-science-ch9-l2.html"
+    path: "grade5/science/38-science-ch9-l2.html"
   },
   {
     id: "g5-39-science-ch9-l3",
@@ -578,7 +578,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-9",
     title: "Chapter 9 - Lesson 3",
-    path: "science/39-science-ch9-l3.html"
+    path: "grade5/science/39-science-ch9-l3.html"
   },
   {
     id: "g5-40-science-ch9-review",
@@ -588,7 +588,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-9",
     title: "Chapter 9 - Review",
-    path: "science/40-science-ch9-review.html"
+    path: "grade5/science/40-science-ch9-review.html"
   },
   {
     id: "g5-41-science-ch9-enrichment",
@@ -598,7 +598,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "ch-9",
     title: "Chapter 9 - Enrichment",
-    path: "science/41-science-ch9-enrichment.html"
+    path: "grade5/science/41-science-ch9-enrichment.html"
   },
   {
     id: "g5-42-science-inquiry-fair-tests",
@@ -608,7 +608,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "inquiry",
     title: "Inquiry - Fair Tests",
-    path: "science/42-science-inquiry-fair-tests.html"
+    path: "grade5/science/42-science-inquiry-fair-tests.html"
   },
   {
     id: "g5-43-science-inquiry-microscope",
@@ -618,7 +618,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "inquiry",
     title: "Inquiry - Microscope",
-    path: "science/43-science-inquiry-microscope.html"
+    path: "grade5/science/43-science-inquiry-microscope.html"
   },
   {
     id: "g5-44-science-inquiry-tracking-changes",
@@ -628,7 +628,7 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "inquiry",
     title: "Inquiry - Tracking Changes",
-    path: "science/44-science-inquiry-tracking-changes.html"
+    path: "grade5/science/44-science-inquiry-tracking-changes.html"
   },
   {
     id: "g5-45-science-inquiry-cycle",
@@ -638,11 +638,11 @@ const LESSONS = [
     subjectLabel: "Science",
     unit: "inquiry",
     title: "Inquiry - Cycle",
-    path: "science/45-science-inquiry-cycle.html"
+    path: "grade5/science/45-science-inquiry-cycle.html"
   },
 
   // ==========================================
-  // الصف الخامس الابتدائي — الدراسات الاجتماعية (social/)
+  // الصف الخامس الابتدائي — الدراسات الاجتماعية (grade5/social/)
   // ==========================================
   {
     id: "g5-01-social-u1-l1",
@@ -652,7 +652,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-1",
     title: "الدرس الأول - الوحدة الأولى",
-    path: "social/01-Social-U1-L1.html"
+    path: "grade5/social/01-Social-U1-L1.html"
   },
   {
     id: "g5-02-social-u1-l2",
@@ -662,7 +662,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-1",
     title: "الدرس الثاني - الوحدة الأولى",
-    path: "social/02-Social-U1-L2.html"
+    path: "grade5/social/02-Social-U1-L2.html"
   },
   {
     id: "g5-03-social-u1-l3",
@@ -672,7 +672,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-1",
     title: "الدرس الثالث - الوحدة الأولى",
-    path: "social/03-Social-U1-L3.html"
+    path: "grade5/social/03-Social-U1-L3.html"
   },
   {
     id: "g5-04-social-u1-l4",
@@ -682,7 +682,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-1",
     title: "الدرس الرابع - الوحدة الأولى",
-    path: "social/04-Social-U1-L4.html"
+    path: "grade5/social/04-Social-U1-L4.html"
   },
   {
     id: "g5-05-unit1-assessment",
@@ -692,7 +692,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-1",
     title: "تقييم الوحدة الأولى",
-    path: "social/05-Unit1-Assessment.html"
+    path: "grade5/social/05-Unit1-Assessment.html"
   },
   {
     id: "g5-06-social-u2-l1",
@@ -702,7 +702,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-2",
     title: "الدرس الأول - الوحدة الثانية",
-    path: "social/06-Social-U2-L1.html"
+    path: "grade5/social/06-Social-U2-L1.html"
   },
   {
     id: "g5-07-social-u2-l2",
@@ -712,7 +712,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-2",
     title: "الدرس الثاني - الوحدة الثانية",
-    path: "social/07-Social-U2-L2.html"
+    path: "grade5/social/07-Social-U2-L2.html"
   },
   {
     id: "g5-08-social-u2-l3",
@@ -722,7 +722,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-2",
     title: "الدرس الثالث - الوحدة الثانية",
-    path: "social/08-Social-U2-L3.html"
+    path: "grade5/social/08-Social-U2-L3.html"
   },
   {
     id: "g5-09-social-u2-l4",
@@ -732,7 +732,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-2",
     title: "الدرس الرابع - الوحدة الثانية",
-    path: "social/09-Social-U2-L4.html"
+    path: "grade5/social/09-Social-U2-L4.html"
   },
   {
     id: "g5-10-unit2-assessment",
@@ -742,7 +742,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-2",
     title: "تقييم الوحدة الثانية",
-    path: "social/10-Unit2-Assessment.html"
+    path: "grade5/social/10-Unit2-Assessment.html"
   },
   {
     id: "g5-11-social-u3-l1",
@@ -752,7 +752,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-3",
     title: "الدرس الأول - الوحدة الثالثة",
-    path: "social/11-Social-U3-L1.html"
+    path: "grade5/social/11-Social-U3-L1.html"
   },
   {
     id: "g5-12-social-u3-l2",
@@ -762,7 +762,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-3",
     title: "الدرس الثاني - الوحدة الثالثة",
-    path: "social/12-Social-U3-L2.html"
+    path: "grade5/social/12-Social-U3-L2.html"
   },
   {
     id: "g5-13-social-u3-l3",
@@ -772,7 +772,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-3",
     title: "الدرس الثالث - الوحدة الثالثة",
-    path: "social/13-Social-U3-L3.html"
+    path: "grade5/social/13-Social-U3-L3.html"
   },
   {
     id: "g5-14-unit3-assessment",
@@ -782,7 +782,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "unit-3",
     title: "تقييم الوحدة الثالثة",
-    path: "social/14-Unit3-Assessment.html"
+    path: "grade5/social/14-Unit3-Assessment.html"
   },
   {
     id: "g5-15-first-term-general-review",
@@ -792,7 +792,7 @@ const LESSONS = [
     subjectLabel: "الدراسات الاجتماعية",
     unit: "general-review",
     title: "مراجعة عامة - الفصل الدراسي الأول",
-    path: "social/15-First-Term-General-Review.html"
+    path: "grade5/social/15-First-Term-General-Review.html"
   },
 
   // ==========================================
