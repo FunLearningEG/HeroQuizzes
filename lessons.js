@@ -1,5 +1,24 @@
 // lessons.js — HeroQuizzes
-// يضم ملفات الصف الخامس الابتدائي (عربي، علوم، دراسات) والصف الثالث الإعدادي (علوم)
+// يضم جميع الصفوف من KG1 وKG2، ومن الأول إلى السادس الابتدائي، ومن الأول إلى الثالث الإعدادي
+
+const ALL_GRADES = [
+  // المرحلة التمهيدية (KG1 & KG2)
+  { stage: "kg1", stageLabel: "KG1", stageGroup: "kg" },
+  { stage: "kg2", stageLabel: "KG2", stageGroup: "kg" },
+
+  // المرحلة الابتدائية (من الأول إلى السادس)
+  { stage: "grade1", stageLabel: "الصف الأول الابتدائي", stageGroup: "primary" },
+  { stage: "grade2", stageLabel: "الصف الثاني الابتدائي", stageGroup: "primary" },
+  { stage: "grade3", stageLabel: "الصف الثالث الابتدائي", stageGroup: "primary" },
+  { stage: "grade4", stageLabel: "الصف الرابع الابتدائي", stageGroup: "primary" },
+  { stage: "grade5", stageLabel: "الصف الخامس الابتدائي", stageGroup: "primary" },
+  { stage: "grade6", stageLabel: "الصف السادس الابتدائي", stageGroup: "primary" },
+
+  // المرحلة الإعدادية (من الأول إلى الثالث)
+  { stage: "prep1", stageLabel: "الصف الأول الإعدادي", stageGroup: "prep" },
+  { stage: "prep2", stageLabel: "الصف الثاني الإعدادي", stageGroup: "prep" },
+  { stage: "prep3", stageLabel: "الصف الثالث الإعدادي", stageGroup: "prep" }
+];
 
 const LESSONS = [
   // ==========================================
@@ -820,7 +839,7 @@ const LESSONS = [
   {
     id: "03-science-u1-l3",
     stage: "prep3",
-    stageLabel: "الصف الخامس الابتدائي",
+    stageLabel: "الصف الثالث الإعدادي",
     subject: "science",
     subjectLabel: "Science",
     unit: "unit-1",
@@ -839,30 +858,29 @@ const LESSONS = [
   }
 ];
 
+function getGradesByStageGroup(stageGroup) {
+  if (!stageGroup) return ALL_GRADES;
+  return ALL_GRADES.filter((g) => g.stageGroup === stageGroup);
+}
+
 function getLessonsByStage(stage) {
   if (!stage) return LESSONS;
-  return LESSONS.filter(item => item.stage === stage);
+  return LESSONS.filter((item) => item.stage === stage);
 }
 
 function getLessonsByStageAndSubject(stage, subject) {
   return LESSONS.filter(
-    item => (!stage || item.stage === stage) && (!subject || item.subject === subject)
+    (item) => (!stage || item.stage === stage) && (!subject || item.subject === subject)
   );
 }
 
 function getStages() {
-  const map = new Map();
-  LESSONS.forEach(item => {
-    if (!map.has(item.stage)) {
-      map.set(item.stage, { stage: item.stage, stageLabel: item.stageLabel });
-    }
-  });
-  return Array.from(map.values());
+  return ALL_GRADES.map(({ stage, stageLabel }) => ({ stage, stageLabel }));
 }
 
 function getSubjectsByStage(stage) {
   const map = new Map();
-  LESSONS.filter(item => !stage || item.stage === stage).forEach(item => {
+  LESSONS.filter((item) => !stage || item.stage === stage).forEach((item) => {
     if (!map.has(item.subject)) {
       map.set(item.subject, { subject: item.subject, subjectLabel: item.subjectLabel });
     }
