@@ -45,7 +45,7 @@
 
     .hero {
       text-align: center;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
       padding: 28px 20px;
       background: linear-gradient(180deg, rgba(24, 36, 51, 0.85), rgba(18, 27, 38, 0.75));
       border: 1px solid var(--border-subtle);
@@ -70,7 +70,6 @@
       margin: 0 0 8px;
       font-size: clamp(1.6rem, 3vw, 2.25rem);
       font-weight: 700;
-      letter-spacing: -0.01em;
     }
 
     .hero p {
@@ -78,6 +77,50 @@
       max-width: 620px;
       color: var(--text-secondary);
       font-size: 0.98rem;
+    }
+
+    .resume-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid rgba(7, 115, 155, 0.45);
+    }
+
+    .resume-banner.visible {
+      display: flex;
+    }
+
+    .resume-text {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .resume-text span {
+      color: #8fd3ea;
+      font-weight: 700;
+    }
+
+    .resume-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .resume-link:hover {
+      background: var(--accent-hover);
     }
 
     .step-section {
@@ -95,7 +138,6 @@
       margin-bottom: 14px;
       font-size: 1rem;
       font-weight: 700;
-      color: var(--text-primary);
     }
 
     .step-num {
@@ -143,7 +185,7 @@
 
     .toolbar {
       display: grid;
-      grid-template-columns: minmax(220px, 1.4fr) minmax(180px, 0.9fr) auto;
+      grid-template-columns: minmax(220px, 1.4fr) minmax(160px, 0.85fr) minmax(150px, 0.85fr) auto;
       gap: 12px;
       align-items: center;
       margin-bottom: 14px;
@@ -190,6 +232,13 @@
       color: var(--text-secondary);
     }
 
+    .stats-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     .progress-pill {
       padding: 6px 12px;
       border-radius: var(--radius-pill);
@@ -200,9 +249,25 @@
       font-size: 0.85rem;
     }
 
+    .clear-progress-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .clear-progress-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
     .lessons-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 14px;
     }
 
@@ -215,8 +280,6 @@
       border-radius: var(--radius-md);
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
-      text-decoration: none;
-      color: inherit;
       transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
     }
 
@@ -224,6 +287,10 @@
       transform: translateY(-2px);
       border-color: rgba(7, 115, 155, 0.65);
       background: #1d2c3e;
+    }
+
+    .lesson-card.completed {
+      border-color: var(--success-border);
     }
 
     .lesson-meta {
@@ -243,10 +310,47 @@
       unicode-bidi: isolate;
     }
 
-    .lesson-cta {
-      font-size: 0.85rem;
-      font-weight: 600;
+    .lesson-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .lesson-link {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
       color: #7ccbe6;
+    }
+
+    .complete-toggle {
+      appearance: none;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .complete-toggle.is-done {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
     }
 
     :is(button, a, input, select):focus-visible {
@@ -254,7 +358,13 @@
       outline-offset: 2px;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 860px) {
+      .toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
       .toolbar {
         grid-template-columns: 1fr;
       }
@@ -266,8 +376,15 @@
     <header class="hero">
       <div class="brand-badge">HeroQuizzes • FunLearningEG</div>
       <h1>منصة الدروس والاختبارات التفاعلية</h1>
-      <p>اختر المرحلة الدراسية ثم المادة لعرض الدروس والاختبارات والوصول إليها مباشرة.</p>
+      <p>اختر المرحلة الدراسية ثم المادة لعرض الدروس والاختبارات ومتابعة تقدمك.</p>
     </header>
+
+    <div id="resumeBanner" class="resume-banner">
+      <div class="resume-text">
+        آخر درس تم فتحه: <span id="resumeTitle"></span>
+      </div>
+      <a id="resumeLink" class="resume-link" href="#">استئناف الدرس ←</a>
+    </div>
 
     <section class="step-section" aria-labelledby="step-stage-title">
       <div class="step-header" id="step-stage-title">
@@ -296,18 +413,26 @@
           id="searchInput"
           class="input-control"
           type="search"
-          placeholder="ابحث باسم الدرس أو الوحدة أو رقم الملف..."
+          placeholder="ابحث باسم الدرس أو الوحدة أو رقم الملف... (/)"
           aria-label="بحث في الدروس والاختبارات"
         />
         <select id="unitFilter" class="select-control" aria-label="تصفية حسب الوحدة أو الفصل">
           <option value="">كل الوحدات / الفصول</option>
+        </select>
+        <select id="statusFilter" class="select-control" aria-label="تصفية حسب حالة الإنجاز">
+          <option value="all">كل الدروس</option>
+          <option value="incomplete">غير المنجزة فقط</option>
+          <option value="completed">المكتملة فقط</option>
         </select>
         <button id="resetBtn" class="reset-btn" type="button">إعادة ضبط</button>
       </div>
 
       <div class="stats-bar">
         <div id="countText">عدد العناصر المعروضة: 0</div>
-        <div id="progressText" class="progress-pill">تم إنجاز 0 من 0 في هذه المادة</div>
+        <div class="stats-actions">
+          <div id="progressText" class="progress-pill">تم إنجاز 0 من 0 في هذه المادة</div>
+          <button id="clearProgressBtn" class="clear-progress-btn" type="button">تصفير الإنجاز</button>
+        </div>
       </div>
 
       <div id="lessonsGrid" class="lessons-grid"></div>
@@ -316,20 +441,46 @@
 
   <script src="lessons.js"></script>
   <script>
+    const STORAGE_DONE_KEY = "heroquizzes_done_v1";
+    const STORAGE_LAST_KEY = "heroquizzes_last_v1";
+
     const stages = getStages();
     let selectedStage = stages[0]?.stage || "";
     let selectedSubject = "";
     let selectedUnit = "";
+    let selectedStatus = "all";
     let searchQuery = "";
+
+    let completedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE_KEY) || "[]"));
 
     const stagesContainer = document.getElementById("stagesContainer");
     const subjectsContainer = document.getElementById("subjectsContainer");
     const unitFilter = document.getElementById("unitFilter");
+    const statusFilter = document.getElementById("statusFilter");
     const searchInput = document.getElementById("searchInput");
     const resetBtn = document.getElementById("resetBtn");
+    const clearProgressBtn = document.getElementById("clearProgressBtn");
     const countText = document.getElementById("countText");
     const progressText = document.getElementById("progressText");
     const lessonsGrid = document.getElementById("lessonsGrid");
+    const resumeBanner = document.getElementById("resumeBanner");
+    const resumeTitle = document.getElementById("resumeTitle");
+    const resumeLink = document.getElementById("resumeLink");
+
+    function saveCompleted() {
+      localStorage.setItem(STORAGE_DONE_KEY, JSON.stringify([...completedIds]));
+    }
+
+    function renderResumeBanner() {
+      const last = JSON.parse(localStorage.getItem(STORAGE_LAST_KEY) || "null");
+      if (!last || !last.path) {
+        resumeBanner.classList.remove("visible");
+        return;
+      }
+      resumeTitle.textContent = `${last.title} (${last.subjectLabel})`;
+      resumeLink.href = last.path;
+      resumeBanner.classList.add("visible");
+    }
 
     function renderStages() {
       stagesContainer.innerHTML = "";
@@ -391,32 +542,78 @@
       const baseList = getLessonsByStageAndSubject(selectedStage, selectedSubject);
       const q = searchQuery.trim().toLowerCase();
 
+      const doneInSubject = baseList.filter((l) => completedIds.has(l.id)).length;
+      const pct = baseList.length ? Math.round((doneInSubject / baseList.length) * 100) : 0;
+
       const filtered = baseList.filter((item) => {
+        const isDone = completedIds.has(item.id);
         const matchesUnit = !selectedUnit || item.unit === selectedUnit;
+        const matchesStatus =
+          selectedStatus === "all" ||
+          (selectedStatus === "completed" && isDone) ||
+          (selectedStatus === "incomplete" && !isDone);
         const matchesQuery =
           !q ||
           item.title.toLowerCase().includes(q) ||
           item.path.toLowerCase().includes(q) ||
           (item.unit && item.unit.toLowerCase().includes(q));
-        return matchesUnit && matchesQuery;
+        return matchesUnit && matchesStatus && matchesQuery;
       });
 
       countText.textContent = `عدد العناصر المعروضة: ${filtered.length}`;
-      progressText.textContent = `تم إنجاز 0 من ${baseList.length} في هذه المادة`;
+      progressText.textContent = `تم إنجاز ${doneInSubject} من ${baseList.length} (${pct}%) في هذه المادة`;
 
       lessonsGrid.innerHTML = "";
+      if (!filtered.length) {
+        lessonsGrid.innerHTML = `<div class="empty-state">لا توجد دروس مطابقة للفلاتر أو البحث الحالي.</div>`;
+        return;
+      }
+
       filtered.forEach((lesson) => {
-        const card = document.createElement("a");
-        card.className = "lesson-card";
-        card.href = lesson.path;
+        const isDone = completedIds.has(lesson.id);
+        const card = document.createElement("article");
+        card.className = `lesson-card ${isDone ? "completed" : ""}`;
+
         card.innerHTML = `
-          <div class="lesson-meta">
-            <span>${lesson.unit || ""}</span>
-            <span>${lesson.subjectLabel}</span>
+          <div>
+            <div class="lesson-meta">
+              <span>${lesson.unit || ""}</span>
+              <span>${lesson.subjectLabel}</span>
+            </div>
+            <h2 class="lesson-title">${lesson.title}</h2>
           </div>
-          <h2 class="lesson-title">${lesson.title}</h2>
-          <span class="lesson-cta">بدء الدرس / الاختبار ←</span>
+          <div class="lesson-footer">
+            <a class="lesson-link" href="${lesson.path}">بدء الدرس ←</a>
+            <button type="button" class="complete-toggle ${isDone ? "is-done" : ""}">
+              ${isDone ? "✓ مكتمل" : "تحديد كمكتمل"}
+            </button>
+          </div>
         `;
+
+        const link = card.querySelector(".lesson-link");
+        link.addEventListener("click", () => {
+          localStorage.setItem(
+            STORAGE_LAST_KEY,
+            JSON.stringify({
+              id: lesson.id,
+              title: lesson.title,
+              subjectLabel: lesson.subjectLabel,
+              path: lesson.path
+            })
+          );
+        });
+
+        const toggleBtn = card.querySelector(".complete-toggle");
+        toggleBtn.addEventListener("click", () => {
+          if (completedIds.has(lesson.id)) {
+            completedIds.delete(lesson.id);
+          } else {
+            completedIds.add(lesson.id);
+          }
+          saveCompleted();
+          renderLessons();
+        });
+
         lessonsGrid.appendChild(card);
       });
     }
@@ -431,14 +628,40 @@
       renderLessons();
     });
 
-    resetBtn.addEventListener("click", () => {
-      searchQuery = "";
-      selectedUnit = "";
-      searchInput.value = "";
-      unitFilter.value = "";
+    statusFilter.addEventListener("change", (e) => {
+      selectedStatus = e.target.value;
       renderLessons();
     });
 
+    resetBtn.addEventListener("click", () => {
+      searchQuery = "";
+      selectedUnit = "";
+      selectedStatus = "all";
+      searchInput.value = "";
+      unitFilter.value = "";
+      statusFilter.value = "all";
+      renderLessons();
+    });
+
+    clearProgressBtn.addEventListener("click", () => {
+      const baseList = getLessonsByStageAndSubject(selectedStage, selectedSubject);
+      baseList.forEach((l) => completedIds.delete(l.id));
+      saveCompleted();
+      renderLessons();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === "Escape" && document.activeElement === searchInput) {
+        searchQuery = "";
+        searchInput.value = "";
+        renderLessons();
+      }
+    });
+
+    renderResumeBanner();
     renderStages();
     renderSubjects();
     populateUnits();
