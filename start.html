@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HeroQuizzes — تسجيل الطالب والمرحلة</title>
+  <title>HeroQuizzes — حساب الطالب والمرحلة الدراسية</title>
   <style>
     :root {
       --bg-base: #0b1118;
@@ -40,7 +40,7 @@
 
     .card-shell {
       width: 100%;
-      max-width: 680px;
+      max-width: 660px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -67,15 +67,9 @@
     }
 
     .header h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.45rem, 3vw, 1.95rem);
-      font-weight: 700;
-    }
-
-    .header p {
       margin: 0;
-      color: var(--text-secondary);
-      font-size: 0.94rem;
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      font-weight: 700;
     }
 
     .block {
@@ -90,7 +84,7 @@
       color: var(--text-primary);
     }
 
-    .name-row {
+    .student-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
@@ -119,7 +113,6 @@
     }
 
     .stage-option {
-      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -202,14 +195,13 @@
   <main class="card-shell">
     <header class="header">
       <div class="badge">HeroQuizzes</div>
-      <h1>أهلاً بك في منصة الاختبارات</h1>
-      <p>اكتب اسمك أو اختر حسابك وحدد مرحلتك الدراسية للبدء</p>
+      <h1>حساب الطالب والمرحلة الدراسية</h1>
     </header>
 
     <form id="entryForm" novalidate>
       <div class="block">
-        <label class="block-title" for="studentNameInput">اسم الطالب</label>
-        <div class="name-row">
+        <label class="block-title" for="studentNameInput">حساب الطالب</label>
+        <div class="student-row">
           <select id="savedStudentsSelect" class="select-control" aria-label="الطلاب المحفوظون">
             <option value="">-- اختر طالباً محفوظاً --</option>
           </select>
@@ -217,26 +209,26 @@
             id="studentNameInput"
             class="input-control"
             type="text"
-            placeholder="أو اكتب اسم الطالب..."
+            placeholder="أو اكتب اسم طالب جديد..."
             autocomplete="name"
           />
         </div>
       </div>
 
       <div class="block">
-        <span class="block-title">المرحلة الدراسية</span>
+        <span class="block-title">المراحل الدراسية</span>
         <div class="stages-grid" role="radiogroup" aria-label="اختر المرحلة الدراسية">
-          <button type="button" class="stage-option" data-stage="kg" data-label="المرحلة التمهيدية">
+          <button type="button" class="stage-option" data-stage="kg">
             <span class="stage-name">المرحلة التمهيدية</span>
             <span class="stage-sub">KG1 &amp; KG2</span>
           </button>
 
-          <button type="button" class="stage-option" data-stage="primary" data-label="المرحلة الابتدائية">
+          <button type="button" class="stage-option" data-stage="primary">
             <span class="stage-name">المرحلة الابتدائية</span>
             <span class="stage-sub">Primary</span>
           </button>
 
-          <button type="button" class="stage-option" data-stage="prep" data-label="المرحلة الإعدادية">
+          <button type="button" class="stage-option" data-stage="prep">
             <span class="stage-name">المرحلة الإعدادية</span>
             <span class="stage-sub">Preparatory</span>
           </button>
@@ -244,7 +236,7 @@
       </div>
 
       <div id="errorMsg" class="error-msg" role="alert"></div>
-      <button type="submit" class="submit-btn">متابعة إلى الدروس والاختبارات ←</button>
+      <button type="submit" class="submit-btn">دخول ←</button>
     </form>
   </main>
 
@@ -298,8 +290,7 @@
     savedStudentsSelect.addEventListener("change", () => {
       if (savedStudentsSelect.value) {
         studentNameInput.value = savedStudentsSelect.value;
-        const profiles = getProfiles();
-        const prof = profiles[savedStudentsSelect.value];
+        const prof = getProfiles()[savedStudentsSelect.value];
         if (prof && prof.stage) {
           selectedStage = prof.stage;
           highlightStage();
@@ -325,7 +316,7 @@
       const name = studentNameInput.value.trim();
 
       if (!name) {
-        errorMsg.textContent = "من فضلك اكتب اسم الطالب أو اختر طالباً محفوظاً.";
+        errorMsg.textContent = "من فضلك اختر حساب طالب أو اكتب اسماً جديداً.";
         studentNameInput.focus();
         return;
       }
