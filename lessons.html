@@ -544,32 +544,16 @@
       activeStudent = Object.keys(profiles)[0];
     }
 
-    const allGrades = getStages();
-    const stageToGradesMap = {
-      kg: [],
-      primary: ["grade5"],
-      prep: ["prep3"]
-    };
-
     const rawStageChoice =
       paramStage ||
       localStorage.getItem(STORAGE_SELECTED_STAGE_KEY) ||
       profiles[activeStudent]?.stage ||
       "primary";
 
-    const noticeBanner = document.getElementById("noticeBanner");
-    let availableGrades = allGrades;
-
-    if (rawStageChoice === "kg") {
-      noticeBanner.textContent =
-        "تم اختيار المرحلة التمهيدية (KG1 & KG2). لا توجد صفوف أو دروس تمهيدية مضافة في lessons.js بعد، لذلك تم عرض الصفوف المتاحة حالياً.";
-      noticeBanner.classList.add("visible");
-    } else if (stageToGradesMap[rawStageChoice]) {
-      const matched = allGrades.filter((g) => stageToGradesMap[rawStageChoice].includes(g.stage));
-      if (matched.length > 0) {
-        availableGrades = matched;
-      }
-    }
+    const availableGrades =
+      typeof getGradesByStageGroup === "function"
+        ? getGradesByStageGroup(rawStageChoice)
+        : getStages();
 
     if (rawStageChoice) {
       localStorage.setItem(STORAGE_SELECTED_STAGE_KEY, rawStageChoice);
@@ -578,7 +562,13 @@
       }
     }
 
-    let selectedGrade = availableGrades[0]?.stage || allGrades[0]?.stage || "";
+    function pickInitialGrade(grades) {
+      if (!Array.isArray(grades) || grades.length === 0) return "";
+      const withLessons = grades.find((g) => getLessonsByStage(g.stage).length > 0);
+      return withLessons ? withLessons.stage : grades[0].stage;
+    }
+
+    let selectedGrade = pickInitialGrade(availableGrades);
     let selectedSubject = "";
     let selectedUnit = "";
     let selectedStatus = "all";
@@ -602,6 +592,7 @@
     const exportBtn = document.getElementById("exportBtn");
     const importBtn = document.getElementById("importBtn");
     const importFileInput = document.getElementById("importFileInput");
+    const noticeBanner = document.getElementById("noticeBanner");
 
     const gradesContainer = document.getElementById("gradesContainer");
     const subjectsContainer = document.getElementById("subjectsContainer");
@@ -641,6 +632,17 @@
       resumeBanner.classList.add("visible");
     }
 
+    function updateEmptyGradeNotice() {
+      const gradeLessons = getLessonsByStage(selectedGrade);
+      const gradeObj = availableGrades.find((g) => g.stage === selectedGrade);
+      if (gradeLessons.length === 0) {
+        noticeBanner.textContent = `لم تتم إضافة دروس أو اختبارات لـ (${gradeObj?.stageLabel || selectedGrade}) بعد.`;
+        noticeBanner.classList.add("visible");
+      } else {
+        noticeBanner.classList.remove("visible");
+      }
+    }
+
     function renderGrades() {
       gradesContainer.innerHTML = "";
       availableGrades.forEach((gr) => {
@@ -656,6 +658,7 @@
           renderGrades();
           renderSubjects();
           populateUnits();
+          updateEmptyGradeNotice();
           renderLessons();
         };
         gradesContainer.appendChild(btn);
@@ -668,6 +671,12 @@
         selectedSubject = subjects[0]?.subject || "";
       }
       subjectsContainer.innerHTML = "";
+
+      if (subjects.length === 0) {
+        subjectsContainer.innerHTML = `<span style="color: var(--text-muted); font-size: 0.9rem;">لا توجد مواد مضافة لهذا الصف بعد.</span>`;
+        return;
+      }
+
       subjects.forEach((sub) => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -869,6 +878,7 @@
     renderGrades();
     renderSubjects();
     populateUnits();
+    updateEmptyGradeNotice();
     renderLessons();
   </script>
 </body>
