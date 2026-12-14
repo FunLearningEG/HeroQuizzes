@@ -79,7 +79,7 @@
     }
 
     .block {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .block-title {
@@ -125,7 +125,7 @@
       justify-content: center;
       text-align: center;
       gap: 6px;
-      padding: 18px 12px;
+      padding: 20px 12px;
       border-radius: var(--radius-md);
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
@@ -143,9 +143,9 @@
 
     .stage-option.active {
       background: var(--accent-soft);
-      border-color: var(--accent-hover);
+      border-color: #2aa8cf;
       color: var(--text-primary);
-      box-shadow: inset 0 0 0 1px rgba(7, 115, 155, 0.5);
+      box-shadow: inset 0 0 0 1px rgba(42, 168, 207, 0.45);
     }
 
     .stage-name {
@@ -162,27 +162,9 @@
 
     .error-msg {
       min-height: 22px;
-      margin-bottom: 10px;
+      margin-top: 8px;
       font-size: 0.88rem;
       color: #f29b9b;
-    }
-
-    .submit-btn {
-      width: 100%;
-      height: 48px;
-      border: 1px solid #2aa8cf;
-      border-radius: var(--radius-md);
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.18s ease, transform 0.15s ease;
-    }
-
-    .submit-btn:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
     }
 
     :is(button, input, select):focus-visible {
@@ -202,49 +184,45 @@
     <header class="header">
       <div class="badge">HeroQuizzes</div>
       <h1>أهلاً بك في منصة الاختبارات</h1>
-      <p>اكتب اسمك أو اختر حسابك وحدد مرحلتك الدراسية للبدء</p>
+      <p>اكتب اسمك أو اختر حسابك ثم اضغط على مرحلتك الدراسية للدخول مباشرة</p>
     </header>
 
-    <form id="entryForm" novalidate>
-      <div class="block">
-        <label class="block-title" for="studentNameInput">اسم الطالب</label>
-        <div class="student-row">
-          <select id="savedStudentsSelect" class="select-control" aria-label="الطلاب المحفوظون">
-            <option value="">-- اختر طالباً محفوظاً --</option>
-          </select>
-          <input
-            id="studentNameInput"
-            class="input-control"
-            type="text"
-            placeholder="أو اكتب اسم طالب جديد..."
-            autocomplete="name"
-          />
-        </div>
+    <div class="block">
+      <label class="block-title" for="studentNameInput">اسم الطالب</label>
+      <div class="student-row">
+        <select id="savedStudentsSelect" class="select-control" aria-label="الطلاب المحفوظون">
+          <option value="">-- اختر طالباً محفوظاً --</option>
+        </select>
+        <input
+          id="studentNameInput"
+          class="input-control"
+          type="text"
+          placeholder="أو اكتب اسم طالب جديد..."
+          autocomplete="name"
+        />
       </div>
+    </div>
 
-      <div class="block">
-        <span class="block-title">المرحلة الدراسية</span>
-        <div class="stages-grid" role="radiogroup" aria-label="اختر المرحلة الدراسية">
-          <button type="button" class="stage-option" data-stage="kg">
-            <span class="stage-name">المرحلة التمهيدية</span>
-            <span class="stage-sub">KG1 &amp; KG2</span>
-          </button>
+    <div class="block">
+      <span class="block-title">المرحلة الدراسية</span>
+      <div class="stages-grid" role="group" aria-label="اختر المرحلة الدراسية">
+        <button type="button" class="stage-option" data-stage="kg">
+          <span class="stage-name">المرحلة التمهيدية</span>
+          <span class="stage-sub">KG1 &amp; KG2</span>
+        </button>
 
-          <button type="button" class="stage-option" data-stage="primary">
-            <span class="stage-name">المرحلة الابتدائية</span>
-            <span class="stage-sub">Primary</span>
-          </button>
+        <button type="button" class="stage-option" data-stage="primary">
+          <span class="stage-name">المرحلة الابتدائية</span>
+          <span class="stage-sub">Primary</span>
+        </button>
 
-          <button type="button" class="stage-option" data-stage="prep">
-            <span class="stage-name">المرحلة الإعدادية</span>
-            <span class="stage-sub">Preparatory</span>
-          </button>
-        </div>
+        <button type="button" class="stage-option" data-stage="prep">
+          <span class="stage-name">المرحلة الإعدادية</span>
+          <span class="stage-sub">Preparatory</span>
+        </button>
       </div>
-
       <div id="errorMsg" class="error-msg" role="alert"></div>
-      <button type="submit" class="submit-btn">متابعة إلى الدروس والاختبارات ←</button>
-    </form>
+    </div>
   </main>
 
   <script>
@@ -256,7 +234,6 @@
     const studentNameInput = document.getElementById("studentNameInput");
     const stageButtons = [...document.querySelectorAll(".stage-option")];
     const errorMsg = document.getElementById("errorMsg");
-    const entryForm = document.getElementById("entryForm");
 
     let selectedStage = localStorage.getItem(STORAGE_SELECTED_STAGE_KEY) || "";
 
@@ -298,6 +275,37 @@
       });
     }
 
+    function enterStageDirectly(stageKey) {
+      const name = studentNameInput.value.trim() || savedStudentsSelect.value.trim();
+
+      selectedStage = stageKey;
+      highlightStage();
+
+      if (!name) {
+        errorMsg.textContent = "من فضلك اكتب اسم الطالب أو اختر حساباً محفوظاً أولاً.";
+        studentNameInput.focus();
+        return;
+      }
+
+      errorMsg.textContent = "";
+
+      const profiles = getProfiles();
+      if (!profiles[name]) {
+        profiles[name] = { done: [], last: null, stage: selectedStage, scores: {} };
+      } else {
+        profiles[name].stage = selectedStage;
+      }
+
+      localStorage.setItem(STORAGE_PROFILES_KEY, JSON.stringify(profiles));
+      localStorage.setItem(STORAGE_ACTIVE_KEY, name);
+      localStorage.setItem(STORAGE_SELECTED_STAGE_KEY, selectedStage);
+
+      const url = new URL("lessons.html", window.location.href);
+      url.searchParams.set("student", name);
+      url.searchParams.set("stage", selectedStage);
+      window.location.href = url.toString();
+    }
+
     savedStudentsSelect.addEventListener("change", () => {
       if (savedStudentsSelect.value) {
         studentNameInput.value = savedStudentsSelect.value;
@@ -316,42 +324,8 @@
 
     stageButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        selectedStage = btn.dataset.stage;
-        highlightStage();
-        errorMsg.textContent = "";
+        enterStageDirectly(btn.dataset.stage);
       });
-    });
-
-    entryForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = studentNameInput.value.trim();
-
-      if (!name) {
-        errorMsg.textContent = "من فضلك اكتب اسم الطالب أو اختر طالباً محفوظاً.";
-        studentNameInput.focus();
-        return;
-      }
-
-      if (!selectedStage) {
-        errorMsg.textContent = "من فضلك اختر المرحلة الدراسية.";
-        return;
-      }
-
-      const profiles = getProfiles();
-      if (!profiles[name]) {
-        profiles[name] = { done: [], last: null, stage: selectedStage, scores: {} };
-      } else {
-        profiles[name].stage = selectedStage;
-      }
-
-      localStorage.setItem(STORAGE_PROFILES_KEY, JSON.stringify(profiles));
-      localStorage.setItem(STORAGE_ACTIVE_KEY, name);
-      localStorage.setItem(STORAGE_SELECTED_STAGE_KEY, selectedStage);
-
-      const url = new URL("lessons.html", window.location.href);
-      url.searchParams.set("student", name);
-      url.searchParams.set("stage", selectedStage);
-      window.location.href = url.toString();
     });
 
     populateSavedStudents();
