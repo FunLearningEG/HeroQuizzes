@@ -19,6 +19,9 @@
       --success-soft: rgba(45, 138, 117, 0.18);
       --success-border: rgba(45, 138, 117, 0.45);
       --success-text: #7fd4c0;
+      --warn-soft: rgba(196, 148, 58, 0.16);
+      --warn-border: rgba(196, 148, 58, 0.45);
+      --warn-text: #f3cf87;
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-pill: 999px;
@@ -116,6 +119,10 @@
       color: var(--text-primary);
       font-size: 0.9rem;
       padding: 0 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .input-control::placeholder {
@@ -142,6 +149,21 @@
     .action-btn:hover,
     .reset-btn:hover {
       border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .notice-banner {
+      display: none;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-md);
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 0.9rem;
+    }
+
+    .notice-banner.visible {
+      display: block;
     }
 
     .resume-banner {
@@ -408,7 +430,7 @@
     <header class="hero">
       <div class="brand-badge">HeroQuizzes • FunLearningEG</div>
       <h1>منصة الدروس والاختبارات التفاعلية</h1>
-      <p>اختر حساب الطالب أو أنشئ ملفاً جديداً لحفظ تقدم الدروس وآخر درس تم فتحه.</p>
+      <p>اختر المرحلة الدراسية ثم المادة لعرض الدروس والاختبارات ومتابعة تقدمك.</p>
     </header>
 
     <section class="student-bar" aria-label="إدارة حسابات الطلاب">
@@ -423,6 +445,7 @@
           aria-label="اسم طالب جديد"
         />
         <button id="addStudentBtn" class="action-btn primary" type="button">إضافة طالب</button>
+        <a id="switchStudentStageLink" class="action-btn" href="start.html">تبديل الطالب / المرحلة</a>
       </div>
 
       <div class="student-group">
@@ -431,6 +454,8 @@
         <input id="importFileInput" type="file" accept="application/json" hidden />
       </div>
     </section>
+
+    <div id="noticeBanner" class="notice-banner" role="status"></div>
 
     <div id="resumeBanner" class="resume-banner">
       <div class="resume-text">
@@ -496,6 +521,11 @@
   <script>
     const STORAGE_PROFILES_KEY = "heroquizzes_profiles_v1";
     const STORAGE_ACTIVE_KEY = "heroquizzes_active_student_v1";
+    const STORAGE_SELECTED_STAGE_KEY = "heroquizzes_selected_stage_v1";
+
+    const params = new URLSearchParams(window.location.search);
+    const paramStudent = (params.get("student") || "").trim();
+    const paramStage = (params.get("stage") || "").trim();
 
     function loadProfiles() {
       const raw = JSON.parse(localStorage.getItem(STORAGE_PROFILES_KEY) || "null");
@@ -503,15 +533,51 @@
         return raw;
       }
       return {
-        "طالب افتراضي": { done: [], last: null }
+        "طالب افتراضي": { done: [], last: null, stage: "primary" }
       };
     }
 
     let profiles = loadProfiles();
-    let activeStudent = localStorage.getItem(STORAGE_ACTIVE_KEY);
+    let activeStudent = paramStudent || localStorage.getItem(STORAGE_ACTIVE_KEY) || "";
+
+    if (paramStudent && !profiles[paramStudent]) {
+      profiles[paramStudent] = { done: [], last: null, stage: paramStage || "primary" };
+    }
     if (!activeStudent || !profiles[activeStudent]) {
       activeStudent = Object.keys(profiles)[0];
     }
+
+    const stages = getStages();
+    const stageMap = {
+      kg: null,
+      primary: "grade5",
+      prep: "prep3"
+    };
+
+    const rawStageChoice = paramStage || localStorage.getItem(STORAGE_SELECTED_STAGE_KEY) || profiles[activeStudent]?.stage || "";
+    const mappedStage = stageMap[rawStageChoice] !== undefined ? stageMap[rawStageChoice] : rawStageChoice;
+
+    const noticeBanner = document.getElementById("noticeBanner");
+    let selectedStage = stages[0]?.stage || "";
+
+    if (rawStageChoice === "kg") {
+      noticeBanner.textContent = "تم اختيار المرحلة التمهيدية (KG1 & KG2). لا توجد دروس تمهيدية مضافة في lessons.js بعد، لذلك تم عرض المرحلة المتاحة حالياً.";
+      noticeBanner.classList.add("visible");
+    } else if (mappedStage && stages.some((s) => s.stage === mappedStage)) {
+      selectedStage = mappedStage;
+    }
+
+    if (rawStageChoice) {
+      localStorage.setItem(STORAGE_SELECTED_STAGE_KEY, rawStageChoice);
+      if (profiles[activeStudent]) {
+        profiles[activeStudent].stage = rawStageChoice;
+      }
+    }
+
+    let selectedSubject = "";
+    let selectedUnit = "";
+    let selectedStatus = "all";
+    let searchQuery = "";
 
     function saveAll() {
       localStorage.setItem(STORAGE_PROFILES_KEY, JSON.stringify(profiles));
@@ -520,17 +586,12 @@
 
     function getCurrentProfile() {
       if (!profiles[activeStudent]) {
-        profiles[activeStudent] = { done: [], last: null };
+        profiles[activeStudent] = { done: [], last: null, stage: rawStageChoice || "primary" };
       }
       return profiles[activeStudent];
     }
 
-    const stages = getStages();
-    let selectedStage = stages[0]?.stage || "";
-    let selectedSubject = "";
-    let selectedUnit = "";
-    let selectedStatus = "all";
-    let searchQuery = "";
+    saveAll();
 
     const studentSelect = document.getElementById("studentSelect");
     const newStudentInput = document.getElementById("newStudentInput");
@@ -587,6 +648,7 @@
         btn.textContent = st.stageLabel;
         btn.onclick = () => {
           selectedStage = st.stage;
+          noticeBanner.classList.remove("visible");
           const subs = getSubjectsByStage(selectedStage);
           selectedSubject = subs[0]?.subject || "";
           selectedUnit = "";
@@ -725,7 +787,7 @@
       const name = newStudentInput.value.trim();
       if (!name) return;
       if (!profiles[name]) {
-        profiles[name] = { done: [], last: null };
+        profiles[name] = { done: [], last: null, stage: rawStageChoice || "primary" };
       }
       activeStudent = name;
       newStudentInput.value = "";
@@ -761,7 +823,8 @@
           const targetName = (parsed.student && String(parsed.student).trim()) || activeStudent;
           const doneList = Array.isArray(parsed.data?.done) ? parsed.data.done : [];
           const lastObj = parsed.data?.last || null;
-          profiles[targetName] = { done: doneList, last: lastObj };
+          const stg = parsed.data?.stage || rawStageChoice || "primary";
+          profiles[targetName] = { done: doneList, last: lastObj, stage: stg };
           activeStudent = targetName;
           saveAll();
           renderStudentSelect();
