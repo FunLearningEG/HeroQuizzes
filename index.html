@@ -40,13 +40,13 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 32px 20px 56px;
+      padding: 28px 20px 56px;
     }
 
     .hero {
       text-align: center;
-      margin-bottom: 24px;
-      padding: 28px 20px;
+      margin-bottom: 20px;
+      padding: 24px 20px;
       background: linear-gradient(180deg, rgba(24, 36, 51, 0.85), rgba(18, 27, 38, 0.75));
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -63,12 +63,12 @@
       color: #8fd3ea;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
       font-weight: 700;
     }
 
@@ -76,7 +76,72 @@
       margin: 0 auto;
       max-width: 620px;
       color: var(--text-secondary);
-      font-size: 0.98rem;
+      font-size: 0.95rem;
+    }
+
+    .student-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    .student-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .student-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #8fd3ea;
+    }
+
+    .input-control,
+    .select-control,
+    .reset-btn,
+    .action-btn {
+      height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      padding: 0 14px;
+    }
+
+    .input-control::placeholder {
+      color: var(--text-muted);
+    }
+
+    .action-btn,
+    .reset-btn {
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .action-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    .action-btn.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .action-btn:hover,
+    .reset-btn:hover {
+      border-color: rgba(148, 163, 184, 0.35);
     }
 
     .resume-banner {
@@ -98,7 +163,6 @@
 
     .resume-text {
       font-size: 0.92rem;
-      color: var(--text-primary);
     }
 
     .resume-text span {
@@ -117,10 +181,6 @@
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 600;
-    }
-
-    .resume-link:hover {
-      background: var(--accent-hover);
     }
 
     .step-section {
@@ -189,34 +249,6 @@
       gap: 12px;
       align-items: center;
       margin-bottom: 14px;
-    }
-
-    .input-control,
-    .select-control,
-    .reset-btn {
-      height: 42px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      font-size: 0.92rem;
-      padding: 0 14px;
-    }
-
-    .input-control::placeholder {
-      color: var(--text-muted);
-    }
-
-    .reset-btn {
-      cursor: pointer;
-      color: var(--text-secondary);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .reset-btn:hover {
-      color: var(--text-primary);
-      border-color: rgba(148, 163, 184, 0.35);
     }
 
     .stats-bar {
@@ -376,12 +408,33 @@
     <header class="hero">
       <div class="brand-badge">HeroQuizzes • FunLearningEG</div>
       <h1>منصة الدروس والاختبارات التفاعلية</h1>
-      <p>اختر المرحلة الدراسية ثم المادة لعرض الدروس والاختبارات ومتابعة تقدمك.</p>
+      <p>اختر حساب الطالب أو أنشئ ملفاً جديداً لحفظ تقدم الدروس وآخر درس تم فتحه.</p>
     </header>
+
+    <section class="student-bar" aria-label="إدارة حسابات الطلاب">
+      <div class="student-group">
+        <span class="student-label">حساب الطالب:</span>
+        <select id="studentSelect" class="select-control" aria-label="اختر حساب الطالب"></select>
+        <input
+          id="newStudentInput"
+          class="input-control"
+          type="text"
+          placeholder="اسم طالب جديد..."
+          aria-label="اسم طالب جديد"
+        />
+        <button id="addStudentBtn" class="action-btn primary" type="button">إضافة طالب</button>
+      </div>
+
+      <div class="student-group">
+        <button id="exportBtn" class="action-btn" type="button">تصدير تقدم الطالب</button>
+        <button id="importBtn" class="action-btn" type="button">استيراد تقدم</button>
+        <input id="importFileInput" type="file" accept="application/json" hidden />
+      </div>
+    </section>
 
     <div id="resumeBanner" class="resume-banner">
       <div class="resume-text">
-        آخر درس تم فتحه: <span id="resumeTitle"></span>
+        آخر درس فتحه <strong id="resumeStudentName"></strong>: <span id="resumeTitle"></span>
       </div>
       <a id="resumeLink" class="resume-link" href="#">استئناف الدرس ←</a>
     </div>
@@ -431,7 +484,7 @@
         <div id="countText">عدد العناصر المعروضة: 0</div>
         <div class="stats-actions">
           <div id="progressText" class="progress-pill">تم إنجاز 0 من 0 في هذه المادة</div>
-          <button id="clearProgressBtn" class="clear-progress-btn" type="button">تصفير الإنجاز</button>
+          <button id="clearProgressBtn" class="clear-progress-btn" type="button">تصفير إنجاز الطالب</button>
         </div>
       </div>
 
@@ -441,8 +494,36 @@
 
   <script src="lessons.js"></script>
   <script>
-    const STORAGE_DONE_KEY = "heroquizzes_done_v1";
-    const STORAGE_LAST_KEY = "heroquizzes_last_v1";
+    const STORAGE_PROFILES_KEY = "heroquizzes_profiles_v1";
+    const STORAGE_ACTIVE_KEY = "heroquizzes_active_student_v1";
+
+    function loadProfiles() {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_PROFILES_KEY) || "null");
+      if (raw && typeof raw === "object" && Object.keys(raw).length > 0) {
+        return raw;
+      }
+      return {
+        "طالب افتراضي": { done: [], last: null }
+      };
+    }
+
+    let profiles = loadProfiles();
+    let activeStudent = localStorage.getItem(STORAGE_ACTIVE_KEY);
+    if (!activeStudent || !profiles[activeStudent]) {
+      activeStudent = Object.keys(profiles)[0];
+    }
+
+    function saveAll() {
+      localStorage.setItem(STORAGE_PROFILES_KEY, JSON.stringify(profiles));
+      localStorage.setItem(STORAGE_ACTIVE_KEY, activeStudent);
+    }
+
+    function getCurrentProfile() {
+      if (!profiles[activeStudent]) {
+        profiles[activeStudent] = { done: [], last: null };
+      }
+      return profiles[activeStudent];
+    }
 
     const stages = getStages();
     let selectedStage = stages[0]?.stage || "";
@@ -451,7 +532,12 @@
     let selectedStatus = "all";
     let searchQuery = "";
 
-    let completedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE_KEY) || "[]"));
+    const studentSelect = document.getElementById("studentSelect");
+    const newStudentInput = document.getElementById("newStudentInput");
+    const addStudentBtn = document.getElementById("addStudentBtn");
+    const exportBtn = document.getElementById("exportBtn");
+    const importBtn = document.getElementById("importBtn");
+    const importFileInput = document.getElementById("importFileInput");
 
     const stagesContainer = document.getElementById("stagesContainer");
     const subjectsContainer = document.getElementById("subjectsContainer");
@@ -463,20 +549,30 @@
     const countText = document.getElementById("countText");
     const progressText = document.getElementById("progressText");
     const lessonsGrid = document.getElementById("lessonsGrid");
+
     const resumeBanner = document.getElementById("resumeBanner");
+    const resumeStudentName = document.getElementById("resumeStudentName");
     const resumeTitle = document.getElementById("resumeTitle");
     const resumeLink = document.getElementById("resumeLink");
 
-    function saveCompleted() {
-      localStorage.setItem(STORAGE_DONE_KEY, JSON.stringify([...completedIds]));
+    function renderStudentSelect() {
+      studentSelect.innerHTML = "";
+      Object.keys(profiles).forEach((name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        if (name === activeStudent) opt.selected = true;
+        studentSelect.appendChild(opt);
+      });
     }
 
     function renderResumeBanner() {
-      const last = JSON.parse(localStorage.getItem(STORAGE_LAST_KEY) || "null");
+      const last = getCurrentProfile().last;
       if (!last || !last.path) {
         resumeBanner.classList.remove("visible");
         return;
       }
+      resumeStudentName.textContent = activeStudent;
       resumeTitle.textContent = `${last.title} (${last.subjectLabel})`;
       resumeLink.href = last.path;
       resumeBanner.classList.add("visible");
@@ -539,14 +635,16 @@
     }
 
     function renderLessons() {
+      const profile = getCurrentProfile();
+      const doneSet = new Set(profile.done || []);
       const baseList = getLessonsByStageAndSubject(selectedStage, selectedSubject);
       const q = searchQuery.trim().toLowerCase();
 
-      const doneInSubject = baseList.filter((l) => completedIds.has(l.id)).length;
+      const doneInSubject = baseList.filter((l) => doneSet.has(l.id)).length;
       const pct = baseList.length ? Math.round((doneInSubject / baseList.length) * 100) : 0;
 
       const filtered = baseList.filter((item) => {
-        const isDone = completedIds.has(item.id);
+        const isDone = doneSet.has(item.id);
         const matchesUnit = !selectedUnit || item.unit === selectedUnit;
         const matchesStatus =
           selectedStatus === "all" ||
@@ -561,7 +659,7 @@
       });
 
       countText.textContent = `عدد العناصر المعروضة: ${filtered.length}`;
-      progressText.textContent = `تم إنجاز ${doneInSubject} من ${baseList.length} (${pct}%) في هذه المادة`;
+      progressText.textContent = `${activeStudent}: تم إنجاز ${doneInSubject} من ${baseList.length} (${pct}%)`;
 
       lessonsGrid.innerHTML = "";
       if (!filtered.length) {
@@ -570,7 +668,7 @@
       }
 
       filtered.forEach((lesson) => {
-        const isDone = completedIds.has(lesson.id);
+        const isDone = doneSet.has(lesson.id);
         const card = document.createElement("article");
         card.className = `lesson-card ${isDone ? "completed" : ""}`;
 
@@ -590,33 +688,92 @@
           </div>
         `;
 
-        const link = card.querySelector(".lesson-link");
-        link.addEventListener("click", () => {
-          localStorage.setItem(
-            STORAGE_LAST_KEY,
-            JSON.stringify({
-              id: lesson.id,
-              title: lesson.title,
-              subjectLabel: lesson.subjectLabel,
-              path: lesson.path
-            })
-          );
+        card.querySelector(".lesson-link").addEventListener("click", () => {
+          profile.last = {
+            id: lesson.id,
+            title: lesson.title,
+            subjectLabel: lesson.subjectLabel,
+            path: lesson.path
+          };
+          saveAll();
         });
 
-        const toggleBtn = card.querySelector(".complete-toggle");
-        toggleBtn.addEventListener("click", () => {
-          if (completedIds.has(lesson.id)) {
-            completedIds.delete(lesson.id);
+        card.querySelector(".complete-toggle").addEventListener("click", () => {
+          const next = new Set(profile.done || []);
+          if (next.has(lesson.id)) {
+            next.delete(lesson.id);
           } else {
-            completedIds.add(lesson.id);
+            next.add(lesson.id);
           }
-          saveCompleted();
+          profile.done = [...next];
+          saveAll();
           renderLessons();
         });
 
         lessonsGrid.appendChild(card);
       });
     }
+
+    studentSelect.addEventListener("change", (e) => {
+      activeStudent = e.target.value;
+      saveAll();
+      renderResumeBanner();
+      renderLessons();
+    });
+
+    addStudentBtn.addEventListener("click", () => {
+      const name = newStudentInput.value.trim();
+      if (!name) return;
+      if (!profiles[name]) {
+        profiles[name] = { done: [], last: null };
+      }
+      activeStudent = name;
+      newStudentInput.value = "";
+      saveAll();
+      renderStudentSelect();
+      renderResumeBanner();
+      renderLessons();
+    });
+
+    exportBtn.addEventListener("click", () => {
+      const payload = {
+        student: activeStudent,
+        data: getCurrentProfile()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `heroquizzes-${activeStudent}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    importBtn.addEventListener("click", () => importFileInput.click());
+
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const targetName = (parsed.student && String(parsed.student).trim()) || activeStudent;
+          const doneList = Array.isArray(parsed.data?.done) ? parsed.data.done : [];
+          const lastObj = parsed.data?.last || null;
+          profiles[targetName] = { done: doneList, last: lastObj };
+          activeStudent = targetName;
+          saveAll();
+          renderStudentSelect();
+          renderResumeBanner();
+          renderLessons();
+        } catch {
+          alert("تعذر قراءة ملف التقدم.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
 
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
@@ -644,14 +801,15 @@
     });
 
     clearProgressBtn.addEventListener("click", () => {
-      const baseList = getLessonsByStageAndSubject(selectedStage, selectedSubject);
-      baseList.forEach((l) => completedIds.delete(l.id));
-      saveCompleted();
+      const profile = getCurrentProfile();
+      const baseIds = new Set(getLessonsByStageAndSubject(selectedStage, selectedSubject).map((l) => l.id));
+      profile.done = (profile.done || []).filter((id) => !baseIds.has(id));
+      saveAll();
       renderLessons();
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement !== searchInput) {
+      if (e.key === "/" && document.activeElement !== searchInput && document.activeElement !== newStudentInput) {
         e.preventDefault();
         searchInput.focus();
       } else if (e.key === "Escape" && document.activeElement === searchInput) {
@@ -661,6 +819,7 @@
       }
     });
 
+    renderStudentSelect();
     renderResumeBanner();
     renderStages();
     renderSubjects();
