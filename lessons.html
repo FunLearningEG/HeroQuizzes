@@ -297,13 +297,19 @@
     }
 
     .progress-pill {
-      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 7px 14px;
       border-radius: var(--radius-pill);
       background: var(--success-soft);
       border: 1px solid var(--success-border);
       color: var(--success-text);
       font-weight: 600;
       font-size: 0.85rem;
+      line-height: 1.4;
+      unicode-bidi: isolate;
     }
 
     .clear-progress-btn {
@@ -527,6 +533,14 @@
     const paramStudent = (params.get("student") || "").trim();
     const paramStage = (params.get("stage") || "").trim();
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function loadProfiles() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_PROFILES_KEY) || "null");
@@ -736,7 +750,10 @@
       });
 
       countText.textContent = `عدد العناصر المعروضة: ${filtered.length}`;
-      progressText.textContent = `${activeStudent}: تم إنجاز ${doneInSubject} من ${baseList.length} (${pct}%)`;
+      progressText.innerHTML =
+        `<span>${escapeHtml(activeStudent)}:</span>` +
+        `<span>تم إنجاز <bdi dir="ltr">${doneInSubject}</bdi> من <bdi dir="ltr">${baseList.length}</bdi></span>` +
+        `<bdi dir="ltr">(${pct}%)</bdi>`;
 
       lessonsGrid.innerHTML = "";
       if (!filtered.length) {
