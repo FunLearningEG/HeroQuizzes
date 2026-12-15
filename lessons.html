@@ -270,7 +270,7 @@
 
     .toolbar {
       display: grid;
-      grid-template-columns: minmax(220px, 1.4fr) minmax(160px, 0.85fr) minmax(150px, 0.85fr) auto;
+      grid-template-columns: minmax(200px, 1.4fr) minmax(150px, 0.85fr) minmax(145px, 0.85fr) auto;
       gap: 12px;
       align-items: center;
       margin-bottom: 14px;
@@ -415,9 +415,14 @@
       outline-offset: 2px;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .toolbar {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #resetBtn {
+        grid-column: 1 / -1;
+        width: 100%;
       }
     }
 
@@ -871,6 +876,17 @@
         searchInput.value = "";
         renderLessons();
       }
+    });
+
+    window.addEventListener("pageshow", () => {
+      profiles = loadProfiles();
+      const latestActive = localStorage.getItem(STORAGE_ACTIVE_KEY);
+      if (latestActive && profiles[latestActive]) {
+        activeStudent = latestActive;
+      }
+      renderStudentBadge();
+      renderResumeBanner();
+      renderLessons();
     });
 
     renderStudentBadge();
