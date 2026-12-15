@@ -21,6 +21,7 @@ jobs:
 
           ROOT = Path(".")
           TARGET_FOLDERS = ["grade5", "prep3"]
+          THEME_LINK = '  <link rel="stylesheet" href="../../quiz-theme.css" />\n'
           PROGRESS_SCRIPT = '  <script src="../../quiz-progress.js"></script>\n'
 
           HOOK_CALL = (
@@ -54,6 +55,12 @@ jobs:
                   text = html_file.read_text(encoding="utf-8")
                   before = text
 
+                  if "quiz-theme.css" not in text:
+                      if "</head>" in text:
+                          text = text.replace("</head>", f"{THEME_LINK}</head>", 1)
+                      elif "</body>" in text:
+                          text = text.replace("</body>", f"{THEME_LINK}</body>", 1)
+
                   if "quiz-progress.js" not in text and "</body>" in text:
                       text = text.replace("</body>", f"{PROGRESS_SCRIPT}</body>", 1)
 
@@ -83,6 +90,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "chore: hook quiz-progress.js and fix return links in quiz pages"
+            git commit -m "chore: hook quiz-theme.css and quiz-progress.js into quiz pages"
             git push
           fi
