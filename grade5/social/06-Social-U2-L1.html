@@ -166,6 +166,14 @@
     }
 
     function showResult() {
+      if (window.HeroQuizProgress) {
+        const _score = typeof score !== "undefined" ? Number(score) : undefined;
+        const _total = typeof activeQuestions !== "undefined" && Array.isArray(activeQuestions)
+          ? activeQuestions.length
+          : (typeof ALL_QUESTIONS !== "undefined" && Array.isArray(ALL_QUESTIONS) ? ALL_QUESTIONS.length : undefined);
+        window.HeroQuizProgress.markCompleted({ score: _score, total: _total });
+      }
+
       progressFillEl.style.width = "100%"; questionViewEl.style.display = "none"; resultBoxEl.style.display = "block";
       const total = activeQuestions.length; document.getElementById("final-score").textContent = `${score}/${total}`; document.getElementById("final-percent").textContent = `${Math.round((score / total) * 100)}%`;
       const msgEl = document.getElementById("result-msg"); const subEl = document.getElementById("result-sub");
@@ -185,5 +193,6 @@
     nextBtnEl.addEventListener("click", () => { currentIdx += 1; if (currentIdx < activeQuestions.length) renderQuestion(); else showResult(); });
     retryWrongBtnEl.addEventListener("click", startWrongOnlyQuiz); restartBtnEl.addEventListener("click", startFullQuiz); renderQuestion();
   </script>
+  <script src="../../quiz-progress.js"></script>
 </body>
 </html>

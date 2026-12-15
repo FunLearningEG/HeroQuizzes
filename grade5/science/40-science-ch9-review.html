@@ -373,6 +373,14 @@
     }
 
     function showResult() {
+      if (window.HeroQuizProgress) {
+        const _score = typeof score !== "undefined" ? Number(score) : undefined;
+        const _total = typeof activeQuestions !== "undefined" && Array.isArray(activeQuestions)
+          ? activeQuestions.length
+          : (typeof ALL_QUESTIONS !== "undefined" && Array.isArray(ALL_QUESTIONS) ? ALL_QUESTIONS.length : undefined);
+        window.HeroQuizProgress.markCompleted({ score: _score, total: _total });
+      }
+
       progressFillEl.style.width = "100%";
       questionViewEl.style.display = "none";
       resultBoxEl.style.display = "block";
@@ -418,5 +426,6 @@
     restartBtnEl.addEventListener("click", startFullQuiz);
     renderQuestion();
   </script>
+  <script src="../../quiz-progress.js"></script>
 </body>
 </html>
