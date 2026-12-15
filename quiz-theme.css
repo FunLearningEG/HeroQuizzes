@@ -86,6 +86,44 @@ a.btn {
   border-radius: var(--qz-radius-md);
 }
 
+/* توحيد شارة المسار العلوية وزر السؤال التالي وشريط التقدم */
+[class*="breadcrumb"],
+[class*="trail"],
+[class*="path-badge"],
+.lesson-badge,
+.unit-badge {
+  background: var(--qz-accent-soft) !important;
+  background-image: none !important;
+  color: #8fd3ea !important;
+  border: 1px solid rgba(7, 115, 155, 0.42) !important;
+  border-radius: var(--qz-radius-pill) !important;
+}
+
+[class*="next"],
+button[id*="next"],
+a[id*="next"],
+.btn-next {
+  background: var(--qz-accent) !important;
+  background-image: none !important;
+  border: 1px solid var(--qz-accent-hover) !important;
+  color: #ffffff !important;
+}
+
+[class*="next"]:hover,
+button[id*="next"]:hover,
+a[id*="next"]:hover,
+.btn-next:hover {
+  background: var(--qz-accent-hover) !important;
+  background-image: none !important;
+}
+
+[class*="progress-bar"] > div,
+[class*="progress-fill"],
+.progress-bar-fill,
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #045d7d, #2d8a75) !important;
+}
+
 :is(a, button, input, select, [role="button"]):focus-visible {
   outline: 2px solid #5bc0de !important;
   outline-offset: 2px;
