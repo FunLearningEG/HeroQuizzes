@@ -39,6 +39,12 @@ jobs:
               r"(function\s+renderResult\s*\([^)]*\)\s*\{)",
           ]
 
+          BAD_HOME_PATTERNS = [
+              (re.compile(r'''(href\s*=\s*["'])(?:\.\./|/|\./)?(?:index|lessons)\.html(?=["'])'''), r"\1../../lessons.html"),
+              (re.compile(r'''((?:window\.)?location(?:\.href)?\s*=\s*["'])(?:\.\./|/|\./)?(?:index|lessons)\.html(?=["'])'''), r"\1../../lessons.html"),
+              (re.compile(r'''(location\.assign\(\s*["'])(?:\.\./|/|\./)?(?:index|lessons)\.html(?=["']\s*\))'''), r"\1../../lessons.html"),
+          ]
+
           updated = []
           for folder in TARGET_FOLDERS:
               base = ROOT / folder
@@ -47,13 +53,19 @@ jobs:
               for html_file in sorted(base.rglob("*.html")):
                   text = html_file.read_text(encoding="utf-8")
                   before = text
+
                   if "quiz-progress.js" not in text and "</body>" in text:
                       text = text.replace("</body>", f"{PROGRESS_SCRIPT}</body>", 1)
+
                   if "HeroQuizProgress.markCompleted" not in text:
                       for pat in RESULT_FUNC_PATTERNS:
                           if re.search(pat, text):
                               text = re.sub(pat, r"\1\n" + HOOK_CALL, text, count=1)
                               break
+
+                  for bad_re, replacement in BAD_HOME_PATTERNS:
+                      text = bad_re.sub(replacement, text)
+
                   if text != before:
                       html_file.write_text(text, encoding="utf-8")
                       updated.append(str(html_file))
@@ -71,6 +83,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "chore: hook quiz-progress.js into quiz pages"
+            git commit -m "chore: hook quiz-progress.js and fix return links in quiz pages"
             git push
           fi
