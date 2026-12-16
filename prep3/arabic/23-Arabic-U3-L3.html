@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>23-Arabic-U3-L3.html | مستقبل مصر في الزراعة + اسم الآلة + تطبيقات الهمزة المتطرفة</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.85;
+      padding: 24px 16px 72px;
+      direction: rtl;
+      text-align: right;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 1.85rem; margin-bottom: 8px; color: #ffffff; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+    .exam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      margin-bottom: 22px;
+    }
+    .score-box { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.08rem; color: #e2e8f0; margin: 14px 0 8px; }
+    p { margin-bottom: 10px; color: #e2e8f0; }
+    ul, ol { padding-right: 22px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; color: #cbd5e1; }
+    .passage-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      color: #f8fafc;
+      font-size: 1.03rem;
+    }
+    .poem-box {
+      background: rgba(129, 140, 248, 0.1);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 1.06rem;
+      color: #ffffff;
+    }
+    .verse { margin: 8px 0; }
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .q-title { font-weight: 700; color: #f8fafc; margin-bottom: 10px; }
+    .options label {
+      display: block;
+      margin: 7px 0;
+      cursor: pointer;
+      color: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .options label:hover { background: rgba(255,255,255,0.04); }
+    .options input { margin-left: 8px; }
+    .q-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #ffffff;
+      margin-top: 6px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    button:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.95rem;
+    }
+    .feedback.show { display: block; }
+    .feedback.incorrect {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #fecaca;
+    }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      background: var(--surface-2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: right;
+      color: #e2e8f0;
+    }
+    th { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
+    .term-chip {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin: 4px;
+      font-size: 0.92rem;
+    }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">الصف الثالث الإعدادي • الوحدة الثالثة • الدرس الثالث</div>
+      <h1>مستقبل مصر في الزراعة + اسم الآلة + تطبيقات الهمزة المتطرفة</h1>
+      <p class="subtitle">نص قراءة • القواعد النحوية • القواعد الإملائية</p>
+    </header>
+    
+    <section>
+      <h2>أولًا: نص القراءة — مستقبل مصر في الزراعة</h2>
+      <div class="passage-box">
+        <p>ينطلق مشروع «مستقبل مصر للتنمية الزراعية» بروح التفكير الخلاق والتخطيط الطموح والعمل الجاد؛ ليكون قاطرة زراعية كبرى تستهدف استصلاح مساحات واسعة من الأراضي في مناطق متعددة (مثل الصحراء الغربية، والدلتا الجديدة، والكفرة، وشمال سيناء، وأسوان، وبني سويف، والمنيا) لتعزيز الأمن الغذائي وتحقيق الاكتفاء الذاتي ودعم الصادرات وتوفير فرص العمل المباشرة وغير المباشرة وتوطين صناعة الآلات الزراعية.</p>
+        <p>ولمواجهة التحدي الأكبر المتمثل في توفير مصادر ري دائمة، تعتمد الدولة على معالجة مياه الصرف الزراعي بأحدث التقنيات وإعادة استخدامها، والاعتماد المقنن على المياه الجوفية ومنع السحب الجائر، وتطبيق نظم الري الحديثة كالري بالتنقيط؛ حفاظًا على كل قطرة ماء وصونًا لحقوق الأجيال القادمة.</p>
+        <p>كما يمتد الأثر العمراني والسكاني بإقامة مجتمعات عمرانية متكاملة ومصانع للتعبئة والتغليف وشبكات طرق حديثة تخفف التكدس السكاني وتفتح آفاقًا جديدة للحياة والتنمية المستدامة.</p>
+      </div>
+      <h3>أهم المفردات</h3>
+      <table>
+        <tr><th>الكلمة</th><th>معناها</th><th>الكلمة</th><th>معناها / مضادها</th></tr>
+        <tr><td>تتبناها</td><td>تدعمها وترعاها وتعمل على تنفيذها</td><td>المقنن</td><td>المضبوط المدروس بدقة</td></tr>
+        <tr><td>السحب الجائر</td><td>الاستهلاك الزائد عن الحد × الرشيد المنظم</td><td>العمران</td><td>البناء والتشييد × الخراب</td></tr>
+        <tr><td>التكدس</td><td>التزاحم الشديد</td><td>النماء</td><td>النمو والتقدم والازدهار</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>ثانيًا: القواعد النحوية — اسم الآلة</h2>
+      <ul>
+        <li><strong>تعريفه:</strong> اسم مشتق أو جامد يدل على الأداة أو الآلة التي يُؤدّى بها الفعل، ويُعرب حسب موقعه في الجملة، ويُذكر ويُؤنث ويُثنّى ويُجمع.</li>
+        <li><strong>اسم الآلة المشتق:</strong> له فعل مأخوذ منه، وله أوزان قديمة (مثل: مِفْعَل، مِفْعَال، مِفْعَلَة كالمِبرد والمِنشار والمِكنسة) وأوزان حديثة (مثل: فَعَّالة، فَاعِلة، فَاعُول كالثلاجة والساقية والحاسوب).</li>
+        <li><strong>اسم الآلة الجامد:</strong> غير مشتق من فعل وليس له فعل يُصاغ منه، مثل: (الفأس، القلم، السيف، الرمح، الشوكة).</li>
+      </ul>
+    </section>
+    
+  </div>
+</body>
+</html>

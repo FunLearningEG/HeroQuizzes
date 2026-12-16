@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20-Arabic-U3-L1-test.html | اختبار: بناء المستقبل في عصر الآلة (نص استماع)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.85;
+      padding: 24px 16px 72px;
+      direction: rtl;
+      text-align: right;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 1.85rem; margin-bottom: 8px; color: #ffffff; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+    .exam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      margin-bottom: 22px;
+    }
+    .score-box { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.08rem; color: #e2e8f0; margin: 14px 0 8px; }
+    p { margin-bottom: 10px; color: #e2e8f0; }
+    ul, ol { padding-right: 22px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; color: #cbd5e1; }
+    .passage-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      color: #f8fafc;
+      font-size: 1.03rem;
+    }
+    .poem-box {
+      background: rgba(129, 140, 248, 0.1);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 1.06rem;
+      color: #ffffff;
+    }
+    .verse { margin: 8px 0; }
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .q-title { font-weight: 700; color: #f8fafc; margin-bottom: 10px; }
+    .options label {
+      display: block;
+      margin: 7px 0;
+      cursor: pointer;
+      color: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .options label:hover { background: rgba(255,255,255,0.04); }
+    .options input { margin-left: 8px; }
+    .q-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #ffffff;
+      margin-top: 6px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    button:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.95rem;
+    }
+    .feedback.show { display: block; }
+    .feedback.incorrect {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #fecaca;
+    }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      background: var(--surface-2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: right;
+      color: #e2e8f0;
+    }
+    th { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
+    .term-chip {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin: 4px;
+      font-size: 0.92rem;
+    }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">اختبار الدرس الأول • الوحدة الثالثة</div>
+      <h1>اختبار: بناء المستقبل في عصر الآلة (نص استماع)</h1>
+      <p class="subtitle">تقييم تفاعلي على محاور الدرس الأول وفهم المسموع والتمييز بين الحقيقة والرأي</p>
+    </header>
+
+    <div class="exam-bar">
+      <div class="score-box" id="scoreSummary">النتيجة في الاختيار من متعدد: لم تُصحَّح بعد (0 / 5)</div>
+      <div class="actions-row">
+        <button type="button" onclick="gradeAllMcq()">تسليم وتصحيح الاختياري</button>
+        <button type="button" class="btn-secondary" onclick="toggleAllModelAnswers()">إظهار / إخفاء كل الإجابات النموذجية</button>
+        <button type="button" class="btn-danger" onclick="resetExam()">إعادة الاختبار</button>
+      </div>
+    </div>
+
+    
+
+    <section>
+      <h2>أولًا: أسئلة الاختيار من متعدد (5 أسئلة)</h2>
+      
+        <div class="q-card">
+          <p class="q-title">1. ما الذي يميز الإنسان عن الذكاء الاصطناعي في بناء المستقبل؟</p>
+          <div class="options"><label><input type="radio" name="mcq1" value="a" /> سرعة تخزين البيانات فقط</label>
+<label><input type="radio" name="mcq1" value="b" /> الوعي والمشاعر والتجارب الحياتية والإبداع الوجداني</label>
+<label><input type="radio" name="mcq1" value="c" /> تكرار العمليات الآلية دون تغير</label>
+<label><input type="radio" name="mcq1" value="d" /> الاستغناء عن التعلم والجهد</label>
+</div>
+          <div class="feedback" id="fb-mcq1">الإجابة الصحيحة: <strong>الوعي والمشاعر والتجارب الحياتية والإبداع الوجداني</strong> — الإنسان يمتلك مشاعر وتجارب ووعيًا وإبداعًا ينبع من وجدانه وواقعه.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">2. العبارة التي تمثل (حقيقة) في ضوء محاور الدرس هي:</p>
+          <div class="options"><label><input type="radio" name="mcq2" value="a" /> الذكاء الاصطناعي يعتمد على البيانات والمعلومات والنماذج</label>
+<label><input type="radio" name="mcq2" value="b" /> الاكتفاء برأي الآلة دون تفكير أفضل طريق للنجاح</label>
+<label><input type="radio" name="mcq2" value="c" /> الاعتماد الكلي على الآلة دليل الوعي الناضج</label>
+<label><input type="radio" name="mcq2" value="d" /> تقييد المواهب في اتجاه واحد أفضل للإنسان</label>
+</div>
+          <div class="feedback" id="fb-mcq2">الإجابة الصحيحة: <strong>الذكاء الاصطناعي يعتمد على البيانات والمعلومات والنماذج</strong> — اعتماد أنظمة الذكاء الاصطناعي على البيانات والمعلومات حقيقة علمية تقنية.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">3. المقصود بتعدد مجالات الذكاء كما ورد في أهداف وأنشطة الدرس:</p>
+          <div class="options"><label><input type="radio" name="mcq3" value="a" /> أن الذكاء محصور في الدرجات الدراسية فقط</label>
+<label><input type="radio" name="mcq3" value="b" /> تنوع القدرات والنبوغ في مجالات متعددة كالأدب والفن والرياضة والعمل</label>
+<label><input type="radio" name="mcq3" value="c" /> تشابه جميع العقول في قالب واحد</label>
+<label><input type="radio" name="mcq3" value="d" /> عدم حاجة الإنسان لتنمية مواهبه</label>
+</div>
+          <div class="feedback" id="fb-mcq3">الإجابة الصحيحة: <strong>تنوع القدرات والنبوغ في مجالات متعددة كالأدب والفن والرياضة والعمل</strong> — المواهب والذكاءات تتنوع بين المجالات الأدبية والفنية والرياضية والعملية وغيرها.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">4. تفسير عبارة «لا يُطلب منكم أن تكونوا مجرد متلقين» في بناء المستقبل:</p>
+          <div class="options"><label><input type="radio" name="mcq4" value="a" /> الحفظ دون فهم أو مشاركة</label>
+<label><input type="radio" name="mcq4" value="b" /> أن يكون الطالب فاعلًا ومفكرًا ومختارًا بوعي لا مجرد مستقبل سلبي</label>
+<label><input type="radio" name="mcq4" value="c" /> تجاهل المعرفة والخبرات</label>
+<label><input type="radio" name="mcq4" value="d" /> تقليد الآخرين في كل شيء</label>
+</div>
+          <div class="feedback" id="fb-mcq4">الإجابة الصحيحة: <strong>أن يكون الطالب فاعلًا ومفكرًا ومختارًا بوعي لا مجرد مستقبل سلبي</strong> — بناء المستقبل يتطلب عقلًا واعيًا يشارك ويختار ويبتكر ولا يكتفي بالتلقي السلبي.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">5. الاستخدام السليم لأدوات الذكاء الاصطناعي في الحياة اليومية يقوم على:</p>
+          <div class="options"><label><input type="radio" name="mcq5" value="a" /> جعله أداة مساعدة مع إعمال العقل وتطوير التفكير الذاتي</label>
+<label><input type="radio" name="mcq5" value="b" /> تسليم القرارات المصيرية للآلة دون مراجعة</label>
+<label><input type="radio" name="mcq5" value="c" /> تعطيل مهارات البحث والقراءة</label>
+<label><input type="radio" name="mcq5" value="d" /> نقل النصوص دون فهم</label>
+</div>
+          <div class="feedback" id="fb-mcq5">الإجابة الصحيحة: <strong>جعله أداة مساعدة مع إعمال العقل وتطوير التفكير الذاتي</strong> — الآلة أداة مساعدة تدعم الإنسان، بينما يبقى التفكير والإبداع والقرار بيد الإنسان.</div>
+        </div>
+    </section>
+
+    <section>
+      <h2>ثانيًا: الأسئلة المقالية والتطبيقية (3 أسئلة)</h2>
+      
+        <div class="q-card">
+          <p class="q-title">1. فرّق بين الحقيقة والرأي في الجملتين: (1) «الإنسان يمتلك تجارب ومشاعر وآمالًا». (2) «الاختيار السليم هو الذي يجمع بين الإمكانات والشغف والعمل».</p>
+          <textarea class="q-input" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+          <div class="actions-row">
+            <button type="button" class="btn-secondary" onclick="toggleFeedback('fb-w1')">إظهار / إخفاء الإجابة النموذجية</button>
+          </div>
+          <div class="feedback" id="fb-w1"><strong>الإجابة النموذجية:</strong> الجملة الأولى حقيقة واقعية إنسانية، والجملة الثانية رأي أو حكم قيمي يحدد معيار الاختيار السليم القابل للنقاش والتطبيق.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">2. كيف تجمع بين ميولك الشخصية ومتطلبات العصر عند التخطيط لمستقبلك؟</p>
+          <textarea class="q-input" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+          <div class="actions-row">
+            <button type="button" class="btn-secondary" onclick="toggleFeedback('fb-w2')">إظهار / إخفاء الإجابة النموذجية</button>
+          </div>
+          <div class="feedback" id="fb-w2"><strong>الإجابة النموذجية:</strong> أحدد ما أحبه وأبرع فيه من مواهب ومهارات، ثم أربطه بالمهارات الحديثة ومتطلبات سوق العمل والتنمية، وأستشير الأهل وأصحاب الخبرة قبل اتخاذ القرار.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">3. اكتب رسالة قصيرة من سطرين لزميل يشعر بالإحباط لانخفاض درجاته في مادة علمية رغم براعته في الرسم أو الفن.</p>
+          <textarea class="q-input" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+          <div class="actions-row">
+            <button type="button" class="btn-secondary" onclick="toggleFeedback('fb-w3')">إظهار / إخفاء الإجابة النموذجية</button>
+          </div>
+          <div class="feedback" id="fb-w3"><strong>الإجابة النموذجية:</strong> لا تحبط فالعقول والمواهب تتنوع، وبراعتك في الفن ذكاء وموهبة حقيقية تستحق التقدير والرعاية. اجعل موهبتك دافعًا للثقة ونظّم وقتك لتطوّر جوانبك الأخرى خطوة بخطوة.</div>
+        </div>
+    </section>
+  </div>
+  <script>
+    const ANSWERS = { mcq1: "b", mcq2: "a", mcq3: "b", mcq4: "b", mcq5: "a" };
+    
+  function playTone(ok) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = ok ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(ok ? 580 : 210, ctx.currentTime);
+      if (ok) osc.frequency.exponentialRampToValueAtTime(840, ctx.currentTime + 0.16);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.23);
+    } catch (e) {}
+  }
+
+  function gradeAllMcq() {
+    let score = 0;
+    const total = Object.keys(ANSWERS).length;
+    for (const [name, correct] of Object.entries(ANSWERS)) {
+      const chosen = document.querySelector(`input[name="${name}"]:checked`);
+      const fb = document.getElementById(`fb-${name}`);
+      fb.classList.add('show');
+      if (chosen && chosen.value === correct) {
+        score++;
+        fb.classList.remove('incorrect');
+      } else {
+        fb.classList.add('incorrect');
+      }
+    }
+    document.getElementById('scoreSummary').textContent = `النتيجة في الاختيار من متعدد: ${score} من ${total}`;
+    playTone(score >= Math.ceil(total * 0.6));
+  }
+
+  function toggleFeedback(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('show');
+  }
+
+  function toggleAllModelAnswers() {
+    const all = document.querySelectorAll('.feedback');
+    const anyHidden = Array.from(all).some(el => !el.classList.contains('show'));
+    all.forEach(el => {
+      if (anyHidden) el.classList.add('show');
+      else el.classList.remove('show');
+    });
+  }
+
+  function resetExam() {
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('.q-input').forEach(i => i.value = '');
+    document.querySelectorAll('.feedback').forEach(f => {
+      f.classList.remove('show', 'incorrect');
+    });
+    const total = Object.keys(ANSWERS).length;
+    document.getElementById('scoreSummary').textContent = `النتيجة في الاختيار من متعدد: لم تُصحَّح بعد (0 / ${total})`;
+  }
+
+  </script>
+</body>
+</html>
