@@ -817,44 +817,44 @@ const LESSONS = [
   // الصف الثالث الإعدادي — الوحدة الأولى (prep3/science/)
   // ==========================================
   {
-    id: "01-science-u1-l1",
+    id: "prep3-science-u1-l1",
     stage: "prep3",
     stageLabel: "الصف الثالث الإعدادي",
     subject: "science",
     subjectLabel: "Science",
-    unit: "unit-1",
-    title: "Types of Chemical Reactions",
-    path: "prep3/science/01-science-u1-l1.html"
+    unit: "Unit 1: Chemical Reactions",
+    title: "Lesson 1: Types of Chemical Reactions",
+    path: "prep3/science/01-Science-U1-L1.html"
   },
   {
-    id: "02-science-u1-l2",
+    id: "prep3-science-u1-l2",
     stage: "prep3",
     stageLabel: "الصف الثالث الإعدادي",
     subject: "science",
     subjectLabel: "Science",
-    unit: "unit-1",
-    title: "Combustion Reactions and Environmental Pollution",
-    path: "prep3/science/02-science-u1-l2.html"
+    unit: "Unit 1: Chemical Reactions",
+    title: "Lesson 2: Combustion Reactions & Pollution",
+    path: "prep3/science/02-Science-U1-L2.html"
   },
   {
-    id: "03-science-u1-l3",
+    id: "prep3-science-u1-l3",
     stage: "prep3",
     stageLabel: "الصف الثالث الإعدادي",
     subject: "science",
     subjectLabel: "Science",
-    unit: "unit-1",
-    title: "Smoking and Its Hazards",
-    path: "prep3/science/03-science-u1-l3.html"
+    unit: "Unit 1: Chemical Reactions",
+    title: "Lesson 3: Smoking and Its Hazards",
+    path: "prep3/science/03-Science-U1-L3.html"
   },
   {
-    id: "04-science-u1-comprehensive",
+    id: "prep3-science-u1-exam",
     stage: "prep3",
     stageLabel: "الصف الثالث الإعدادي",
     subject: "science",
     subjectLabel: "Science",
-    unit: "unit-1",
-    title: "Unit 1 Comprehensive Exam",
-    path: "prep3/science/04-science-u1-comprehensive.html"
+    unit: "Unit 1: Chemical Reactions",
+    title: "Unit 1 Comprehensive Exam (20 Questions)",
+    path: "prep3/science/04-Science-U1-comp_test.html"
   }
 ];
 
