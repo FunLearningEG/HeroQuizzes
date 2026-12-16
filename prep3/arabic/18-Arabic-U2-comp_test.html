@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>09-Arabic-U2-comp_test.html | الاختبار الشامل على الوحدة الثانية</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 24px 16px 72px;
+      direction: rtl;
+      text-align: right;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 1.9rem; margin-bottom: 8px; color: #ffffff; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+    .exam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      margin-bottom: 22px;
+    }
+    .score-box { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.32rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.1rem; color: #e2e8f0; margin: 14px 0 8px; }
+    p { margin-bottom: 10px; color: #e2e8f0; }
+    ul, ol { padding-right: 22px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; color: #cbd5e1; }
+    .passage-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      color: #f8fafc;
+      font-size: 1.04rem;
+    }
+    .poem-box {
+      background: rgba(129, 140, 248, 0.1);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 1.08rem;
+      color: #ffffff;
+    }
+    .verse { margin: 8px 0; }
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .q-title { font-weight: 700; color: #f8fafc; margin-bottom: 10px; }
+    .options label {
+      display: block;
+      margin: 7px 0;
+      cursor: pointer;
+      color: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .options label:hover { background: rgba(255,255,255,0.04); }
+    .options input { margin-left: 8px; }
+    .q-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #ffffff;
+      margin-top: 6px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    button:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.95rem;
+    }
+    .feedback.show { display: block; }
+    .feedback.incorrect {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #fecaca;
+    }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      background: var(--surface-2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: right;
+      color: #e2e8f0;
+    }
+    th { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
+    .term-chip {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin: 4px;
+      font-size: 0.92rem;
+    }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">الاختبار الشامل • الوحدة الثانية (نحو تفكير سليم)</div>
+      <h1>الاختبار الشامل على الوحدة الثانية</h1>
+      <p class="subtitle">يشمل الاستماع والقراءة والنصوص الشعرية والقواعد النحوية والإملائية</p>
+    </header>
+
+    <div class="exam-bar">
+      <div class="score-box" id="scoreSummary">النتيجة في الاختيار من متعدد: لم تُصحَّح بعد (0 / 10)</div>
+      <div class="actions-row">
+        <button type="button" onclick="gradeAllMcq()">تسليم وتصحيح الاختياري</button>
+        <button type="button" class="btn-secondary" onclick="toggleAllModelAnswers()">إظهار / إخفاء كل الإجابات النموذجية</button>
+        <button type="button" class="btn-danger" onclick="resetExam()">إعادة الاختبار</button>
+      </div>
+    </div>
+
+    
+    <section>
+      <h2>نصوص القراءة والنصوص المقررة في الاختبار</h2>
+      <div class="passage-box">
+        <p><strong>من نص (أفضل النعم):</strong> «ولا تقتصر أهمية إعمال العقل على الفرد وحده، بل تمتد لتشمل المجتمع كله؛ فالمجتمعات التي تشجع أبناءها على التفكير الواعي والحوار القائم على الحجة والدليل تكون أكثر قدرة على التقدم ومواجهة التحديات...»</p>
+        <p><strong>من نص (خير جليس):</strong> «والقراءة فوق أنها سبيل النجاح في الحياة فإنها - أيضًا - السبيل إلى متعة الحياة؛ فإذا ضحكت الدنيا زادتها بهجة وسرورًا، وإذا تجهّمت خففت من جهامتها، وفرّجت من أزمتها...»</p>
+      </div>
+      <div class="poem-box">
+        <div class="verse">وَأَفْضَلُ قَسْمِ اللَّهِ لِلْمَرْءِ عَقْلُهُ ... فَلَيْسَ مِنَ الخَيْرَاتِ شَيْءٌ يُقَارِبُهُ</div>
+        <div class="verse">إِذَا أَكْمَلَ الرَّحْمَنُ لِلْمَرْءِ عَقْلَهُ ... فَقَدْ كَمُلَتْ أَخْلَاقُهُ وَمَآرِبُهُ</div>
+        <div class="verse">يَعِيشُ الفَتَى فِي النَّاسِ بِالعَقْلِ إِنَّهُ ... عَلَى العَقْلِ يَجْرِي عِلْمُهُ وَتَجَارِبُهُ</div>
+      </div>
+    </section>
+    
+
+    <section>
+      <h2>أولًا: أسئلة الاختيار من متعدد (10 أسئلة)</h2>
+      
+        <div class="q-card">
+          <p class="q-title">1. في نص الاستماع (ثمرة القراءة)، القيمة المستفادة من «يحول المعرفة إلى سلوك نافع» هي:</p>
+          <div class="options"><label><input type="radio" name="mcq1" value="a" /> حب الثقافة فقط</label>
+<label><input type="radio" name="mcq1" value="b" /> تطبيق العلم والعمل به</label>
+<label><input type="radio" name="mcq1" value="c" /> دقة الملاحظة فقط</label>
+<label><input type="radio" name="mcq1" value="d" /> الاستظهار</label>
+</div>
+          <div class="feedback" id="fb-mcq1">الإجابة الصحيحة: <strong>تطبيق العلم والعمل به</strong> — ثمرة المعرفة الحقيقية هي تحويلها إلى سلوك نافع وتطبيق في الواقع.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">2. مرادف كلمة «الزيف» في نص (أفضل النعم):</p>
+          <div class="options"><label><input type="radio" name="mcq2" value="a" /> الخداع والباطل</label>
+<label><input type="radio" name="mcq2" value="b" /> الوهم</label>
+<label><input type="radio" name="mcq2" value="c" /> التردد</label>
+<label><input type="radio" name="mcq2" value="d" /> التعارض</label>
+</div>
+          <div class="feedback" id="fb-mcq2">الإجابة الصحيحة: <strong>الخداع والباطل</strong> — الزيف هو الباطل والخداع وما ليس بحقيقي.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">3. علاقة جملة «حتى ينشأ جيل قادر على التمييز بين الحقيقة والزيف» بما قبلها:</p>
+          <div class="options"><label><input type="radio" name="mcq3" value="a" /> نتيجة</label>
+<label><input type="radio" name="mcq3" value="b" /> تعليل</label>
+<label><input type="radio" name="mcq3" value="c" /> إجمال</label>
+<label><input type="radio" name="mcq3" value="d" /> توضيح</label>
+</div>
+          <div class="feedback" id="fb-mcq3">الإجابة الصحيحة: <strong>تعليل</strong> — تعلل وتوضح الغاية من تعاون الأسرة والمدرسة والإعلام في تنمية التفكير.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">4. مرادف كلمة «شحذ» في قول الكاتب «القراءة تؤدي إلى شحذ العقول»:</p>
+          <div class="options"><label><input type="radio" name="mcq4" value="a" /> تنشيط وتقوية</label>
+<label><input type="radio" name="mcq4" value="b" /> إثارة</label>
+<label><input type="radio" name="mcq4" value="c" /> تنقية</label>
+<label><input type="radio" name="mcq4" value="d" /> تعديل</label>
+</div>
+          <div class="feedback" id="fb-mcq4">الإجابة الصحيحة: <strong>تنشيط وتقوية</strong> — شحذ العقل أي شحذه وتنشيطه وتقويته.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">5. بين كلمتي (بهجة) و(سرورًا) في نص (خير جليس):</p>
+          <div class="options"><label><input type="radio" name="mcq5" value="a" /> تضاد</label>
+<label><input type="radio" name="mcq5" value="b" /> تجانس</label>
+<label><input type="radio" name="mcq5" value="c" /> ترادف</label>
+<label><input type="radio" name="mcq5" value="d" /> تكامل</label>
+</div>
+          <div class="feedback" id="fb-mcq5">الإجابة الصحيحة: <strong>ترادف</strong> — البهجة والسرور متقاربان في المعنى (ترادف يؤكد الفرح والسعادة).</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">6. في الأبيات الشعرية، الكلمة التي مرادفها «رزق أو نصيب أو عطاء» هي:</p>
+          <div class="options"><label><input type="radio" name="mcq6" value="a" /> المرء</label>
+<label><input type="radio" name="mcq6" value="b" /> قِسْم</label>
+<label><input type="radio" name="mcq6" value="c" /> الرحمن</label>
+<label><input type="radio" name="mcq6" value="d" /> مآربه</label>
+</div>
+          <div class="feedback" id="fb-mcq6">الإجابة الصحيحة: <strong>قِسْم</strong> — «قِسْم» بمعنى النصيب والرزق الذي يقسمه الله.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">7. «يساعد العلم الإنسان على التقدم، فهو بَنَّاء حضارته، ومُحقِّق أحلامه». صيغة المبالغة في العبارة هي:</p>
+          <div class="options"><label><input type="radio" name="mcq7" value="a" /> يساعد</label>
+<label><input type="radio" name="mcq7" value="b" /> بَنَّاء</label>
+<label><input type="radio" name="mcq7" value="c" /> مُحقِّق</label>
+<label><input type="radio" name="mcq7" value="d" /> أحلامه</label>
+</div>
+          <div class="feedback" id="fb-mcq7">الإجابة الصحيحة: <strong>بَنَّاء</strong> — بَنَّاء صيغة مبالغة على وزن (فَعَّال) من الفعل (بنى)، أما مُحقِّق فاسم فاعل من غير الثلاثي.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">8. «العلم مطلوب في كل مكان، والمؤتمر مُسْتَخْرَج الفكر الجديدة». كلمة (مُسْتَخْرَج) في الجملة تعرب:</p>
+          <div class="options"><label><input type="radio" name="mcq8" value="a" /> اسم زمان</label>
+<label><input type="radio" name="mcq8" value="b" /> اسم مكان</label>
+<label><input type="radio" name="mcq8" value="c" /> صيغة مبالغة</label>
+<label><input type="radio" name="mcq8" value="d" /> فعلًا ماضيًا</label>
+</div>
+          <div class="feedback" id="fb-mcq8">الإجابة الصحيحة: <strong>اسم مكان</strong> — تدل على مكان استخراج الفكر الجديدة فهي اسم مكان على وزن اسم المفعول من غير الثلاثي.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">9. «الإنسان ذو العلم بَنَّاء حضارات عظيمة». عند تحويل صيغة المبالغة إلى اسم مفعول تصبح الجملة:</p>
+          <div class="options"><label><input type="radio" name="mcq9" value="a" /> الإنسان ذو العلم حضاراته مبنية بعناية</label>
+<label><input type="radio" name="mcq9" value="b" /> الحضارات العظيمة مبنية بعلم الإنسان</label>
+<label><input type="radio" name="mcq9" value="c" /> العلم مبني في الحضارات</label>
+<label><input type="radio" name="mcq9" value="d" /> الإنسان مبني بعلمه</label>
+</div>
+          <div class="feedback" id="fb-mcq9">الإجابة الصحيحة: <strong>الحضارات العظيمة مبنية بعلم الإنسان</strong> — يُصاغ اسم المفعول من (بُنِيَ) على وزن (مَفْعُول): مَبْنِيَّة.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">10. الكلمة التي كُتبت همزتها المتوسطة على واو لأنها ساكنة بعد ضم هي:</p>
+          <div class="options"><label><input type="radio" name="mcq10" value="a" /> سأل</label>
+<label><input type="radio" name="mcq10" value="b" /> مُؤمن</label>
+<label><input type="radio" name="mcq10" value="c" /> مسألة</label>
+<label><input type="radio" name="mcq10" value="d" /> إيمان</label>
+</div>
+          <div class="feedback" id="fb-mcq10">الإجابة الصحيحة: <strong>مُؤمن</strong> — في (مُؤمن) الهمزة ساكنة وما قبلها مضموم فتُكتب على واو.</div>
+        </div>
+    </section>
+
+    <section>
+      <h2>ثانيًا: الأسئلة المقالية والتطبيقية (4 أسئلة)</h2>
+      
+        <div class="q-card">
+          <p class="q-title">1. استخرج من العبارة الآتية: «المثقف مُدْرِكٌ قيمة القراءة، والكتاب مصون أثره، والقارئ فَهَّامٌ لما يقرأ، والمكتبة مَوْئِلُ الباحثين»: (1) اسم فاعل لفعل غير ثلاثي. (2) اسم مفعول لفعل ثلاثي واذكر فعله. (3) صيغة مبالغة واذكر وزنها. (4) اسم مكان.</p>
+          <textarea class="q-input" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+          <div class="actions-row">
+            <button type="button" class="btn-secondary" onclick="toggleFeedback('fb-w1')">إظهار / إخفاء الإجابة النموذجية</button>
+          </div>
+          <div class="feedback" id="fb-w1"><strong>الإجابة النموذجية:</strong> 1- مُدْرِك (من أَدْرَكَ). 2- مصون (فعله: صِينَ). 3- فَهَّام (وزنه: فَعَّال). 4- مَوْئِل (من وَئِلَ - يَأْوَل/مَأْوَى أو مَوْئِل).</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">2. ما دور الأسرة والمدرسة ووسائل الإعلام في تنمية التفكير الواعي لدى الأفراد كما ورد في نص (أفضل النعم)؟</p>
+          <textarea class="q-input" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+          <div class="actions-row">
+            <button type="button" class="btn-secondary" onclick="toggleFeedback('fb-w2')">إظهار / إخفاء الإجابة النموذجية</button>
+          </div>
+          <div class="feedback" id="fb-w2"><strong>الإجابة النموذجية:</strong> تتكامل هذه المؤسسات في تشجيع الأبناء على إعمال العقل والحوار القائم على الحجة والدليل، وتدريبهم على التمحيص والتمييز بين الحقيقة والزيف لبناء جيل واعٍ ومجتمع مستنير.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">3. في أبيات الإمام علي: «إنه على العقل يجري علمه وتجاربه» ما نوع الأسلوب وما غرضه؟ ومم تنبع الموسيقى الخارجية في الأبيات؟</p>
+          <textarea class="q-input" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+          <div class="actions-row">
+            <button type="button" class="btn-secondary" onclick="toggleFeedback('fb-w3')">إظهار / إخفاء الإجابة النموذجية</button>
+          </div>
+          <div class="feedback" id="fb-w3"><strong>الإجابة النموذجية:</strong> أسلوب مؤكد بـ (إنّ)، وتقديم الجار والمجرور «على العقل» يفيد التوكيد والاهتمام؛ وتنبع الموسيقى الخارجية من وحدة الوزن والقافية (حرف الباء المضمومة/الهاء).</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">4. صنّف الكلمات الآتية وفق موضع الهمزة مع التعليل: (أخذ - سأل - إيمان - مسألة - أمة).</p>
+          <textarea class="q-input" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+          <div class="actions-row">
+            <button type="button" class="btn-secondary" onclick="toggleFeedback('fb-w4')">إظهار / إخفاء الإجابة النموذجية</button>
+          </div>
+          <div class="feedback" id="fb-w4"><strong>الإجابة النموذجية:</strong> أخذ، إيمان، أمة: همزة في أول الكلمة (همزة قطع: أخذ وأمّة مفتوحة/مضمومة فرُسمت فوق الألف، وإيمان مكسورة فرُسمت تحت الألف). سأل: همزة متوسطة مفتوحة بعد فتح فرُسمت على ألف. مسألة: همزة متوسطة مفتوحة بعد ساكن فرُسمت على ألف.</div>
+        </div>
+    </section>
+  </div>
+  <script>
+    const ANSWERS = { mcq1: "b", mcq2: "a", mcq3: "b", mcq4: "a", mcq5: "c", mcq6: "b", mcq7: "b", mcq8: "b", mcq9: "b", mcq10: "b" };
+    
+  function playTone(ok) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = ok ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(ok ? 580 : 210, ctx.currentTime);
+      if (ok) osc.frequency.exponentialRampToValueAtTime(840, ctx.currentTime + 0.16);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.23);
+    } catch (e) {}
+  }
+
+  function gradeAllMcq() {
+    let score = 0;
+    const total = Object.keys(ANSWERS).length;
+    for (const [name, correct] of Object.entries(ANSWERS)) {
+      const chosen = document.querySelector(`input[name="${name}"]:checked`);
+      const fb = document.getElementById(`fb-${name}`);
+      fb.classList.add('show');
+      if (chosen && chosen.value === correct) {
+        score++;
+        fb.classList.remove('incorrect');
+      } else {
+        fb.classList.add('incorrect');
+      }
+    }
+    document.getElementById('scoreSummary').textContent = `النتيجة في الاختيار من متعدد: ${score} من ${total}`;
+    playTone(score >= Math.ceil(total * 0.6));
+  }
+
+  function toggleFeedback(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('show');
+  }
+
+  function toggleAllModelAnswers() {
+    const all = document.querySelectorAll('.feedback');
+    const anyHidden = Array.from(all).some(el => !el.classList.contains('show'));
+    all.forEach(el => {
+      if (anyHidden) el.classList.add('show');
+      else el.classList.remove('show');
+    });
+  }
+
+  function resetExam() {
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('.q-input').forEach(i => i.value = '');
+    document.querySelectorAll('.feedback').forEach(f => {
+      f.classList.remove('show', 'incorrect');
+    });
+    const total = Object.keys(ANSWERS).length;
+    document.getElementById('scoreSummary').textContent = `النتيجة في الاختيار من متعدد: لم تُصحَّح بعد (0 / ${total})`;
+  }
+
+  </script>
+</body>
+</html>

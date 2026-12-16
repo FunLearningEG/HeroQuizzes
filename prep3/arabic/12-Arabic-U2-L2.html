@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03-Arabic-U2-L2.html | أفضل النعم + صيغ المبالغة + الهمزة في أول الكلمة ووسطها</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 24px 16px 72px;
+      direction: rtl;
+      text-align: right;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 1.9rem; margin-bottom: 8px; color: #ffffff; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+    .exam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      margin-bottom: 22px;
+    }
+    .score-box { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.32rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.1rem; color: #e2e8f0; margin: 14px 0 8px; }
+    p { margin-bottom: 10px; color: #e2e8f0; }
+    ul, ol { padding-right: 22px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; color: #cbd5e1; }
+    .passage-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      color: #f8fafc;
+      font-size: 1.04rem;
+    }
+    .poem-box {
+      background: rgba(129, 140, 248, 0.1);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 1.08rem;
+      color: #ffffff;
+    }
+    .verse { margin: 8px 0; }
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .q-title { font-weight: 700; color: #f8fafc; margin-bottom: 10px; }
+    .options label {
+      display: block;
+      margin: 7px 0;
+      cursor: pointer;
+      color: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .options label:hover { background: rgba(255,255,255,0.04); }
+    .options input { margin-left: 8px; }
+    .q-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #ffffff;
+      margin-top: 6px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    button:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.95rem;
+    }
+    .feedback.show { display: block; }
+    .feedback.incorrect {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #fecaca;
+    }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      background: var(--surface-2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: right;
+      color: #e2e8f0;
+    }
+    th { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
+    .term-chip {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin: 4px;
+      font-size: 0.92rem;
+    }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">الصف الثالث الإعدادي • الوحدة الثانية • الدرس الثاني</div>
+      <h1>أفضل النعم + صيغ المبالغة + الهمزة في أول الكلمة ووسطها</h1>
+      <p class="subtitle">نص قراءة • القواعد النحوية • القواعد الإملائية</p>
+    </header>
+    
+    <section>
+      <h2>أولًا: نص القراءة — أفضل النعم</h2>
+      <div class="passage-box">
+        <p>العقل من أعظم النعم التي منحها الله للإنسان؛ فهو النور الذي يهدي صاحبه في دروب الحياة، وبإعمال العقل يزن الإنسان الفكر قبل أن يقبلها أو يرفضها، ويميز بين الحق والباطل، وينظر إلى الأمور بعين الحكمة والبصيرة. وكما قال زكي نجيب محمود: إن العقل ليس وعاءً نملؤه بما قاله الأقدمون، بل منارة نضيئها لنكشف بها طريقنا الخاص.</p>
+        <p>حين يعتاد الإنسان التفكير السليم تتجلى معالم الطريق واضحة جلية، وتصبح أحكامه موضوعية ومحايدة بعيدة عن الهوى والارتجال؛ أما التفكير الخطأ فيبدو غشاوة تعمي البصيرة، فينبهر صاحبه بالمظاهر الخادعة وينساق وراء الشائعات دون تمحيص، فتصدر أحكامه مبتسرة ويتسم بالجمود الفكري والتعصب الأعمى.</p>
+        <p>ولا تقتصر أهمية إعمال العقل على الفرد وحده بل تمتد إلى المجتمع كله؛ إذ تتعاون الأسرة والمدرسة ووسائل الإعلام في تنمية مهارات التفكير الواعي والحوار القائم على الحجة والدليل لبناء مجتمع مستنير.</p>
+      </div>
+      <h3>أهم المفردات</h3>
+      <table>
+        <tr><th>الكلمة</th><th>معناها</th><th>الكلمة</th><th>معناها / مضادها</th></tr>
+        <tr><td>دروب</td><td>طرق (م: درب)</td><td>يبدّد</td><td>يزيل ويمحو</td></tr>
+        <tr><td>مبتسرة</td><td>متسرعة غير ناضجة</td><td>تمحيص</td><td>تدقيق وإمعان</td></tr>
+        <tr><td>غشاوة</td><td>غطاء يحجب الرؤية</td><td>الموثوقة</td><td>المعتمدة التي يُطمأن إليها</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>ثانيًا: القواعد النحوية — صيغ المبالغة</h2>
+      <ul>
+        <li><strong>تعريفها:</strong> أسماء مشتقة من الفعل المبني للمعلوم للدلالة على كثرة حدوث الصفة والمبالغة فيها، وتُعرب حسب موقعها في الجملة.</li>
+        <li><strong>أوزانها الخمسة المشهورة:</strong>
+          <ul>
+            <li><strong>فَعَّال:</strong> مثل (هَدَّام، فَهَّام، عَلَّام، بَنَّاء).</li>
+            <li><strong>مِفْعَال:</strong> مثل (مِعْوَان من الفعل الرباعي أَعَانَ، مِقْدَام، مِضْيَاع، مِعْطَاء).</li>
+            <li><strong>فَعُول:</strong> مثل (شَكُور، نَصُوح، وَصُول).</li>
+            <li><strong>فَعِيل:</strong> مثل (عَلِيم، بَشِير، حَكِيم).</li>
+            <li><strong>فَعِل:</strong> مثل (حَذِر، فَطِن، يَقِظ).</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>ثالثًا: القواعد الإملائية — الهمزة في أول الكلمة ووسطها</h2>
+      <ul>
+        <li><strong>في أول الكلمة:</strong> همزة الوصل تُرسم ألفًا بلا همزة (ا) مثل (استقرار، انتشار)، وهمزة القطع تُرسم ألفًا فوقها همزة إن كانت مفتوحة أو مضمومة (أكثر، أمنيات، أمة) وتحتها همزة إن كانت مكسورة (إشراق، إيمان).</li>
+        <li><strong>الهمزة المتوسطة على ألف (أ):</strong> إذا كانت ساكنة بعد فتح (تأمين)، أو مفتوحة بعد فتح (يتأخر)، أو مفتوحة بعد سكون (نشأة).</li>
+        <li><strong>الهمزة المتوسطة على واو (ؤ):</strong> إذا كانت ساكنة بعد ضم (تؤتي، مؤمن)، أو مضمومة بعد سكون (التفاؤل) أو بعد فتح (يؤم)، أو مفتوحة بعد ضم (مؤهّلون، مؤازرة).</li>
+        <li><strong>الهمزة المتوسطة على ياء / نبرة (ئـ):</strong> إذا كانت مكسورة (وسائل)، أو مسبوقة بكسر (اطمئنان)، أو مضمومة بعدها واو متصلة بما قبلها (المسؤولية)، أو مسبوقة بياء ساكنة (بيئة).</li>
+      </ul>
+    </section>
+    
+  </div>
+</body>
+</html>
