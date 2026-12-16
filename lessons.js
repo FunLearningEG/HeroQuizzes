@@ -853,7 +853,7 @@ const LESSONS = [
     subject: "science",
     subjectLabel: "Science",
     unit: "Unit 1: Chemical Reactions",
-    title: "Unit 1 Comprehensive Exam (20 Questions)",
+    title: "Unit 1 Comprehensive Exam",
     path: "prep3/science/04-Science-U1-comp_test.html"
   },
 
