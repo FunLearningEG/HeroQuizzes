@@ -855,6 +855,84 @@ const LESSONS = [
     unit: "Unit 1: Chemical Reactions",
     title: "Unit 1 Comprehensive Exam (20 Questions)",
     path: "prep3/science/04-Science-U1-comp_test.html"
+  },
+
+  // ==========================================
+  // الصف الثالث الإعدادي — الوحدة الثانية (prep3/science/)
+  // ==========================================
+  {
+    id: "prep3-science-u2-l1",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 2",
+    title: "Lesson 1 - Unit 2",
+    path: "prep3/science/05-Science-U2-L1.html"
+  },
+  {
+    id: "prep3-science-u2-l2",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 2",
+    title: "Lesson 2 - Unit 2",
+    path: "prep3/science/06-Science-U2-L2.html"
+  },
+  {
+    id: "prep3-science-u2-l3",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 2",
+    title: "Lesson 3 - Unit 2",
+    path: "prep3/science/07-Science-U2-L3.html"
+  },
+  {
+    id: "prep3-science-u2-exam",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 2",
+    title: "Unit 2 Comprehensive Exam",
+    path: "prep3/science/08-Science-U2-comp_test.html"
+  },
+
+  // ==========================================
+  // الصف الثالث الإعدادي — الوحدة الثالثة (prep3/science/)
+  // ==========================================
+  {
+    id: "prep3-science-u3-l1",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 3: Variation of Traits in Living Organisms",
+    title: "Lesson 1: Heredity and Variation of Traits",
+    path: "prep3/science/09-Science-U3-L1.html"
+  },
+  {
+    id: "prep3-science-u3-l2",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 3: Variation of Traits in Living Organisms",
+    title: "Lesson 2: Natural Selection and Artificial Selection",
+    path: "prep3/science/10-Science-U3-L2.html"
+  },
+  {
+    id: "prep3-science-u3-exam",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 3: Variation of Traits in Living Organisms",
+    title: "Unit 3 Comprehensive Exam",
+    path: "prep3/science/11-Science-U3-comp_test.html"
   }
 ];
 
