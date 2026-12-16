@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prep 3 Science — Unit 1 Comprehensive Exam</title>
+  <link rel="stylesheet" href="../../quiz-theme.css" />
+  <style>
+    body { margin: 0; min-height: 100vh; padding: 24px 16px 48px; }
+    .quiz-wrap { max-width: 820px; margin: 0 auto; }
+    .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .back-link { text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #182433; color: #8fd3ea; border: 1px solid rgba(148, 163, 184, 0.2); font-weight: 700; font-size: 0.9rem; }
+    .header-card, .question-card, .result-card { padding: 22px; margin-bottom: 18px; }
+    .meta-row { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0 8px; font-size: 0.92rem; font-weight: 700; }
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; transition: width 0.25s ease; }
+    .question-type { display: inline-block; padding: 5px 12px; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; }
+    .question-text { margin: 0 0 16px; font-size: 1.12rem; font-weight: 700; line-height: 1.55; }
+    .options-list { display: grid; gap: 10px; }
+    .option-btn { width: 100%; text-align: left; padding: 13px 16px; font-size: 0.98rem; font-weight: 600; cursor: pointer; }
+    .feedback-box { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; display: none; line-height: 1.5; }
+    .feedback-box.visible { display: block; }
+    .actions-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    .btn-next { padding: 10px 20px; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main class="quiz-wrap">
+    <div class="top-bar">
+      <a class="back-link" href="../../lessons.html">← Back to HeroQuizzes</a>
+      <span class="lesson-badge">Prep 3 • Science • Unit 1 Comprehensive Exam</span>
+    </div>
+
+    <section class="header-card">
+      <h1 style="margin:0 0 6px;">Unit 1 Exam: Chemical Reactions & Environmental Impacts</h1>
+      <p style="margin:0; opacity:0.85;">Comprehensive assessment covering Lessons 1, 2, and 3.</p>
+      <div class="meta-row">
+        <span id="qCounter">Question 1 of 20</span>
+        <span id="scoreText">Score: 0 / 20</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-bar-fill"></div>
+      </div>
+    </section>
+
+    <section id="quizBox" class="question-card">
+      <span id="qType" class="question-type">Multiple Choice</span>
+      <h2 id="qText" class="question-text"></h2>
+      <div id="optionsBox" class="options-list"></div>
+      <div id="feedbackBox" class="feedback-box"></div>
+      <div class="actions-row">
+        <button id="nextBtn" type="button" class="btn-next" style="display:none;">Next Question</button>
+      </div>
+    </section>
+
+    <section id="resultBox" class="result-card" style="display:none;">
+      <h2 style="margin:0 0 10px;">Unit 1 Exam Completed!</h2>
+      <p id="finalScoreText" style="font-size:1.1rem; font-weight:700;"></p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <button id="restartBtn" type="button" class="btn-next">Restart Exam</button>
+        <a class="back-link" href="../../lessons.html">Return to Lessons</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ALL_QUESTIONS = [
+      {
+        type: "Lesson 1 • Multiple Choice",
+        q: "What is the correct descending order of reactivity when magnesium (Mg), iron (Fe), and copper (Cu) are heated in air?",
+        options: ["Cu > Fe > Mg", "Mg > Fe > Cu", "Fe > Mg > Cu", "Mg > Cu > Fe"],
+        answer: 1,
+        explain: "Magnesium burns with a bright white flame, iron burns with sparks, and copper only forms a black surface oxide layer."
+      },
+      {
+        type: "Lesson 1 • Multiple Choice",
+        q: "You have three test tubes containing equal masses of zinc (Zn), lead (Pb), and magnesium (Mg) in dilute HCl. What is the ascending order of gas volume collected after 1 minute?",
+        options: ["Pb < Zn < Mg", "Mg < Zn < Pb", "Zn < Pb < Mg", "Pb < Mg < Zn"],
+        answer: 0,
+        explain: "Magnesium is the most reactive, followed by zinc, then lead: Pb < Zn < Mg."
+      },
+      {
+        type: "Lesson 1 • Multiple Choice",
+        q: "Reaction (X): 2Na + 2H₂O → 2NaOH + H₂↑  |  Reaction (Y): NaOH + HCl → NaCl + H₂O. Which statement is correct?",
+        options: [
+          "Both are single replacement reactions",
+          "Both are double replacement reactions",
+          "Reaction (X) is single replacement, while reaction (Y) is double replacement",
+          "Reaction (X) is double replacement, while reaction (Y) is single replacement"
+        ],
+        answer: 2,
+        explain: "Sodium replaces hydrogen in water (single replacement), while NaOH and HCl exchange ions (double replacement)."
+      },
+      {
+        type: "Lesson 1 • Multiple Choice",
+        q: "Why should water NEVER be used to extinguish sodium fires?",
+        options: [
+          "Because sodium is insoluble in water",
+          "Because sodium reacts violently with water releasing heat and flammable H₂ gas",
+          "Because water turns into acid immediately",
+          "Because sodium sinks to the bottom"
+        ],
+        answer: 1,
+        explain: "Dry sand must be used instead, as water causes an explosion with sodium and evolving hydrogen."
+      },
+      {
+        type: "Lesson 1 • Multiple Choice",
+        q: "Silverware tarnished with black silver sulphide can be cleaned by boiling water with sodium bicarbonate and .................... foil.",
+        options: ["copper", "aluminum", "lead", "mercury"],
+        answer: 1,
+        explain: "Aluminum is more chemically reactive than silver, so it replaces silver and restores its luster."
+      },
+      {
+        type: "Lesson 1 • Multiple Choice",
+        q: "When drops of universal indicator are added to dilute sodium hydroxide (NaOH) solution, the solution turns ....................",
+        options: ["red", "violet", "green", "yellow"],
+        answer: 1,
+        explain: "Strong alkalis like NaOH turn universal indicator violet; neutralization turns it green."
+      },
+      {
+        type: "Lesson 1 • Multiple Choice",
+        q: "In the reaction: Mg(s) + Br₂(l) → MgBr₂(s), which substance is reduced?",
+        options: ["Magnesium (Mg)", "Bromine (Br₂)", "Magnesium bromide (MgBr₂)", "Neither substance"],
+        answer: 1,
+        explain: "Bromine gains electrons from magnesium, so Br₂ is reduced (and acts as the oxidizing agent)."
+      },
+      {
+        type: "Lesson 2 • Multiple Choice",
+        q: "Why does wet paper take much longer to catch fire than dry paper when held above a candle flame?",
+        options: [
+          "Water increases the oxygen supply",
+          "Water absorbs heat, delaying the paper from reaching its ignition point",
+          "Wet paper is a metal",
+          "Water lowers the ignition point of paper"
+        ],
+        answer: 1,
+        explain: "Combustion starts only when the material reaches its ignition point."
+      },
+      {
+        type: "Lesson 2 • Multiple Choice",
+        q: "Magnesium burns in oxygen forming magnesium oxide (MgO), which dissolves in water to form a/an .................... solution.",
+        options: ["acidic", "alkaline (basic)", "neutral", "oily"],
+        answer: 1,
+        explain: "Metal oxides are basic and form alkaline solutions that turn litmus blue."
+      },
+      {
+        type: "Lesson 2 • Multiple Choice",
+        q: "When a Bunsen burner's air inlet is partially closed, a yellow flame appears and deposits black .................... on a test tube.",
+        options: ["soot (unburned carbon)", "magnesium oxide", "silver chloride", "calcium carbonate"],
+        answer: 0,
+        explain: "Narrow air inlet provides insufficient oxygen, causing incomplete combustion and soot deposition."
+      },
+      {
+        type: "Lesson 2 • Multiple Choice",
+        q: "Which of the following is produced during incomplete combustion of methane (CH₄) in addition to water vapor?",
+        options: ["Oxygen gas", "Carbon monoxide (CO) or soot (C)", "Sulphur dioxide", "Nitrogen dioxide"],
+        answer: 1,
+        explain: "Insufficient oxygen produces toxic CO or solid carbon (soot) and releases less thermal energy."
+      },
+      {
+        type: "Lesson 2 • Multiple Choice",
+        q: "Why is natural gas preferred over coal as a source of heat energy?",
+        options: [
+          "Natural gas produces higher proportions of sulphur oxides",
+          "Natural gas produces lower CO₂ emissions and very low sulphur oxides and soot",
+          "Coal does not release any carbon dioxide",
+          "Natural gas contains more solid impurities"
+        ],
+        answer: 1,
+        explain: "Natural gas combustion causes much less environmental pollution than coal."
+      },
+      {
+        type: "Lesson 2 • Multiple Choice",
+        q: "What is the role of catalysts inside a car's catalytic converter?",
+        options: [
+          "They are consumed completely to cool the engine",
+          "They increase the rate of redox reactions without being changed",
+          "They block exhaust gases from leaving the car",
+          "They convert CO₂ into carbon monoxide"
+        ],
+        answer: 1,
+        explain: "Catalysts speed up redox reactions in the exhaust without undergoing chemical change themselves."
+      },
+      {
+        type: "Lesson 3 • Multiple Choice",
+        q: "In the experiment exploring tobacco combustion products, why does the white cotton inside the bottle turn dark brown?",
+        options: [
+          "Because water reacts with cotton",
+          "Due to deposition of tar and combustion products from cigarette smoke",
+          "Because oxygen bleaches the cotton",
+          "Due to calcium oxide formation"
+        ],
+        answer: 1,
+        explain: "As smoke passes through the cotton fibers, tar and harmful combustion products deposit on it."
+      },
+      {
+        type: "Lesson 3 • Multiple Choice",
+        q: "Tobacco smoking produces a toxic, colourless, odourless gas (X) and a dark, sticky substance (Y). What do (X) and (Y) represent?",
+        options: [
+          "Carbon dioxide / nicotine",
+          "Carbon monoxide / tar",
+          "Carbon monoxide / lead",
+          "Nitrogen / ash"
+        ],
+        answer: 1,
+        explain: "(X) is carbon monoxide (CO) and (Y) is tar."
+      },
+      {
+        type: "Lesson 3 • Multiple Choice",
+        q: "Which of the following heavy toxic elements are found in tobacco leaves?",
+        options: [
+          "Cadmium, lead, and arsenic",
+          "Gold, silver, and platinum",
+          "Helium, neon, and argon",
+          "Sodium, oxygen, and hydrogen"
+        ],
+        answer: 0,
+        explain: "Tobacco contains essential minerals (K, Mg, Ca) as well as toxic heavy metals (Cd, Pb, As)."
+      },
+      {
+        type: "Lesson 3 • Multiple Choice",
+        q: "How does smoking affect blood vessels in the circulatory system?",
+        options: [
+          "It widens blood vessels and lowers blood pressure",
+          "It constricts blood vessels and increases the risk of atherosclerosis",
+          "It increases oxygen binding to hemoglobin",
+          "It lowers heart rate during rest"
+        ],
+        answer: 1,
+        explain: "Nicotine causes vasoconstriction, high blood pressure, and atherosclerosis."
+      },
+      {
+        type: "Lesson 3 • Multiple Choice",
+        q: "Large amounts of carbon dioxide released by tobacco smoking contribute directly to ....................",
+        options: ["global warming", "water purification", "soil fertility", "ozone formation"],
+        answer: 0,
+        explain: "Tens of millions of tons of CO₂ from smoking add to greenhouse gases causing global warming."
+      },
+      {
+        type: "Unit 1 • True / False",
+        q: "Oxidation and reduction are concurrent processes that occur at the same time during a redox reaction.",
+        options: ["True", "False"],
+        answer: 0,
+        explain: "True! The electrons lost during oxidation are simultaneously gained during reduction."
+      },
+      {
+        type: "Unit 1 • True / False",
+        q: "In combustion reactions, the total mass of the products is less than the total mass of the reactants.",
+        options: ["True", "False"],
+        answer: 1,
+        explain: "False! According to the law of conservation of matter, total mass of products equals total mass of reactants."
+      }
+    ];
+
+    let activeQuestions = [...ALL_QUESTIONS];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    const qCounter = document.getElementById("qCounter");
+    const scoreText = document.getElementById("scoreText");
+    const progressFill = document.getElementById("progressFill");
+    const qType = document.getElementById("qType");
+    const qText = document.getElementById("qText");
+    const optionsBox = document.getElementById("optionsBox");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const quizBox = document.getElementById("quizBox");
+    const resultBox = document.getElementById("resultBox");
+    const finalScoreText = document.getElementById("finalScoreText");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function renderQuestion() {
+      answered = false;
+      nextBtn.style.display = "none";
+      feedbackBox.className = "feedback-box";
+      feedbackBox.textContent = "";
+
+      const item = activeQuestions[currentIndex];
+      qCounter.textContent = `Question ${currentIndex + 1} of ${activeQuestions.length}`;
+      scoreText.textContent = `Score: ${score} / ${activeQuestions.length}`;
+      progressFill.style.width = `${(currentIndex / activeQuestions.length) * 100}%`;
+      qType.textContent = item.type;
+      qText.textContent = item.q;
+      optionsBox.innerHTML = "";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleAnswer(idx, btn));
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(chosenIdx, btnEl) {
+      if (answered) return;
+      answered = true;
+      const item = activeQuestions[currentIndex];
+      const allBtns = [...optionsBox.querySelectorAll("button")];
+      allBtns.forEach((b) => (b.disabled = true));
+
+      if (chosenIdx === item.answer) {
+        score++;
+        btnEl.classList.add("correct");
+        feedbackBox.style.background = "rgba(45, 138, 117, 0.18)";
+        feedbackBox.style.color = "#9ae5d3";
+        feedbackBox.textContent = `Correct! ${item.explain}`;
+      } else {
+        btnEl.classList.add("wrong");
+        if (allBtns[item.answer]) allBtns[item.answer].classList.add("correct");
+        feedbackBox.style.background = "rgba(196, 92, 92, 0.18)";
+        feedbackBox.style.color = "#f2a7a7";
+        feedbackBox.textContent = `Incorrect. ${item.explain}`;
+      }
+
+      feedbackBox.classList.add("visible");
+      scoreText.textContent = `Score: ${score} / ${activeQuestions.length}`;
+      nextBtn.style.display = "inline-block";
+    }
+
+    function showResult() {
+      progressFill.style.width = "100%";
+      quizBox.style.display = "none";
+      resultBox.style.display = "block";
+      const pct = Math.round((score / activeQuestions.length) * 100);
+      finalScoreText.textContent = `Your Score: ${score} / ${activeQuestions.length} (${pct}%)`;
+
+      if (window.HeroQuizProgress) {
+        const _score = typeof score !== "undefined" ? Number(score) : undefined;
+        const _total = typeof activeQuestions !== "undefined" && Array.isArray(activeQuestions)
+          ? activeQuestions.length
+          : (typeof ALL_QUESTIONS !== "undefined" && Array.isArray(ALL_QUESTIONS) ? ALL_QUESTIONS.length : undefined);
+        window.HeroQuizProgress.markCompleted({ score: _score, total: _total });
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex < activeQuestions.length) renderQuestion();
+      else showResult();
+    });
+
+    restartBtn.addEventListener("click", () => {
+      currentIndex = 0;
+      score = 0;
+      resultBox.style.display = "none";
+      quizBox.style.display = "block";
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+  <script src="../../quiz-progress.js"></script>
+</body>
+</html>
