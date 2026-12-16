@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 3 - Lesson 2 | Natural Selection and Artificial Selection</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 72px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 1.95rem; margin-bottom: 8px; color: #ffffff; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    ul { margin-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; color: #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: var(--surface-2); color: var(--accent); }
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .q-title { font-weight: 600; color: #f8fafc; margin-bottom: 10px; }
+    .options label { display: block; margin: 6px 0; cursor: pointer; color: #e2e8f0; }
+    .q-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #ffffff;
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      margin-right: 8px;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.94rem;
+    }
+    .feedback.show { display: block; }
+    .feedback.incorrect {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #fecaca;
+    }
+    .note {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      color: #cbd5e1;
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Unit 3 • Lesson 2</div>
+      <h1>Natural Selection and Artificial Selection</h1>
+      <p class="subtitle">Population Growth &amp; Carrying Capacity, Environmental &amp; Genetic Factors, Natural Selection, and Artificial Selection Techniques</p>
+    </header>
+
+    <section>
+      <h2>1. Population Growth, Carrying Capacity &amp; Influencing Factors</h2>
+      <ul>
+        <li><strong>Population:</strong> A group of individuals of the same species living in the same place at the same time and able to reproduce with one another.</li>
+        <li><strong>Exponential Growth vs. Carrying Capacity:</strong> Under ideal conditions, populations can grow exponentially ($2^1 \rightarrow 2^2 \rightarrow 2^3 \rightarrow 2^4 \dots$), but limited resources create <strong>environmental resistance</strong> (resource depletion, competition, diseases/parasites), leveling off at the <strong>carrying capacity</strong> (maximum population size an environment can sustainably support).</li>
+        <li><strong>Environmental vs. Genetic Factors:</strong> <strong>Environmental factors</strong> include food, water, temperature, space, diseases, predators, and pollution; <strong>genetic factors</strong> are inherited traits (e.g., fur color, disease resistance, beak shape) affecting survival and reproduction.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Natural Selection</h2>
+      <ul>
+        <li><strong>Mechanism:</strong> Individuals with inherited traits better suited to their environment are more likely to survive and reproduce, passing beneficial traits to offspring so their proportion increases over generations (e.g., dark vs. light moths after industrialization, or fast vs. slow rabbits under predation).</li>
+      </ul>
+      <div class="note"><strong>Key Idea:</strong> The environment selects among existing inherited traits; it does not directly grant new traits to an organism.</div>
+    </section>
+
+    <section>
+      <h2>3. Artificial Selection &amp; Trait Preservation Techniques</h2>
+      <table>
+        <thead>
+          <tr><th>Point of Comparison</th><th>Natural Selection</th><th>Artificial Selection</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Selection Driver</td><td>Environment (survival &amp; adaptation)</td><td>Humans (desirable traits &amp; human needs)</td></tr>
+          <tr><td>Rate of Change</td><td>Usually gradual over longer periods</td><td>Often relatively rapid over fewer generations</td></tr>
+          <tr><td>Examples</td><td>Peppered moths, predator-prey selection</td><td>High-milk cows, high-egg hens, large-fruit crops</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Traditional Techniques:</strong> Selective breeding / crossbreeding superior breeds and selecting best plants for cultivation.</li>
+        <li><strong>Modern Techniques:</strong> Gamete/cell preservation (gene banks) and tissue culture (producing disease-free plants and supporting research/conservation).</li>
+        <li><strong>Balance Issue:</strong> Artificial selection improves yields/breeds but can reduce genetic diversity if over-narrowed.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Lesson 2 Assessment (Interactive Quiz)</h2>
+
+      <div class="q-card">
+        <p class="q-title">Q1. What is meant by the carrying capacity of an environment?</p>
+        <div class="options">
+          <label><input type="radio" name="u3l2q1" value="a" /> a) The minimum number of individuals that can survive</label>
+          <label><input type="radio" name="u3l2q1" value="b" /> b) The maximum number of individuals the environment can sustainably support</label>
+          <label><input type="radio" name="u3l2q1" value="c" /> c) The total number of predators in an ecosystem</label>
+          <label><input type="radio" name="u3l2q1" value="d" /> d) The rate of mutation in a population</label>
+        </div>
+        <button type="button" onclick="checkMcq('u3l2q1', 'b')">Check Answer</button>
+        <div class="feedback" id="fb-u3l2q1">Correct: <strong>b) The maximum number of individuals the environment can sustainably support</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">Q2. Which of the following is an example of artificial selection?</p>
+        <div class="options">
+          <label><input type="radio" name="u3l2q2" value="a" /> a) Bird migration in winter</label>
+          <label><input type="radio" name="u3l2q2" value="b" /> b) Breeding cows with the highest milk production</label>
+          <label><input type="radio" name="u3l2q2" value="c" /> c) Increase in dark moths after industrial soot darkened trees</label>
+          <label><input type="radio" name="u3l2q2" value="d" /> d) Seasonal change in fur color</label>
+        </div>
+        <button type="button" onclick="checkMcq('u3l2q2', 'b')">Check Answer</button>
+        <div class="feedback" id="fb-u3l2q2">Correct: <strong>b) Breeding cows with the highest milk production</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">Q3. Why does population growth not continue exponentially forever, and what is one risk of reduced genetic diversity?</p>
+        <input type="text" class="q-input" placeholder="Type your answer..." />
+        <button type="button" class="btn-secondary" onclick="toggleAnswer('fb-u3l2q3')">Show Model Answer</button>
+        <div class="feedback" id="fb-u3l2q3">Model Answer: Limited resources (food, water, space) create environmental resistance—such as resource depletion, competition, and disease—limiting growth at carrying capacity. Lower genetic diversity reduces a population's ability to adapt to environmental changes or resist diseases.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function checkMcq(name, correct) {
+      const sel = document.querySelector(`input[name="${name}"]:checked`);
+      const fb = document.getElementById(`fb-${name}`);
+      fb.classList.add("show");
+      if (sel && sel.value === correct) {
+        fb.classList.remove("incorrect");
+      } else {
+        fb.classList.add("incorrect");
+      }
+    }
+    function toggleAnswer(id) {
+      document.getElementById(id).classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
