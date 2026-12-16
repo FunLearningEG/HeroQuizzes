@@ -857,7 +857,7 @@ const LESSONS = [
     path: "prep3/science/04-Science-U1-comp_test.html"
   },
 
-  // ==========================================
+ // ==========================================
   // الصف الثالث الإعدادي — الوحدة الثانية (prep3/science/)
   // ==========================================
   {
@@ -866,8 +866,8 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "science",
     subjectLabel: "Science",
-    unit: "Unit 2",
-    title: "Lesson 1 - Unit 2",
+    unit: "Unit 2: Electricity and Magnetism",
+    title: "Lesson 1: Electric Current",
     path: "prep3/science/05-Science-U2-L1.html"
   },
   {
@@ -876,8 +876,8 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "science",
     subjectLabel: "Science",
-    unit: "Unit 2",
-    title: "Lesson 2 - Unit 2",
+    unit: "Unit 2: Electricity and Magnetism",
+    title: "Lesson 2: Electric Circuits",
     path: "prep3/science/06-Science-U2-L2.html"
   },
   {
@@ -886,8 +886,8 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "science",
     subjectLabel: "Science",
-    unit: "Unit 2",
-    title: "Lesson 3 - Unit 2",
+    unit: "Unit 2: Electricity and Magnetism",
+    title: "Lesson 3: Electric and Magnetic Forces",
     path: "prep3/science/07-Science-U2-L3.html"
   },
   {
@@ -896,11 +896,11 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "science",
     subjectLabel: "Science",
-    unit: "Unit 2",
+    unit: "Unit 2: Electricity and Magnetism",
     title: "Unit 2 Comprehensive Exam",
     path: "prep3/science/08-Science-U2-comp_test.html"
   },
-
+  
   // ==========================================
   // الصف الثالث الإعدادي — الوحدة الثالثة (prep3/science/)
   // ==========================================
