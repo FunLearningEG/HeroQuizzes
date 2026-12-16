@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05-Science-U2-L1 | Lesson One: Electric Current</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      margin: 16px 0 8px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      color: #e2e8f0;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .terms-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .term-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .formula-box {
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+
+    .note-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      color: #fde68a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      background: var(--surface-2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+      color: #e2e8f0;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .calc-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .calc-card label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .calc-card input, .calc-card select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-left: 8px;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    .question-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .options label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+      color: #e2e8f0;
+    }
+
+    .answer-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.95rem;
+    }
+
+    .answer-panel.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Unit 2: Electricity and Magnetism • Lesson One</div>
+      <h1>Electric Current</h1>
+      <p class="subtitle">Prep 3 Science — Charges, Current Intensity, Potential Difference, Electromotive Force, Cell Connections &amp; Resistance</p>
+    </header>
+
+    <section>
+      <h2>Lesson Terminology &amp; Objectives</h2>
+      <div class="terms-grid">
+        <span class="term-chip">Free Electrons</span>
+        <span class="term-chip">Electric Current</span>
+        <span class="term-chip">Electric Current Intensity</span>
+        <span class="term-chip">Conductor</span>
+        <span class="term-chip">Potential Difference</span>
+        <span class="term-chip">Electromotive Force</span>
+        <span class="term-chip">Electric Cell</span>
+        <span class="term-chip">Battery</span>
+        <span class="term-chip">Direct Current (DC)</span>
+        <span class="term-chip">Alternating Current (AC)</span>
+        <span class="term-chip">Electric Resistance</span>
+      </div>
+      <h3>Key Learning Goals</h3>
+      <ul>
+        <li>Define electric current and electric current intensity, and use $I = \frac{Q}{t}$ with the ampere (A).</li>
+        <li>Understand electric potential difference ($V = \frac{W}{Q}$, measured in volts) and electromotive force ($\varepsilon$).</li>
+        <li>Compare series and parallel connection of electric cells and their practical applications.</li>
+        <li>Identify fixed and variable resistors (rheostat) and the factors affecting conductor resistance.</li>
+        <li>Recognize standard circuit symbols and Thomas Edison's contributions.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>1. Electric Current &amp; Electric Current Intensity</h2>
+      <p>Metals such as copper and aluminum are good conductors because their atoms lose some electrons that become <strong>free electrons</strong> moving randomly inside the metal. When connected in a <strong>closed electric circuit</strong> with an <strong>electric source</strong>, these charges flow along a continuous path, forming an <strong>electric current</strong>.</p>
+      <p><strong>Conditions for electric current to flow:</strong> (1) An electric source to drive charges, and (2) A closed circuit forming a continuous path.</p>
+      <div class="formula-box">
+        Electric Current Intensity: &nbsp; $I = \frac{Q}{t}$ &nbsp;&nbsp;|&nbsp;&nbsp; Unit: Ampere ($\text{A} = \text{C/s}$)
+      </div>
+      <ul>
+        <li><strong>Electric current intensity ($I$):</strong> The quantity of electric charge ($Q$ in coulombs) passing through a conductor cross-section per second ($t$ in seconds).</li>
+        <li><strong>Ammeter:</strong> Measures electric current intensity and is connected in <strong>series</strong> in the circuit.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Electric Potential Difference &amp; Electromotive Force</h2>
+      <p>Just as water flows from higher pressure/level to lower pressure/level when a valve opens, electric charges flow from higher electric potential to lower electric potential. No current flows between two points without a potential difference.</p>
+      <div class="formula-box">
+        Potential Difference (Voltage): &nbsp; $V = \frac{W}{Q}$ &nbsp;&nbsp;|&nbsp;&nbsp; Unit: Volt ($\text{V} = \text{J/C}$)
+      </div>
+      <ul>
+        <li><strong>Potential difference ($V$):</strong> The work done ($W$ in joules) to move one coulomb ($Q$) of charge between two points. Measured by a <strong>voltmeter</strong> connected in <strong>parallel</strong> across the two points.</li>
+        <li><strong>Conventional current vs. free electrons:</strong> By convention, electric current flows from the positive pole to the negative pole, whereas free electrons move from the negative pole toward the positive pole.</li>
+        <li><strong>Electromotive force ($\varepsilon$):</strong> The total work done by an electrical source to move one coulomb of charge through the entire circuit, measured in volts. With negligible internal resistance, terminal voltage equals $\varepsilon$.</li>
+      </ul>
+      <h3>Types of Electric Sources</h3>
+      <ul>
+        <li><strong>Direct-voltage source (e.g., electric cell, battery):</strong> Supplies <strong>direct current (DC)</strong> of constant intensity flowing in one direction.</li>
+        <li><strong>Alternating-voltage source (e.g., AC generator):</strong> Supplies <strong>alternating current (AC)</strong> whose value and direction change with time.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Connecting Electric Cells &amp; Electric Resistance</h2>
+      <p>A group of connected electric cells is called a <strong>battery</strong>. Identical cells can be connected in:</p>
+      <ul>
+        <li><strong>Series:</strong> Positive pole of one cell connects to the negative pole of the next; total $\varepsilon$ equals the sum of the cells' $\varepsilon$ (e.g., a torch).</li>
+        <li><strong>Parallel:</strong> All positive poles connected together and all negative poles connected together; total $\varepsilon$ equals a single cell's $\varepsilon$ (e.g., some power banks).</li>
+      </ul>
+      <h3>Electric Resistance &amp; Factors Affecting It</h3>
+      <p><strong>Electric resistance ($R$)</strong> is the opposition encountered by electric charges moving through conductors, measured in <strong>ohms ($\Omega$)</strong> using an <strong>ohmmeter</strong>. A <strong>fixed resistor</strong> has a constant value, while a <strong>variable resistor (rheostat)</strong> changes wire length via a slider to control current (such as a radio volume knob).</p>
+      <ul>
+        <li><strong>Length:</strong> Increasing wire length increases resistance.</li>
+        <li><strong>Cross-sectional area (thickness):</strong> Decreasing thickness (cross-sectional area) increases resistance.</li>
+        <li><strong>Material resistivity:</strong> Higher resistivity of the material increases resistance (e.g., a long, thin tungsten filament has higher resistance and glows more than a thicker copper lead).</li>
+      </ul>
+      <div class="note-box">
+        <strong>Scientist Profile — Thomas Edison (1847–1931):</strong> Prolific American inventor (1,093 U.S. patents) who developed a long-lasting incandescent light bulb, phonograph, motion picture camera/projector, and contributed to electric power systems.
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Standard Circuit Symbols &amp; Interactive Calculators</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Symbol</th>
+            <th>Component</th>
+            <th>Symbol</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Electric cell</td>
+            <td>Long line (+), short thick line (−)</td>
+            <td>Switch (opened)</td>
+            <td>Open contact gap</td>
+          </tr>
+          <tr>
+            <td>Electric battery</td>
+            <td>Multiple cells in series</td>
+            <td>Light bulb</td>
+            <td>Circle with filament / cross</td>
+          </tr>
+          <tr>
+            <td>Fixed resistor</td>
+            <td>Zigzag line / rectangle</td>
+            <td>Ammeter</td>
+            <td>Circle with <strong>A</strong> (series)</td>
+          </tr>
+          <tr>
+            <td>Variable resistor (Rheostat)</td>
+            <td>Resistor with diagonal/sliding arrow</td>
+            <td>Voltmeter</td>
+            <td>Circle with <strong>V</strong> (parallel)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="calc-grid">
+        <div class="calc-card">
+          <h3>Current Intensity ($I = Q / t$)</h3>
+          <label for="qVal">Charge $Q$ (Coulombs)</label>
+          <input type="number" id="qVal" step="any" placeholder="e.g., 12" />
+          <label for="tVal">Time $t$ (Seconds)</label>
+          <input type="number" id="tVal" step="any" placeholder="e.g., 4" />
+          <button type="button" onclick="calcCurrent()">Calculate $I$</button>
+          <div class="result" id="currentResult"></div>
+        </div>
+
+        <div class="calc-card">
+          <h3>Potential Difference ($V = W / Q$)</h3>
+          <label for="wVal">Work $W$ (Joules)</label>
+          <input type="number" id="wVal" step="any" placeholder="e.g., 24" />
+          <label for="qWorkVal">Charge $Q$ (Coulombs)</label>
+          <input type="number" id="qWorkVal" step="any" placeholder="e.g., 6" />
+          <button type="button" onclick="calcVoltage()">Calculate $V$</button>
+          <div class="result" id="voltageResult"></div>
+        </div>
+
+        <div class="calc-card">
+          <h3>Identical Cells Battery ($\varepsilon_{\text{total}}$)</h3>
+          <label for="cellEmf">Single Cell $\varepsilon$ (Volts)</label>
+          <input type="number" id="cellEmf" step="any" placeholder="e.g., 1.5" />
+          <label for="cellCount">Number of Cells ($n$)</label>
+          <input type="number" id="cellCount" min="1" step="1" placeholder="e.g., 3" />
+          <label for="connType">Connection Type</label>
+          <select id="connType">
+            <option value="series">Series ($n \times \varepsilon$)</option>
+            <option value="parallel">Parallel ($\varepsilon$)</option>
+          </select>
+          <button type="button" onclick="calcBattery()">Calculate $\varepsilon_{\text{total}}$</button>
+          <div class="result" id="batteryResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Check Your Understanding &amp; Lesson One Assessment</h2>
+
+      <div class="question-item">
+        <p><strong>Q1 (MCQ):</strong> Which of the following units is equivalent to Joule per coulomb?</p>
+        <div class="options">
+          <label><input type="radio" name="q1" value="a" /> a) Ampere</label>
+          <label><input type="radio" name="q1" value="b" /> b) Volt</label>
+          <label><input type="radio" name="q1" value="c" /> c) Ohm</label>
+          <label><input type="radio" name="q1" value="d" /> d) Second</label>
+        </div>
+        <button type="button" onclick="checkMcq('q1', 'b', 'ans1')">Check Answer</button>
+        <div class="answer-panel" id="ans1">Correct: <strong>b) Volt</strong> ($1\text{ V} = 1\text{ J/C}$).</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q2 (MCQ):</strong> What is the main role of the electric source in an electric circuit?</p>
+        <div class="options">
+          <label><input type="radio" name="q2" value="a" /> a) Producing electric charges</label>
+          <label><input type="radio" name="q2" value="b" /> b) Causing electric charges to flow</label>
+          <label><input type="radio" name="q2" value="c" /> c) Opposing the movement of electric charges</label>
+          <label><input type="radio" name="q2" value="d" /> d) Completing the path of electric charges</label>
+        </div>
+        <button type="button" onclick="checkMcq('q2', 'b', 'ans2')">Check Answer</button>
+        <div class="answer-panel" id="ans2">Correct: <strong>b) Causing electric charges to flow</strong> through the circuit.</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q3 (MCQ):</strong> Four identical electric cells are connected in series, giving a total electromotive force of 6 volts. What is their electromotive force if they are all connected in parallel?</p>
+        <div class="options">
+          <label><input type="radio" name="q3" value="a" /> a) 6 Volt</label>
+          <label><input type="radio" name="q3" value="b" /> b) 4.5 Volt</label>
+          <label><input type="radio" name="q3" value="c" /> c) 3 Volt</label>
+          <label><input type="radio" name="q3" value="d" /> d) 1.5 Volt</label>
+        </div>
+        <button type="button" onclick="checkMcq('q3', 'd', 'ans3')">Check Answer</button>
+        <div class="answer-panel" id="ans3">Correct: <strong>d) 1.5 Volt</strong>. Each cell has $\varepsilon = \frac{6}{4} = 1.5\text{ V}$, and in parallel $\varepsilon_{\text{total}} = \varepsilon_{\text{cell}} = 1.5\text{ V}$.</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q4 (Short Answer):</strong> What are the conditions required for a direct electric current to flow through an electric circuit?</p>
+        <button type="button" class="btn-secondary" onclick="togglePanel('ans4')">Show Model Answer</button>
+        <div class="answer-panel" id="ans4">An electric source to drive electric charges and a closed electric circuit forming a continuous path.</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q5 (Comparison):</strong> Compare <strong>Ammeter</strong> and <strong>Voltmeter</strong> in terms of quantity measured, unit, and connection method.</p>
+        <button type="button" class="btn-secondary" onclick="togglePanel('ans5')">Show Model Answer</button>
+        <div class="answer-panel" id="ans5"><strong>Ammeter:</strong> measures electric current intensity in amperes ($\text{A}$), connected in <strong>series</strong>. <strong>Voltmeter:</strong> measures potential difference / voltage in volts ($\text{V}$), connected in <strong>parallel</strong>.</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q6 (Give Reasons):</strong> (1) Terminal potential difference of a battery is usually less than its emf ($\varepsilon$). (2) Cells are connected in series in some devices. (3) Some power banks connect cells in parallel.</p>
+        <button type="button" class="btn-secondary" onclick="togglePanel('ans6')">Show Model Answer</button>
+        <div class="answer-panel" id="ans6">(1) Part of $\varepsilon$ overcomes the internal resistance of the source ($\varepsilon &gt; V$). (2) Series connection increases total $\varepsilon$ to power devices needing higher voltage. (3) Parallel connection increases charge capacity/runtime without increasing output voltage.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function calcCurrent() {
+      const q = parseFloat(document.getElementById("qVal").value);
+      const t = parseFloat(document.getElementById("tVal").value);
+      const el = document.getElementById("currentResult");
+      if (isNaN(q) || isNaN(t) || t === 0) {
+        el.textContent = "Enter valid Q and non-zero t.";
+        return;
+      }
+      el.textContent = `I = ${(q / t).toFixed(4)} A`;
+    }
+
+    function calcVoltage() {
+      const w = parseFloat(document.getElementById("wVal").value);
+      const q = parseFloat(document.getElementById("qWorkVal").value);
+      const el = document.getElementById("voltageResult");
+      if (isNaN(w) || isNaN(q) || q === 0) {
+        el.textContent = "Enter valid W and non-zero Q.";
+        return;
+      }
+      el.textContent = `V = ${(w / q).toFixed(4)} V`;
+    }
+
+    function calcBattery() {
+      const emf = parseFloat(document.getElementById("cellEmf").value);
+      const n = parseInt(document.getElementById("cellCount").value, 10);
+      const type = document.getElementById("connType").value;
+      const el = document.getElementById("batteryResult");
+      if (isNaN(emf) || isNaN(n) || n < 1) {
+        el.textContent = "Enter valid cell emf and n >= 1.";
+        return;
+      }
+      const total = type === "series" ? emf * n : emf;
+      el.textContent = `Total emf = ${total} V`;
+    }
+
+    function checkMcq(name, correct, panelId) {
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      const panel = document.getElementById(panelId);
+      panel.classList.add("show");
+      if (!selected) {
+        panel.innerHTML = "Please choose an option first.";
+        return;
+      }
+      if (selected.value === correct) {
+        panel.innerHTML = `Correct! (${selected.value.toUpperCase()})`;
+      } else {
+        panel.innerHTML = `Not quite — you selected <strong>${selected.value.toUpperCase()}</strong>. Correct answer is <strong>${correct.toUpperCase()}</strong>.`;
+      }
+    }
+
+    function togglePanel(id) {
+      document.getElementById(id).classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
