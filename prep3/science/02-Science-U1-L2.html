@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prep 3 Science — Unit 1: Lesson 2 Quiz</title>
+  <link rel="stylesheet" href="../../quiz-theme.css" />
+  <style>
+    body { margin: 0; min-height: 100vh; padding: 24px 16px 48px; }
+    .quiz-wrap { max-width: 820px; margin: 0 auto; }
+    .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .back-link { text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #182433; color: #8fd3ea; border: 1px solid rgba(148, 163, 184, 0.2); font-weight: 700; font-size: 0.9rem; }
+    .header-card, .question-card, .result-card { padding: 22px; margin-bottom: 18px; }
+    .meta-row { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0 8px; font-size: 0.92rem; font-weight: 700; }
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; transition: width 0.25s ease; }
+    .question-type { display: inline-block; padding: 5px 12px; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; }
+    .question-text { margin: 0 0 16px; font-size: 1.12rem; font-weight: 700; line-height: 1.55; }
+    .options-list { display: grid; gap: 10px; }
+    .option-btn { width: 100%; text-align: left; padding: 13px 16px; font-size: 0.98rem; font-weight: 600; cursor: pointer; }
+    .feedback-box { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; display: none; line-height: 1.5; }
+    .feedback-box.visible { display: block; }
+    .actions-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    .btn-next { padding: 10px 20px; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main class="quiz-wrap">
+    <div class="top-bar">
+      <a class="back-link" href="../../lessons.html">← Back to HeroQuizzes</a>
+      <span class="lesson-badge">Prep 3 • Science • Unit 1 • Lesson 2</span>
+    </div>
+
+    <section class="header-card">
+      <h1 style="margin:0 0 6px;">Lesson 2: Combustion Reactions & Environmental Pollution</h1>
+      <p style="margin:0; opacity:0.85;">Combustion triangle, ignition point, complete vs. incomplete combustion, and pollution control.</p>
+      <div class="meta-row">
+        <span id="qCounter">Question 1 of 12</span>
+        <span id="scoreText">Score: 0 / 12</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-bar-fill"></div>
+      </div>
+    </section>
+
+    <section id="quizBox" class="question-card">
+      <span id="qType" class="question-type">Multiple Choice</span>
+      <h2 id="qText" class="question-text"></h2>
+      <div id="optionsBox" class="options-list"></div>
+      <div id="feedbackBox" class="feedback-box"></div>
+      <div class="actions-row">
+        <button id="nextBtn" type="button" class="btn-next" style="display:none;">Next Question</button>
+      </div>
+    </section>
+
+    <section id="resultBox" class="result-card" style="display:none;">
+      <h2 style="margin:0 0 10px;">Quiz Completed!</h2>
+      <p id="finalScoreText" style="font-size:1.1rem; font-weight:700;"></p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <button id="restartBtn" type="button" class="btn-next">Restart Quiz</button>
+        <a class="back-link" href="../../lessons.html">Return to Lessons</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ALL_QUESTIONS = [
+      {
+        type: "Multiple Choice",
+        q: "All of the following are elements of the combustion triangle (fire triangle) EXCEPT ....................",
+        options: ["flammable material (fuel)", "oxygen", "heat energy (ignition source)", "carbon dioxide"],
+        answer: 3,
+        explain: "The three elements of the combustion triangle are fuel, oxygen, and heat energy."
+      },
+      {
+        type: "Multiple Choice",
+        q: "The lowest temperature a material must reach to start catching fire and continue burning spontaneously is called ....................",
+        options: ["melting point", "ignition point", "boiling point", "neutralization point"],
+        answer: 1,
+        explain: "Combustion begins only when a material reaches its ignition point."
+      },
+      {
+        type: "Multiple Choice",
+        q: "The matchstick head contains an oxidizing agent such as ....................",
+        options: ["potassium chlorate (KClO₃)", "calcium carbonate (CaCO₃)", "sodium chloride (NaCl)", "copper sulphate (CuSO₄)"],
+        answer: 0,
+        explain: "Friction converts red phosphorus on the box side into white phosphorus, decomposing KClO₃ to release O₂."
+      },
+      {
+        type: "Multiple Choice",
+        q: "Most nonmetals burn in oxygen to produce nonmetal oxides that are ....................",
+        options: ["basic and turn litmus blue", "acidic and turn litmus red", "neutral with no effect on litmus", "amphoteric"],
+        answer: 1,
+        explain: "Nonmetal oxides like CO₂ and SO₂ dissolve in water forming acids that turn litmus red."
+      },
+      {
+        type: "Multiple Choice",
+        q: "A blue flame in a domestic gas stove indicates .................... combustion.",
+        options: ["incomplete", "complete", "slow", "endothermic"],
+        answer: 1,
+        explain: "A blue flame means enough oxygen is available for complete combustion, producing CO₂, H₂O vapor, and high heat."
+      },
+      {
+        type: "Multiple Choice",
+        q: "How many oxygen molecules (O₂) are needed for the complete combustion of 4 methane molecules (CH₄)?",
+        options: ["2", "4", "6", "8"],
+        answer: 3,
+        explain: "CH₄ + 2O₂ → CO₂ + 2H₂O; therefore, 4 CH₄ molecules require 4 × 2 = 8 O₂ molecules."
+      },
+      {
+        type: "Multiple Choice",
+        q: "During detection of combustion products, the colour of anhydrous cobalt chloride paper changes from pale blue to pink in the presence of ....................",
+        options: ["CO₂", "H₂O (water vapor)", "SO₂", "CO"],
+        answer: 1,
+        explain: "Condensed water vapor turns pale-blue anhydrous cobalt chloride paper (CoCl₂) to pink."
+      },
+      {
+        type: "Multiple Choice",
+        q: "Which of the following gases is reddish-brown, has a pungent choking odour, and dissolves in water to form nitrous and nitric acids?",
+        options: ["Nitric oxide (NO)", "Carbon monoxide (CO)", "Nitrogen dioxide (NO₂)", "Sulphur dioxide (SO₂)"],
+        answer: 2,
+        explain: "Nitrogen dioxide (NO₂) is a reddish-brown gas with a pungent odour that forms HNO₂ and HNO₃ in water."
+      },
+      {
+        type: "Multiple Choice",
+        q: "Burning fuel containing sulphur impurities produces .................... gas, which has a choking odour and dissolves in water forming sulphurous acid (H₂SO₃).",
+        options: ["sulphur dioxide (SO₂)", "carbon monoxide (CO)", "nitrogen dioxide (NO₂)", "hydrogen (H₂)"],
+        answer: 0,
+        explain: "SO₂ dissolves in water to form sulphurous acid (H₂SO₃), contributing to acid rain."
+      },
+      {
+        type: "Multiple Choice",
+        q: "Burning agricultural wastes such as 'rice straw' in open fields causes a dense smoke known as ....................",
+        options: ["the ozone hole", "the black cloud", "photochemical fog", "acid snow"],
+        answer: 1,
+        explain: "Incomplete combustion of piled rice straw releases CO, CO₂, and soot forming the black cloud."
+      },
+      {
+        type: "Multiple Choice",
+        q: "The catalytic converter in cars speeds up redox reactions in the exhaust system to convert toxic CO and NOₓ into safer ....................",
+        options: ["carbon dioxide and nitrogen", "sulphur dioxide and methane", "soot and hydrogen", "ozone and ammonia"],
+        answer: 0,
+        explain: "Catalysts convert toxic carbon monoxide and nitrogen oxides into safer CO₂ and N₂."
+      },
+      {
+        type: "True / False",
+        q: "Acid gas scrubbers in factories use a spray of alkaline solutions to neutralize acidic gases such as sulphur dioxide.",
+        options: ["True", "False"],
+        answer: 0,
+        explain: "True! Neutralization reactions occur between acidic gases and alkaline solutions, producing safe precipitated salts."
+      }
+    ];
+
+    let activeQuestions = [...ALL_QUESTIONS];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    const qCounter = document.getElementById("qCounter");
+    const scoreText = document.getElementById("scoreText");
+    const progressFill = document.getElementById("progressFill");
+    const qType = document.getElementById("qType");
+    const qText = document.getElementById("qText");
+    const optionsBox = document.getElementById("optionsBox");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const quizBox = document.getElementById("quizBox");
+    const resultBox = document.getElementById("resultBox");
+    const finalScoreText = document.getElementById("finalScoreText");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function renderQuestion() {
+      answered = false;
+      nextBtn.style.display = "none";
+      feedbackBox.className = "feedback-box";
+      feedbackBox.textContent = "";
+
+      const item = activeQuestions[currentIndex];
+      qCounter.textContent = `Question ${currentIndex + 1} of ${activeQuestions.length}`;
+      scoreText.textContent = `Score: ${score} / ${activeQuestions.length}`;
+      progressFill.style.width = `${(currentIndex / activeQuestions.length) * 100}%`;
+      qType.textContent = item.type;
+      qText.textContent = item.q;
+      optionsBox.innerHTML = "";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleAnswer(idx, btn));
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(chosenIdx, btnEl) {
+      if (answered) return;
+      answered = true;
+      const item = activeQuestions[currentIndex];
+      const allBtns = [...optionsBox.querySelectorAll("button")];
+      allBtns.forEach((b) => (b.disabled = true));
+
+      if (chosenIdx === item.answer) {
+        score++;
+        btnEl.classList.add("correct");
+        feedbackBox.style.background = "rgba(45, 138, 117, 0.18)";
+        feedbackBox.style.color = "#9ae5d3";
+        feedbackBox.textContent = `Correct! ${item.explain}`;
+      } else {
+        btnEl.classList.add("wrong");
+        if (allBtns[item.answer]) allBtns[item.answer].classList.add("correct");
+        feedbackBox.style.background = "rgba(196, 92, 92, 0.18)";
+        feedbackBox.style.color = "#f2a7a7";
+        feedbackBox.textContent = `Incorrect. ${item.explain}`;
+      }
+
+      feedbackBox.classList.add("visible");
+      scoreText.textContent = `Score: ${score} / ${activeQuestions.length}`;
+      nextBtn.style.display = "inline-block";
+    }
+
+    function showResult() {
+      progressFill.style.width = "100%";
+      quizBox.style.display = "none";
+      resultBox.style.display = "block";
+      const pct = Math.round((score / activeQuestions.length) * 100);
+      finalScoreText.textContent = `Your Score: ${score} / ${activeQuestions.length} (${pct}%)`;
+
+      if (window.HeroQuizProgress) {
+        const _score = typeof score !== "undefined" ? Number(score) : undefined;
+        const _total = typeof activeQuestions !== "undefined" && Array.isArray(activeQuestions)
+          ? activeQuestions.length
+          : (typeof ALL_QUESTIONS !== "undefined" && Array.isArray(ALL_QUESTIONS) ? ALL_QUESTIONS.length : undefined);
+        window.HeroQuizProgress.markCompleted({ score: _score, total: _total });
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex < activeQuestions.length) renderQuestion();
+      else showResult();
+    });
+
+    restartBtn.addEventListener("click", () => {
+      currentIndex = 0;
+      score = 0;
+      resultBox.style.display = "none";
+      quizBox.style.display = "block";
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+  <script src="../../quiz-progress.js"></script>
+</body>
+</html>
