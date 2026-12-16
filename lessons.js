@@ -933,9 +933,103 @@ const LESSONS = [
     unit: "Unit 3: Variation of Traits in Living Organisms",
     title: "Unit 3 Comprehensive Exam",
     path: "prep3/science/11-Science-U3-comp_test.html"
-  }
-];
+  },
 
+  // ==========================================
+  // الصف الثالث الإعدادي — اللغة العربية — الوحدة الأولى (prep3/arabic/)
+  // ==========================================
+  {
+    id: "prep3-arabic-u1-l1",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "Unit 1: قيم تحمي شبابنا",
+    title: "Lesson 1: آداب التعامل مع الوالدين (نص استماع)",
+    path: "prep3/arabic/01-Arabic-U1-L1.html"
+  },
+  {
+    id: "prep3-arabic-u1-l1-test",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "Unit 1: قيم تحمي شبابنا",
+    title: "اختبار الدرس الأول: آداب التعامل مع الوالدين",
+    path: "prep3/arabic/02-Arabic-U1-L1-test.html"
+  },
+  {
+    id: "prep3-arabic-u1-l2",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "Unit 1: قيم تحمي شبابنا",
+    title: "Lesson 2: أغلى من الذهب + اسم الفاعل",
+    path: "prep3/arabic/03-Arabic-U1-L2.html"
+  },
+  {
+    id: "prep3-arabic-u1-l2-test",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "Unit 1: قيم تحمي شبابنا",
+    title: "اختبار الدرس الثاني: أغلى من الذهب واسم الفاعل",
+    path: "prep3/arabic/04-Arabic-U1-L2-test.html"
+  },
+  {
+    id: "prep3-arabic-u1-l3",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "Unit 1: قيم تحمي شبابنا",
+    title: "Lesson 3: الصداقة + اسم المفعول",
+    path: "prep3/arabic/05-Arabic-U1-L3.html"
+  },
+  {
+    id: "prep3-arabic-u1-l3-test",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "Unit 1: قيم تحمي شبابنا",
+    title: "اختبار الدرس الثالث: الصداقة واسم المفعول",
+    path: "prep3/arabic/06-Arabic-U1-L3-test.html"
+  },
+  {
+    id: "prep3-arabic-u1-l4",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "Unit 1: قيم تحمي شبابنا",
+    title: "Lesson 4: تحية للشباب (نص شعري)",
+    path: "prep3/arabic/07-Arabic-U1-L4.html"
+  },
+  {
+    id: "prep3-arabic-u1-l4-test",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "Unit 1: قيم تحمي شبابنا",
+    title: "اختبار الدرس الرابع: تحية للشباب",
+    path: "prep3/arabic/08-Arabic-U1-L4-test.html"
+  },
+  {
+    id: "prep3-arabic-u1-exam",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "Unit 1: قيم تحمي شبابنا",
+    title: "اختبار شامل على الوحدة الأولى",
+    path: "prep3/arabic/09-Arabic-U1-comp_test.html"
+  },
+
+  
 function getGradesByStageGroup(stageGroup) {
   if (!stageGroup) return ALL_GRADES;
   return ALL_GRADES.filter((g) => g.stageGroup === stageGroup);
