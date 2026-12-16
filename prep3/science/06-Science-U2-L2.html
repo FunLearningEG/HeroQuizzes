@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06-Science-U2-L2 | Lesson Two: Electric Circuits</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      margin: 16px 0 8px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      color: #e2e8f0;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .terms-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .term-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .formula-box {
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 1.02rem;
+      color: #ffffff;
+    }
+
+    .note-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      color: #fde68a;
+    }
+
+    .safety-box {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      color: #fecaca;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      background: var(--surface-2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+      color: #e2e8f0;
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .calc-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .calc-card label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .calc-card input, .calc-card select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-left: 8px;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    .question-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .options label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+      color: #e2e8f0;
+    }
+
+    .answer-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.95rem;
+    }
+
+    .answer-panel.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Unit 2: Electricity and Magnetism • Lesson Two</div>
+      <h1>Electric Circuits</h1>
+      <p class="subtitle">Prep 3 Science — Ohm's Law, Series &amp; Parallel Resistors, Electric Power, Energy Consumption Cost &amp; Safety</p>
+    </header>
+
+    <section>
+      <h2>Lesson Terminology &amp; Objectives</h2>
+      <div class="terms-grid">
+        <span class="term-chip">Ohm's Law</span>
+        <span class="term-chip">Series Connection</span>
+        <span class="term-chip">Parallel Connection</span>
+        <span class="term-chip">Equivalent Resistance</span>
+        <span class="term-chip">Energy Efficiency Label</span>
+        <span class="term-chip">Electric Power</span>
+        <span class="term-chip">Electric Energy</span>
+        <span class="term-chip">Compact Fluorescent Light (CFL)</span>
+        <span class="term-chip">Light-Emitting Diode (LED)</span>
+      </div>
+      <h3>Key Learning Goals</h3>
+      <ul>
+        <li>Verify Ohm's Law experimentally and plot current intensity ($I$) against potential difference ($V$).</li>
+        <li>Compare connecting identical resistors in series and in parallel, and compute equivalent resistance ($R'$).</li>
+        <li>Understand electric power ($P$), electric energy ($E$), energy efficiency labels, and home electricity cost in $	ext{kW}\cdot	ext{h}$.</li>
+        <li>Apply essential safety precautions when working with electric circuits and household appliances.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>1. Ohm's Law</h2>
+      <p><strong>Ohm's Law:</strong> The intensity of electric current flowing through a conductor (fixed resistor) is directly proportional to the potential difference across its terminals, at constant temperature.</p>
+      <p>When plotting potential difference ($V$) on the horizontal axis and electric current intensity ($I$) on the vertical axis, the graph is a <strong>straight line passing through the origin</strong>.</p>
+      <div class="formula-box">
+        $V = I 	imes R$ &nbsp;&nbsp;|&nbsp;&nbsp; $I = rac{V}{R}$ &nbsp;&nbsp;|&nbsp;&nbsp; $R = rac{V}{I} = rac{\Delta V}{\Delta I}$
+      </div>
+      <ul>
+        <li><strong>Experimental setup:</strong> Battery, fixed resistor, rheostat (variable resistor), switch, ammeter (in series), and voltmeter (in parallel across the fixed resistor).</li>
+        <li><strong>Variables:</strong> Independent variable = potential difference ($V$) adjusted via the rheostat; dependent variable = current intensity ($I$); constant factors = resistance of the fixed resistor and temperature.</li>
+      </ul>
+      <div class="note-box">
+        <strong>Scientist Profile — Georg Simon Ohm (1789–1854):</strong> German physicist who formulated the relationship between electric current, voltage, and resistance, with the unit of electrical resistance (the ohm, $\Omega$) named in his honor.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Connecting Identical Resistors (Series vs. Parallel)</h2>
+      <p><strong>Equivalent resistance ($R'$):</strong> The single resistance that produces the same effect on a circuit as a group of interconnected resistors.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Point of Comparison</th>
+            <th>In Series</th>
+            <th>In Parallel</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Way of Connection</td>
+            <td>Single continuous path for electric current</td>
+            <td>Branching paths for electric current</td>
+          </tr>
+          <tr>
+            <td>Electric Current Intensity</td>
+            <td>Same current intensity flows through all resistors</td>
+            <td>Current intensity is distributed equally among identical resistors</td>
+          </tr>
+          <tr>
+            <td>Potential Difference</td>
+            <td>Distributed equally across identical resistors</td>
+            <td>Potential difference across each resistor is equal</td>
+          </tr>
+          <tr>
+            <td>Equivalent Resistance ($R'$)</td>
+            <td>$R' = n 	imes R$ (where $n$ = number of identical resistors)</td>
+            <td>$R' = rac{R}{n}$ (where $n$ = number of identical resistors)</td>
+          </tr>
+          <tr>
+            <td>Comparison with One Resistor</td>
+            <td>Greater than the resistance of one resistor</td>
+            <td>Less than the resistance of one resistor</td>
+          </tr>
+          <tr>
+            <td>Purpose</td>
+            <td>Obtaining a large equivalent resistance</td>
+            <td>Obtaining a small equivalent resistance</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Life &amp; Medical Applications:</strong> Household appliances are connected in <strong>parallel</strong> so each operates independently even if another is switched off or damaged. A <strong>pacemaker</strong> integrates microelectronics and a battery under the skin to send micro-electrical pulses that stimulate irregular heartbeats to contract regularly.</p>
+    </section>
+
+    <section>
+      <h2>3. Electric Power, Energy Consumption Cost &amp; Safety</h2>
+      <p><strong>Electric power ($P$):</strong> The rate at which an appliance consumes electric energy (energy consumed per second), measured in <strong>watts ($	ext{W} = 	ext{J/s}$</strong>). For example, a $9	ext{ W}$ LED bulb consumes $9	ext{ J}$ of electric energy every second.</p>
+      <p><strong>Energy efficiency label:</strong> Shows an appliance's monthly electric energy consumption ($	ext{kW}\cdot	ext{h}$) and efficiency tier (where green <strong>A</strong> indicates highest efficiency and lowest consumption). <strong>LED</strong> bulbs consume less energy than <strong>CFL</strong> bulbs for similar brightness, saving money and resources. Air conditioners and heating appliances are among the highest consumers of household electric energy.</p>
+      <div class="formula-box">
+        $P = rac{E}{t}$ &nbsp;&nbsp;|&nbsp;&nbsp; $E(	ext{J}) = P(	ext{W}) 	imes t(	ext{s})$ &nbsp;&nbsp;|&nbsp;&nbsp; $1	ext{ kW}\cdot	ext{h} = 1000 	imes 60 	imes 60 = 3.6 	imes 10^6	ext{ J}$
+      </div>
+      <ol>
+        <li>Convert power to kilowatts: $P(	ext{kW}) = rac{P(	ext{W})}{1000}$.</li>
+        <li>Find operating time in hours ($t$).</li>
+        <li>Calculate consumed energy: $E(	ext{kW}\cdot	ext{h}) = P(	ext{kW}) 	imes t(	ext{h})$.</li>
+        <li>Calculate cost: $	ext{Cost} = E(	ext{kW}\cdot	ext{h}) 	imes 	ext{Price per kW}\cdot	ext{h}$.</li>
+      </ol>
+      <div class="safety-box">
+        <strong>Safety Precautions:</strong> Avoid overloading sockets with multiple high-power devices; ensure proper wire insulation; keep hands, wires, and components dry (tap water conducts electricity); disconnect power before modifying or replacing parts; never use household mains in unit experiments.
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Interactive Circuit &amp; Energy Calculators</h2>
+      <div class="calc-grid">
+        <div class="calc-card">
+          <h3>Ohm's Law ($V = I 	imes R$)</h3>
+          <label for="ohmI">Current $I$ (Amperes)</label>
+          <input type="number" id="ohmI" step="any" placeholder="e.g., 3" />
+          <label for="ohmR">Resistance $R$ (Ohms)</label>
+          <input type="number" id="ohmR" step="any" placeholder="e.g., 2" />
+          <button type="button" onclick="calcOhm()">Calculate $V$</button>
+          <div class="result" id="ohmResult"></div>
+        </div>
+
+        <div class="calc-card">
+          <h3>Identical Resistors ($R'$)</h3>
+          <label for="resVal">Single Resistor $R$ (Ohms)</label>
+          <input type="number" id="resVal" step="any" placeholder="e.g., 6" />
+          <label for="resN">Number of Resistors ($n$)</label>
+          <input type="number" id="resN" min="1" step="1" placeholder="e.g., 3" />
+          <label for="resMode">Connection</label>
+          <select id="resMode">
+            <option value="series">Series ($n 	imes R$)</option>
+            <option value="parallel">Parallel ($R / n$)</option>
+          </select>
+          <button type="button" onclick="calcRes()">Calculate $R'$</button>
+          <div class="result" id="resResult"></div>
+        </div>
+
+        <div class="calc-card">
+          <h3>Consumption Cost ($	ext{kW}\cdot	ext{h}$)</h3>
+          <label for="appW">Power (Watts)</label>
+          <input type="number" id="appW" step="any" placeholder="e.g., 1500" />
+          <label for="appH">Total Hours ($t$)</label>
+          <input type="number" id="appH" step="any" placeholder="e.g., 3.5" />
+          <label for="rateVal">Price per $	ext{kW}\cdot	ext{h}$ (EGP)</label>
+          <input type="number" id="rateVal" step="any" value="1.55" />
+          <button type="button" onclick="calcCost()">Calculate Energy &amp; Cost</button>
+          <div class="result" id="costResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Check Your Understanding &amp; Lesson Two Assessment</h2>
+
+      <div class="question-item">
+        <p><strong>Q1 (MCQ):</strong> In an experiment to verify Ohm's Law using a conductor, the rheostat resistance is changed several times. The constant factor is the:</p>
+        <div class="options">
+          <label><input type="radio" name="q1" value="a" /> a) potential difference across the conductor.</label>
+          <label><input type="radio" name="q1" value="b" /> b) current intensity through the conductor.</label>
+          <label><input type="radio" name="q1" value="c" /> c) resistance of the conductor.</label>
+          <label><input type="radio" name="q1" value="d" /> d) quantity of charge passing through the cross-section of the conductor.</label>
+        </div>
+        <button type="button" onclick="checkMcq('q1', 'c', 'ans1')">Check Answer</button>
+        <div class="answer-panel" id="ans1">Correct: <strong>c) resistance of the conductor</strong> (at constant temperature).</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q2 (MCQ):</strong> The unit used to measure the rate at which an appliance consumes electric energy is the:</p>
+        <div class="options">
+          <label><input type="radio" name="q2" value="a" /> a) ampere.</label>
+          <label><input type="radio" name="q2" value="b" /> b) ohm.</label>
+          <label><input type="radio" name="q2" value="c" /> c) volt.</label>
+          <label><input type="radio" name="q2" value="d" /> d) watt.</label>
+        </div>
+        <button type="button" onclick="checkMcq('q2', 'd', 'ans2')">Check Answer</button>
+        <div class="answer-panel" id="ans2">Correct: <strong>d) watt</strong> ($1	ext{ W} = 1	ext{ J/s}$).</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q3 (MCQ):</strong> When the potential difference across a resistor was 10 volts and an electric current of 2 amperes passed through it, the value of this resistance was:</p>
+        <div class="options">
+          <label><input type="radio" name="q3" value="a" /> a) 0.2 ohms.</label>
+          <label><input type="radio" name="q3" value="b" /> b) 5 ohms.</label>
+          <label><input type="radio" name="q3" value="c" /> c) 8 ohms.</label>
+          <label><input type="radio" name="q3" value="d" /> d) 20 ohms.</label>
+        </div>
+        <button type="button" onclick="checkMcq('q3', 'b', 'ans3')">Check Answer</button>
+        <div class="answer-panel" id="ans3">Correct: <strong>b) 5 ohms</strong> ($R = rac{V}{I} = rac{10}{2} = 5\ \Omega$).</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q4 (MCQ):</strong> Three identical resistors are connected in parallel, and their equivalent resistance is 2 ohms. What would their equivalent resistance be if connected in series?</p>
+        <div class="options">
+          <label><input type="radio" name="q4" value="a" /> a) 2 ohms.</label>
+          <label><input type="radio" name="q4" value="b" /> b) 3 ohms.</label>
+          <label><input type="radio" name="q4" value="c" /> c) 6 ohms.</label>
+          <label><input type="radio" name="q4" value="d" /> d) 18 ohms.</label>
+        </div>
+        <button type="button" onclick="checkMcq('q4', 'd', 'ans4')">Check Answer</button>
+        <div class="answer-panel" id="ans4">Correct: <strong>d) 18 ohms</strong>. In parallel, $R'_{	ext{par}} = rac{R}{3} = 2 \Rightarrow R = 6\ \Omega$. In series, $R'_{	ext{ser}} = 3 	imes 6 = 18\ \Omega$.</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q5 (MCQ):</strong> Two electrical appliances, (X) and (Y), have power ratings of 2000 watts and 1000 watts, respectively. If appliance (X) consumes a certain amount of energy when operated for 3 hours, how long must appliance (Y) operate to consume the same amount of energy?</p>
+        <div class="options">
+          <label><input type="radio" name="q5" value="a" /> a) 6 hours.</label>
+          <label><input type="radio" name="q5" value="b" /> b) 3 hours.</label>
+          <label><input type="radio" name="q5" value="c" /> c) 1.5 hours.</label>
+          <label><input type="radio" name="q5" value="d" /> d) 1 hour.</label>
+        </div>
+        <button type="button" onclick="checkMcq('q5', 'a', 'ans5')">Check Answer</button>
+        <div class="answer-panel" id="ans5">Correct: <strong>a) 6 hours</strong> ($E = 2	ext{ kW} 	imes 3	ext{ h} = 6	ext{ kW}\cdot	ext{h}$; for $1	ext{ kW}$, $t = rac{6}{1} = 6	ext{ h}$).</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q6 (What is meant by &amp; Ohm's Law Doubling):</strong> (a) Equivalent resistance is $1\ \Omega$. (b) Electric power of a fan is $75	ext{ W}$. (c) If potential difference across a metallic conductor is doubled at constant temperature, what happens to its resistance and current intensity?</p>
+        <button type="button" class="btn-secondary" onclick="togglePanel('ans6')">Show Model Answer</button>
+        <div class="answer-panel" id="ans6">(a) A single resistor of $1\ \Omega$ produces the same circuit effect as the connected group. (b) The fan consumes $75	ext{ J}$ of electric energy per second. (c) Resistance remains unchanged; current intensity doubles.</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q7 (Weekly Kettle Cost):</strong> A family uses a $1500	ext{ W}$ electric kettle for $0.5	ext{ h}$ daily for $7	ext{ days}$ at $1.55	ext{ EGP/kW}\cdot	ext{h}$. What is the weekly cost?</p>
+        <button type="button" class="btn-secondary" onclick="togglePanel('ans7')">Show Model Answer</button>
+        <div class="answer-panel" id="ans7">$P = 1.5	ext{ kW}$, weekly time $t = 0.5 	imes 7 = 3.5	ext{ h}$, energy $E = 1.5 	imes 3.5 = 5.25	ext{ kW}\cdot	ext{h}$, weekly cost $= 5.25 	imes 1.55 = 8.1375	ext{ EGP}$ ($ pprox 8.14	ext{ EGP}$).</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function calcOhm() {
+      const i = parseFloat(document.getElementById("ohmI").value);
+      const r = parseFloat(document.getElementById("ohmR").value);
+      const el = document.getElementById("ohmResult");
+      if (isNaN(i) || isNaN(r)) {
+        el.textContent = "Enter valid I and R values.";
+        return;
+      }
+      el.textContent = `V = ${(i * r).toFixed(4)} V`;
+    }
+
+    function calcRes() {
+      const r = parseFloat(document.getElementById("resVal").value);
+      const n = parseInt(document.getElementById("resN").value, 10);
+      const mode = document.getElementById("resMode").value;
+      const el = document.getElementById("resResult");
+      if (isNaN(r) || isNaN(n) || n < 1) {
+        el.textContent = "Enter valid R and n >= 1.";
+        return;
+      }
+      const eq = mode === "series" ? n * r : r / n;
+      el.textContent = `Equivalent Resistance R' = ${eq.toFixed(4)} Ω`;
+    }
+
+    function calcCost() {
+      const w = parseFloat(document.getElementById("appW").value);
+      const h = parseFloat(document.getElementById("appH").value);
+      const rate = parseFloat(document.getElementById("rateVal").value);
+      const el = document.getElementById("costResult");
+      if (isNaN(w) || isNaN(h) || isNaN(rate)) {
+        el.textContent = "Enter valid power, hours, and rate.";
+        return;
+      }
+      const kw = w / 1000;
+      const kwh = kw * h;
+      const cost = kwh * rate;
+      el.textContent = `E = ${kwh.toFixed(4)} kW·h | Cost = ${cost.toFixed(2)} EGP`;
+    }
+
+    function checkMcq(name, correct, panelId) {
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      const panel = document.getElementById(panelId);
+      panel.classList.add("show");
+      if (!selected) {
+        panel.innerHTML = "Please choose an option first.";
+        return;
+      }
+      if (selected.value === correct) {
+        panel.innerHTML = `Correct! (${selected.value.toUpperCase()})`;
+      } else {
+        panel.innerHTML = `Not quite — you selected <strong>${selected.value.toUpperCase()}</strong>. Correct answer is <strong>${correct.toUpperCase()}</strong>.`;
+      }
+    }
+
+    function togglePanel(id) {
+      document.getElementById(id).classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
