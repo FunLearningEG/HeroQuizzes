@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02-Arabic-U1-L1-test.html | اختبار: آداب التعامل مع الوالدين</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 24px 16px 72px;
+      direction: rtl;
+      text-align: right;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 1.9rem; margin-bottom: 8px; color: #ffffff; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+    .exam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      margin-bottom: 22px;
+    }
+    .score-box { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.32rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.1rem; color: #e2e8f0; margin: 14px 0 8px; }
+    p { margin-bottom: 10px; color: #e2e8f0; }
+    ul, ol { padding-right: 22px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; color: #cbd5e1; }
+    .passage-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      color: #f8fafc;
+      font-size: 1.04rem;
+    }
+    .poem-box {
+      background: rgba(129, 140, 248, 0.1);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 1.08rem;
+      color: #ffffff;
+    }
+    .verse { margin: 8px 0; }
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .q-title { font-weight: 700; color: #f8fafc; margin-bottom: 10px; }
+    .options label {
+      display: block;
+      margin: 7px 0;
+      cursor: pointer;
+      color: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .options label:hover { background: rgba(255,255,255,0.04); }
+    .options input { margin-left: 8px; }
+    .q-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #ffffff;
+      margin-top: 6px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    button:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.95rem;
+    }
+    .feedback.show { display: block; }
+    .feedback.incorrect {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #fecaca;
+    }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      background: var(--surface-2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: right;
+      color: #e2e8f0;
+    }
+    th { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
+    .term-chip {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin: 4px;
+      font-size: 0.92rem;
+    }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">اختبار الدرس الأول • الوحدة الأولى</div>
+      <h1>اختبار: آداب التعامل مع الوالدين</h1>
+      <p class="subtitle">تقييم تفاعلي على نص الاستماع (آداب التعامل مع الوالدين)</p>
+    </header>
+
+    <div class="exam-bar">
+      <div class="score-box" id="scoreSummary">النتيجة في الاختيار من متعدد: لم تُصحَّح بعد (0 / 6)</div>
+      <div class="actions-row">
+        <button type="button" onclick="gradeAllMcq()">تسليم وتصحيح الاختياري</button>
+        <button type="button" class="btn-secondary" onclick="toggleAllModelAnswers()">إظهار / إخفاء كل الإجابات النموذجية</button>
+        <button type="button" class="btn-danger" onclick="resetExam()">إعادة الاختبار</button>
+      </div>
+    </div>
+
+    
+
+    <section>
+      <h2>أولًا: أسئلة الاختيار من متعدد (6 أسئلة)</h2>
+      
+        <div class="q-card">
+          <p class="q-title">1. القيمة المستفادة من عبارة «يستمع قبل أن يرد» هي:</p>
+          <div class="options"><label><input type="radio" name="mcq1" value="a" /> تجنب الخلاف</label>
+<label><input type="radio" name="mcq1" value="b" /> حسن الإنصات</label>
+<label><input type="radio" name="mcq1" value="c" /> المجاملة</label>
+<label><input type="radio" name="mcq1" value="d" /> الصمت الدائم</label>
+</div>
+          <div class="feedback" id="fb-mcq1">الإجابة الصحيحة: <strong>حسن الإنصات</strong> — الاستماع الجيد قبل الرد يعكس أدب حسن الإنصات وفهم كلام الوالدين.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">2. احترام الوالدين واجب على الأبناء:</p>
+          <div class="options"><label><input type="radio" name="mcq2" value="a" /> عند الاتفاق في الرأي فقط</label>
+<label><input type="radio" name="mcq2" value="b" /> عند الاختلاف فقط</label>
+<label><input type="radio" name="mcq2" value="c" /> في القول والفعل عند الاتفاق والاختلاف معًا</label>
+<label><input type="radio" name="mcq2" value="d" /> أمام الناس فقط</label>
+</div>
+          <div class="feedback" id="fb-mcq2">الإجابة الصحيحة: <strong>في القول والفعل عند الاتفاق والاختلاف معًا</strong> — الاحترام مبدأ ثابت لا يتغير باختلاف وجهات النظر.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">3. على الرغم من اختلاف أساليب الوالدين في التعبير عن حبهما لأبنائهما، فإن:</p>
+          <div class="options"><label><input type="radio" name="mcq3" value="a" /> الهدف والنية واحد وهو مصلحة الأبناء</label>
+<label><input type="radio" name="mcq3" value="b" /> أحدهما أقل حرصًا من الآخر</label>
+<label><input type="radio" name="mcq3" value="c" /> الخلاف بينهما دائم</label>
+<label><input type="radio" name="mcq3" value="d" /> التعبير بالكلمة الطيبة هو الأسلوب الوحيد</label>
+</div>
+          <div class="feedback" id="fb-mcq3">الإجابة الصحيحة: <strong>الهدف والنية واحد وهو مصلحة الأبناء</strong> — تتنوع الأساليب بين النصح والحرص والتكليفات، لكن الغاية واحدة.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">4. فهم صدق نية الوالدين وحرصهما على أبنائهما يؤدي إلى:</p>
+          <div class="options"><label><input type="radio" name="mcq4" value="a" /> زيادة الفجوة بين الجيلين</label>
+<label><input type="radio" name="mcq4" value="b" /> إزالة كثير من سوء الفهم</label>
+<label><input type="radio" name="mcq4" value="c" /> الاستغناء عن الحوار</label>
+<label><input type="radio" name="mcq4" value="d" /> كثرة الجدال</label>
+</div>
+          <div class="feedback" id="fb-mcq4">الإجابة الصحيحة: <strong>إزالة كثير من سوء الفهم</strong> — إدراك نية الوالدين الصادقة يزيل سوء الفهم الناتج عن كثرة التوجيهات.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">5. تقريب المسافات بين الآباء والأبناء يعتمد اعتمادًا أساسيًا على:</p>
+          <div class="options"><label><input type="radio" name="mcq5" value="a" /> تجنب الحديث تمامًا</label>
+<label><input type="radio" name="mcq5" value="b" /> مبادرة الشاب بالتحلي بالآداب الرفيعة</label>
+<label><input type="radio" name="mcq5" value="c" /> التمسك بالرأي دون نقاش</label>
+<label><input type="radio" name="mcq5" value="d" /> تأجيل كل المشكلات</label>
+</div>
+          <div class="feedback" id="fb-mcq5">الإجابة الصحيحة: <strong>مبادرة الشاب بالتحلي بالآداب الرفيعة</strong> — مبادرة الشاب بالأدب والاحترام تفتح باب التفاهم والحوار البناء.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">6. يُفضَّل اختيار وقت مناسب لطرح النقاشات مع الوالدين؛ وذلك لأن:</p>
+          <div class="options"><label><input type="radio" name="mcq6" value="a" /> الهدوء يساعد على حسن الاستماع وتقبل الرأي</label>
+<label><input type="radio" name="mcq6" value="b" /> الوقت المتأخر يختصر الحديث</label>
+<label><input type="radio" name="mcq6" value="c" /> النقاش السريع أفضل دائمًا</label>
+<label><input type="radio" name="mcq6" value="d" /> الوالدين لا يحبان الحوار</label>
+</div>
+          <div class="feedback" id="fb-mcq6">الإجابة الصحيحة: <strong>الهدوء يساعد على حسن الاستماع وتقبل الرأي</strong> — اختيار الوقت المناسب يهيئ الجو النفسي الهادئ للحوار المثمر.</div>
+        </div>
+    </section>
+
+    <section>
+      <h2>ثانيًا: الأسئلة المقالية والتطبيقية (3 أسئلة)</h2>
+      
+        <div class="q-card">
+          <p class="q-title">1. هل اختلاف الابن مع والديه في الرأي يتنافى مع تقديره لهما؟ وضّح ذلك.</p>
+          <textarea class="q-input" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+          <div class="actions-row">
+            <button type="button" class="btn-secondary" onclick="toggleFeedback('fb-w1')">إظهار / إخفاء الإجابة النموذجية</button>
+          </div>
+          <div class="feedback" id="fb-w1"><strong>الإجابة النموذجية:</strong> لا يتنافى؛ فاختلاف وجهات النظر أمر طبيعي بين الأجيال، ويظل التقدير محفوظًا ما دام الابن يعبر عن رأيه بأسلوب مهذب وصوت هادئ يحترم خبرة والديه ومشاعرهما.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">2. فيمَ يختلف الآباء وفيمَ يتفقون بخصوص تنشئة أبنائهم؟</p>
+          <textarea class="q-input" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+          <div class="actions-row">
+            <button type="button" class="btn-secondary" onclick="toggleFeedback('fb-w2')">إظهار / إخفاء الإجابة النموذجية</button>
+          </div>
+          <div class="feedback" id="fb-w2"><strong>الإجابة النموذجية:</strong> يختلف الآباء في أساليب التعبير عن الحب والتوجيه (فمنهم من يعبر بالكلمة الطيبة، ومنهم من يعبر بالحرص الزائد أو التكليفات)، ويتفقون جميعًا في صدق العاطفة ووحدة الهدف وهو مصلحة الأبناء وبناء مستقبلهم.</div>
+        </div>
+        <div class="q-card">
+          <p class="q-title">3. اقترح سلوكين عمليين يساعدان على بناء التفاهم بين الآباء والأبناء.</p>
+          <textarea class="q-input" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+          <div class="actions-row">
+            <button type="button" class="btn-secondary" onclick="toggleFeedback('fb-w3')">إظهار / إخفاء الإجابة النموذجية</button>
+          </div>
+          <div class="feedback" id="fb-w3"><strong>الإجابة النموذجية:</strong> 1- حسن الإنصات للوالدين وعدم مقاطعتهما أثناء الحديث. 2- اختيار الوقت المناسب الهادئ لعرض الأفكار ومناقشتها بلطف واحترام.</div>
+        </div>
+    </section>
+  </div>
+  <script>
+    const ANSWERS = { mcq1: "b", mcq2: "c", mcq3: "a", mcq4: "b", mcq5: "b", mcq6: "a" };
+    
+  function playTone(ok) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = ok ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(ok ? 580 : 210, ctx.currentTime);
+      if (ok) osc.frequency.exponentialRampToValueAtTime(840, ctx.currentTime + 0.16);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.23);
+    } catch (e) {}
+  }
+
+  function gradeAllMcq() {
+    let score = 0;
+    const total = Object.keys(ANSWERS).length;
+    for (const [name, correct] of Object.entries(ANSWERS)) {
+      const chosen = document.querySelector(`input[name="${name}"]:checked`);
+      const fb = document.getElementById(`fb-${name}`);
+      fb.classList.add('show');
+      if (chosen && chosen.value === correct) {
+        score++;
+        fb.classList.remove('incorrect');
+      } else {
+        fb.classList.add('incorrect');
+      }
+    }
+    document.getElementById('scoreSummary').textContent = `النتيجة في الاختيار من متعدد: ${score} من ${total}`;
+    playTone(score >= Math.ceil(total * 0.6));
+  }
+
+  function toggleFeedback(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('show');
+  }
+
+  function toggleAllModelAnswers() {
+    const all = document.querySelectorAll('.feedback');
+    const anyHidden = Array.from(all).some(el => !el.classList.contains('show'));
+    all.forEach(el => {
+      if (anyHidden) el.classList.add('show');
+      else el.classList.remove('show');
+    });
+  }
+
+  function resetExam() {
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('.q-input').forEach(i => i.value = '');
+    document.querySelectorAll('.feedback').forEach(f => {
+      f.classList.remove('show', 'incorrect');
+    });
+    const total = Object.keys(ANSWERS).length;
+    document.getElementById('scoreSummary').textContent = `النتيجة في الاختيار من متعدد: لم تُصحَّح بعد (0 / ${total})`;
+  }
+
+  </script>
+</body>
+</html>
