@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>07-Science-U2-L3 | Lesson Three: Electric and Magnetic Forces</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      margin: 16px 0 8px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      color: #e2e8f0;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .terms-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .term-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .note-box {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      color: #e0f2fe;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      background: var(--surface-2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+      color: #e2e8f0;
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sim-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .sim-grid label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .sim-grid input, .sim-grid select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #fff;
+    }
+
+    .result {
+      margin-top: 12px;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-left: 8px;
+    }
+
+    .question-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .options label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+      color: #e2e8f0;
+    }
+
+    .answer-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.95rem;
+    }
+
+    .answer-panel.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Unit 2: Electricity and Magnetism • Lesson Three</div>
+      <h1>Electric and Magnetic Forces</h1>
+      <p class="subtitle">Prep 3 Science — Magnetic Effect of Current, Electromagnet, Force on a Wire, Electric Motor &amp; Electric Generator</p>
+    </header>
+
+    <section>
+      <h2>Lesson Terminology &amp; Objectives</h2>
+      <div class="terms-grid">
+        <span class="term-chip">Electromagnet</span>
+        <span class="term-chip">Permanent Magnet</span>
+        <span class="term-chip">Magnetic Force</span>
+        <span class="term-chip">Electric Motor</span>
+        <span class="term-chip">Torque</span>
+        <span class="term-chip">Electric Generator</span>
+      </div>
+      <h3>Key Learning Goals</h3>
+      <ul>
+        <li>Conclude the magnetic effect of electric current from Oersted's experiment.</li>
+        <li>Explain the structure, temporary magnetism, and strength factors of an electromagnet (and electric bell application).</li>
+        <li>Describe the magnetic force on a current-carrying wire in a magnetic field.</li>
+        <li>Explain the structure, operating principle (torque), factors, and applications of an electric motor.</li>
+        <li>Explain the structure, operating principle, speed/emf relationship, DC vs. AC, and applications of an electric generator.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>1. Magnetic Effect of Electric Current &amp; Electromagnet</h2>
+      <p><strong>Oersted's experiment:</strong> When an electric current passes through a wire placed above and parallel to a compass needle, it produces a magnetic field around the wire that deflects the compass needle. This is the <strong>magnetic effect of electric current</strong>.</p>
+      <p><strong>Electromagnet:</strong> Consists of an insulated copper wire wound as a coil around a <strong>soft iron core</strong>. When current flows through the coil, the soft iron becomes magnetized; when the current stops, it loses magnetism. Thus, it acts as a <strong>temporary magnet</strong> used in lifting iron scrap and sorting metal waste for recycling.</p>
+      <ul>
+        <li><strong>Strength of an electromagnet</strong> (indicated by the number of attracted iron paper clips) increases by: (1) increasing the number of turns in the coil, (2) increasing electric current intensity through the coil, and (3) using a soft iron core (easily magnetized and demagnetized).</li>
+        <li><strong>Electric bell (application):</strong> Closing the bell button magnetizes the electromagnet, attracting the soft iron strip so the hammer hits the gong; the circuit opens at the contact screw, demagnetizing the core so the strip springs back and repeats the cycle continuously.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Magnetic Force, Electric Motor &amp; Electric Generator</h2>
+      <h3>Magnetic Force on a Current-Carrying Wire</h3>
+      <p>When a straight conductor/wire carrying electric current is placed perpendicular to a magnetic field, a magnetic force acts on it in a specific direction and may cause it to move.</p>
+
+      <h3>Simple Electric Motor (DC Motor)</h3>
+      <p>Converts <strong>electrical energy into kinetic (mechanical) energy</strong>. It consists of a rotatable insulated copper coil between poles of a strong U-shaped permanent magnet, connected to a DC source (battery) via a <strong>commutator</strong> (split metal cylinder with two insulated halves) and two <strong>graphite brushes</strong>.</p>
+      <ul>
+        <li><strong>Operating principle &amp; torque:</strong> Equal, opposite magnetic forces on the two long sides of the coil along different lines of action form a couple (<strong>torque</strong>) that rotates the coil—analogous to turning a steering wheel with both hands.</li>
+        <li><strong>Factors increasing torque / rotational speed:</strong> Increasing current intensity, number of coil turns, coil area, or magnetic field strength (using stronger or more magnets).</li>
+        <li><strong>Applications:</strong> Blenders, fans, washing machines, electric cars, metro trains, and electric drill-screwdrivers (low speed for screws, high speed for drilling walls).</li>
+      </ul>
+
+      <h3>Electric Generator</h3>
+      <p>Converts <strong>mechanical (kinetic) energy into electrical energy</strong>. Rotating a coil between magnet poles cuts magnetic field lines and generates an <strong>electromotive force (emf)</strong>.</p>
+      <ul>
+        <li><strong>Rotational speed &amp; emf:</strong> Faster rotation increases the generated emf (e.g., a bicycle dynamo lights the lamp more brightly as the wheel spins faster).</li>
+        <li><strong>DC vs. AC generators:</strong> A split-ring commutator yields <strong>direct current (DC)</strong> in one direction, whereas power station generators produce <strong>alternating current (AC)</strong>—the household current—which transmits efficiently over long distances with relatively low energy loss and can be converted to DC.</li>
+        <li><strong>Applications:</strong> Electric power stations (driven by turbines powered by waterfalls, steam, or wind), emergency generators, and bicycle dynamos.</li>
+      </ul>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Point of Comparison</th>
+            <th>Electric Motor</th>
+            <th>Electric Generator</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Input Energy</td>
+            <td>Electrical energy</td>
+            <td>Mechanical (kinetic) energy</td>
+          </tr>
+          <tr>
+            <td>Output Energy</td>
+            <td>Mechanical (kinetic) energy</td>
+            <td>Electrical energy</td>
+          </tr>
+          <tr>
+            <td>Operating Principle</td>
+            <td>Magnetic forces / torque acting on a current-carrying coil in a magnetic field</td>
+            <td>Generating electromotive force (emf) when a coil rotates in a magnetic field</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Interactive Qualitative Simulator</h2>
+      <div class="sim-card">
+        <h3>Explore Electromagnet, Motor &amp; Generator Effects</h3>
+        <div class="sim-grid">
+          <div>
+            <label for="simTurns">Coil Turns</label>
+            <select id="simTurns">
+              <option value="low">Fewer turns</option>
+              <option value="high" selected>More turns</option>
+            </select>
+          </div>
+          <div>
+            <label for="simCurrent">Current Intensity / Rotation Speed</label>
+            <select id="simCurrent">
+              <option value="low">Low</option>
+              <option value="high" selected>High</option>
+            </select>
+          </div>
+          <div>
+            <label for="simCore">Core / Magnet Strength</label>
+            <select id="simCore">
+              <option value="std">Standard soft iron / single magnet</option>
+              <option value="boost" selected>Stronger / additional magnet or soft iron</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" style="margin-top:12px;" onclick="updateSim()">Update Outcome</button>
+        <div class="result" id="simResult">Electromagnet attracts more paper clips • Motor has higher torque/speed • Generator produces higher emf.</div>
+      </div>
+      <div class="note-box">
+        <strong>Reversing Motor Rotation:</strong> Reversing the current direction (battery terminals) or reversing the magnetic poles reverses the direction of the forces and thus reverses the coil's rotation.
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Check Your Understanding &amp; Lesson Three Assessment</h2>
+
+      <div class="question-item">
+        <p><strong>Q1 (MCQ):</strong> As an electric current flows in a straight wire, it produces ________ around it.</p>
+        <div class="options">
+          <label><input type="radio" name="q1" value="a" /> a) air currents</label>
+          <label><input type="radio" name="q1" value="b" /> b) a magnetic field</label>
+          <label><input type="radio" name="q1" value="c" /> c) an electric potential difference</label>
+          <label><input type="radio" name="q1" value="d" /> d) electric charges</label>
+        </div>
+        <button type="button" onclick="checkMcq('q1', 'b', 'ans1')">Check Answer</button>
+        <div class="answer-panel" id="ans1">Correct: <strong>b) a magnetic field</strong> (Oersted's experiment).</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q2 (MCQ):</strong> Which of the following statements correctly describes a property of an electromagnet?</p>
+        <div class="options">
+          <label><input type="radio" name="q2" value="a" /> a) It cannot lift heavy iron objects.</label>
+          <label><input type="radio" name="q2" value="b" /> b) It can attract nonmagnetic materials.</label>
+          <label><input type="radio" name="q2" value="c" /> c) Its magnetic strength cannot be controlled.</label>
+          <label><input type="radio" name="q2" value="d" /> d) It loses its magnetism as soon as the electric current is switched off.</label>
+        </div>
+        <button type="button" onclick="checkMcq('q2', 'd', 'ans2')">Check Answer</button>
+        <div class="answer-panel" id="ans2">Correct: <strong>d) It loses its magnetism as soon as the electric current is switched off</strong> (temporary magnet).</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q3 (MCQ):</strong> What is the function of the two graphite brushes in an electric motor?</p>
+        <div class="options">
+          <label><input type="radio" name="q3" value="a" /> a) Increasing the circuit resistance.</label>
+          <label><input type="radio" name="q3" value="b" /> b) Passing electric current to the coil.</label>
+          <label><input type="radio" name="q3" value="c" /> c) Generating a magnetic field.</label>
+          <label><input type="radio" name="q3" value="d" /> d) Reducing the coil rotational speed.</label>
+        </div>
+        <button type="button" onclick="checkMcq('q3', 'b', 'ans3')">Check Answer</button>
+        <div class="answer-panel" id="ans3">Correct: <strong>b) Passing electric current to the coil</strong> (contact points in and out with the commutator).</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q4 (MCQ):</strong> An electric motor converts energy from:</p>
+        <div class="options">
+          <label><input type="radio" name="q4" value="a" /> a) thermal to electrical.</label>
+          <label><input type="radio" name="q4" value="b" /> b) electrical to mechanical.</label>
+          <label><input type="radio" name="q4" value="c" /> c) light to electrical.</label>
+          <label><input type="radio" name="q4" value="d" /> d) mechanical to electrical.</label>
+        </div>
+        <button type="button" onclick="checkMcq('q4', 'b', 'ans4')">Check Answer</button>
+        <div class="answer-panel" id="ans4">Correct: <strong>b) electrical to mechanical</strong> (kinetic energy).</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q5 (MCQ):</strong> The operating principle of an electric generator is based on:</p>
+        <div class="options">
+          <label><input type="radio" name="q5" value="a" /> a) the magnetic effect of electric current.</label>
+          <label><input type="radio" name="q5" value="b" /> b) the heating effect of electric current.</label>
+          <label><input type="radio" name="q5" value="c" /> c) production of torque on a current-carrying coil placed in a magnetic field.</label>
+          <label><input type="radio" name="q5" value="d" /> d) generation of an electromotive force in a coil when it is rotated in a magnetic field.</label>
+        </div>
+        <button type="button" onclick="checkMcq('q5', 'd', 'ans5')">Check Answer</button>
+        <div class="answer-panel" id="ans5">Correct: <strong>d) generation of an electromotive force in a coil when it is rotated in a magnetic field</strong>.</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q6 (Give Reasons):</strong> (1) A compass needle deflects when current flows in a parallel wire above it. (2) Soft iron is used as an electromagnet core. (3) A bicycle lamp lights up when the dynamo shaft rotates.</p>
+        <button type="button" class="btn-secondary" onclick="togglePanel('ans6')">Show Model Answer</button>
+        <div class="answer-panel" id="ans6">(1) The current generates a magnetic field around the wire that affects the compass magnet. (2) Soft iron is easily magnetized and demagnetized, making it a temporary magnet. (3) Rotation turns the coil in a magnetic field, generating an emf that powers the lamp.</div>
+      </div>
+
+      <div class="question-item">
+        <p><strong>Q7 (Straight Wire on Copper Rails):</strong> What happens when (1) the switch is closed, and (2) the electric cell connections are reversed and the switch is closed?</p>
+        <button type="button" class="btn-secondary" onclick="togglePanel('ans7')">Show Model Answer</button>
+        <div class="answer-panel" id="ans7">(1) Current flows through the wire perpendicular to the magnetic field, exerting a magnetic force that moves the wire along the rails. (2) Reversing the current reverses the direction of the magnetic force and moves the wire in the opposite direction.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function updateSim() {
+      const turns = document.getElementById("simTurns").value;
+      const cur = document.getElementById("simCurrent").value;
+      const core = document.getElementById("simCore").value;
+      const highScore = (turns === "high" ? 1 : 0) + (cur === "high" ? 1 : 0) + (core === "boost" ? 1 : 0);
+      const level = highScore >= 2 ? "Higher" : "Lower";
+      const genNote = cur === "high" ? "Higher generator rotational speed produces a greater emf." : "Lower generator rotational speed produces a smaller emf.";
+      document.getElementById("simResult").textContent =
+        `${level} electromagnet strength & motor torque/speed • ${genNote}`;
+    }
+
+    function checkMcq(name, correct, panelId) {
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      const panel = document.getElementById(panelId);
+      panel.classList.add("show");
+      if (!selected) {
+        panel.innerHTML = "Please choose an option first.";
+        return;
+      }
+      if (selected.value === correct) {
+        panel.innerHTML = `Correct! (${selected.value.toUpperCase()})`;
+      } else {
+        panel.innerHTML = `Not quite — you selected <strong>${selected.value.toUpperCase()}</strong>. Correct answer is <strong>${correct.toUpperCase()}</strong>.`;
+      }
+    }
+
+    function togglePanel(id) {
+      document.getElementById(id).classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
