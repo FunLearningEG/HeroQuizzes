@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prep 3 Science — Unit 1: Lesson 1 Quiz</title>
+  <link rel="stylesheet" href="../../quiz-theme.css" />
+  <style>
+    body { margin: 0; min-height: 100vh; padding: 24px 16px 48px; }
+    .quiz-wrap { max-width: 820px; margin: 0 auto; }
+    .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .back-link { text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #182433; color: #8fd3ea; border: 1px solid rgba(148, 163, 184, 0.2); font-weight: 700; font-size: 0.9rem; }
+    .header-card, .question-card, .result-card { padding: 22px; margin-bottom: 18px; }
+    .meta-row { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0 8px; font-size: 0.92rem; font-weight: 700; }
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; transition: width 0.25s ease; }
+    .question-type { display: inline-block; padding: 5px 12px; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; }
+    .question-text { margin: 0 0 16px; font-size: 1.12rem; font-weight: 700; line-height: 1.55; }
+    .options-list { display: grid; gap: 10px; }
+    .option-btn { width: 100%; text-align: left; padding: 13px 16px; font-size: 0.98rem; font-weight: 600; cursor: pointer; }
+    .feedback-box { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; display: none; line-height: 1.5; }
+    .feedback-box.visible { display: block; }
+    .actions-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    .btn-next { padding: 10px 20px; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main class="quiz-wrap">
+    <div class="top-bar">
+      <a class="back-link" href="../../lessons.html">← Back to HeroQuizzes</a>
+      <span class="lesson-badge">Prep 3 • Science • Unit 1 • Lesson 1</span>
+    </div>
+
+    <section class="header-card">
+      <h1 style="margin:0 0 6px;">Lesson 1: Types of Chemical Reactions</h1>
+      <p style="margin:0; opacity:0.85;">Direct combination, thermal decomposition, single & double replacement, and redox reactions.</p>
+      <div class="meta-row">
+        <span id="qCounter">Question 1 of 12</span>
+        <span id="scoreText">Score: 0 / 12</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-bar-fill"></div>
+      </div>
+    </section>
+
+    <section id="quizBox" class="question-card">
+      <span id="qType" class="question-type">Multiple Choice</span>
+      <h2 id="qText" class="question-text"></h2>
+      <div id="optionsBox" class="options-list"></div>
+      <div id="feedbackBox" class="feedback-box"></div>
+      <div class="actions-row">
+        <button id="nextBtn" type="button" class="btn-next" style="display:none;">Next Question</button>
+      </div>
+    </section>
+
+    <section id="resultBox" class="result-card" style="display:none;">
+      <h2 style="margin:0 0 10px;">Quiz Completed!</h2>
+      <p id="finalScoreText" style="font-size:1.1rem; font-weight:700;"></p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <button id="restartBtn" type="button" class="btn-next">Restart Quiz</button>
+        <a class="back-link" href="../../lessons.html">Return to Lessons</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ALL_QUESTIONS = [
+      {
+        type: "Multiple Choice",
+        q: "Burning steel wool (Fe) in air to form magnetic iron oxide (Fe₃O₄) is an example of a .................... reaction.",
+        options: ["direct combination", "thermal decomposition", "single replacement", "double replacement"],
+        answer: 0,
+        explain: "Iron combines directly with oxygen (3Fe + 2O₂ → Fe₃O₄) to form a single new compound."
+      },
+      {
+        type: "Multiple Choice",
+        q: "Which gas evolves when red mercury oxide (HgO) is heated?",
+        options: ["Hydrogen", "Oxygen", "Carbon dioxide", "Nitrogen"],
+        answer: 1,
+        explain: "2HgO decomposes upon heating into silver-coloured mercury (Hg) and oxygen gas (O₂)."
+      },
+      {
+        type: "Multiple Choice",
+        q: "When calcium carbonate (CaCO₃) is heated strongly, it decomposes into calcium oxide and .................... gas.",
+        options: ["oxygen", "hydrogen", "carbon dioxide", "carbon monoxide"],
+        answer: 2,
+        explain: "CaCO₃(s) → CaO(s) + CO₂(g)↑."
+      },
+      {
+        type: "Multiple Choice",
+        q: "Which of the following metals does NOT react with dilute hydrochloric acid (HCl)?",
+        options: ["Magnesium (Mg)", "Zinc (Zn)", "Iron (Fe)", "Copper (Cu)"],
+        answer: 3,
+        explain: "Copper follows hydrogen in the chemical reactivity series, so it cannot replace hydrogen in dilute acids."
+      },
+      {
+        type: "Multiple Choice",
+        q: "Why does aluminum (Al) delay its reaction with dilute hydrochloric acid at the beginning?",
+        options: [
+          "Because aluminum follows hydrogen in the reactivity series",
+          "Due to a layer of aluminum oxide (Al₂O₃) coating its surface",
+          "Because aluminum is an inactive element like gold",
+          "Because it forms an insoluble precipitate immediately"
+        ],
+        answer: 1,
+        explain: "The isolating Al₂O₃ layer takes some time to corrode before HCl reaches the aluminum metal."
+      },
+      {
+        type: "Multiple Choice",
+        q: "When a small piece of sodium (Na) is placed in water, it ....................",
+        options: [
+          "sinks and reacts very slowly",
+          "floats and reacts violently forming NaOH and H₂ gas",
+          "does not react unless the water is boiling",
+          "forms a black layer of sodium oxide without gas"
+        ],
+        answer: 1,
+        explain: "Sodium has a lower density than water and is at the top of the reactivity series: 2Na + 2H₂O → 2NaOH + H₂↑ + heat."
+      },
+      {
+        type: "Multiple Choice",
+        q: "When a zinc rod (Zn) is immersed in blue copper sulphate solution (CuSO₄), the blue colour gradually fades and .................... deposits.",
+        options: ["white zinc", "red copper", "black carbon", "silver mercury"],
+        answer: 1,
+        explain: "Zinc precedes copper in the reactivity series, replacing it: Zn + CuSO₄ → ZnSO₄ (colourless) + Cu↓ (red)."
+      },
+      {
+        type: "Multiple Choice",
+        q: "The reaction between an acid and an alkali to produce a salt and water is called a .................... reaction.",
+        options: ["combustion", "thermal decomposition", "neutralization", "direct combination"],
+        answer: 2,
+        explain: "For example: HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)."
+      },
+      {
+        type: "Multiple Choice",
+        q: "When dilute hydrochloric acid reacts with sodium carbonate (Na₂CO₃), the evolved gas turns clear limewater ....................",
+        options: ["violet", "turbid (milky)", "pink", "blue"],
+        answer: 1,
+        explain: "Carbon dioxide gas (CO₂) evolves and turns clear limewater turbid."
+      },
+      {
+        type: "Multiple Choice",
+        q: "Adding silver nitrate solution (AgNO₃) to sodium chloride solution (NaCl) forms a .................... precipitate of silver chloride (AgCl).",
+        options: ["yellow", "red", "white", "blue"],
+        answer: 2,
+        explain: "AgNO₃(aq) + NaCl(aq) → NaNO₃(aq) + AgCl(s)↓ (white precipitate that turns violet in light)."
+      },
+      {
+        type: "Multiple Choice",
+        q: "In the reaction: Zn + Cu²⁺ → Zn²⁺ + Cu, zinc acts as a/an ....................",
+        options: ["oxidizing agent", "reducing agent", "catalyst", "alkali"],
+        answer: 1,
+        explain: "Zinc atom loses 2 electrons (oxidation), so zinc is the reducing agent."
+      },
+      {
+        type: "True / False",
+        q: "In water treatment plants, sodium carbonate is added to hard water to remove calcium and magnesium ions via precipitation reactions.",
+        options: ["True", "False"],
+        answer: 0,
+        explain: "True! Calcium and magnesium ions combine with carbonate ions to form insoluble solid precipitates."
+      }
+    ];
+
+    let activeQuestions = [...ALL_QUESTIONS];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    const qCounter = document.getElementById("qCounter");
+    const scoreText = document.getElementById("scoreText");
+    const progressFill = document.getElementById("progressFill");
+    const qType = document.getElementById("qType");
+    const qText = document.getElementById("qText");
+    const optionsBox = document.getElementById("optionsBox");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const quizBox = document.getElementById("quizBox");
+    const resultBox = document.getElementById("resultBox");
+    const finalScoreText = document.getElementById("finalScoreText");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function renderQuestion() {
+      answered = false;
+      nextBtn.style.display = "none";
+      feedbackBox.className = "feedback-box";
+      feedbackBox.textContent = "";
+
+      const item = activeQuestions[currentIndex];
+      qCounter.textContent = `Question ${currentIndex + 1} of ${activeQuestions.length}`;
+      scoreText.textContent = `Score: ${score} / ${activeQuestions.length}`;
+      progressFill.style.width = `${(currentIndex / activeQuestions.length) * 100}%`;
+      qType.textContent = item.type;
+      qText.textContent = item.q;
+      optionsBox.innerHTML = "";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleAnswer(idx, btn));
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(chosenIdx, btnEl) {
+      if (answered) return;
+      answered = true;
+      const item = activeQuestions[currentIndex];
+      const allBtns = [...optionsBox.querySelectorAll("button")];
+      allBtns.forEach((b) => (b.disabled = true));
+
+      if (chosenIdx === item.answer) {
+        score++;
+        btnEl.classList.add("correct");
+        feedbackBox.style.background = "rgba(45, 138, 117, 0.18)";
+        feedbackBox.style.color = "#9ae5d3";
+        feedbackBox.textContent = `Correct! ${item.explain}`;
+      } else {
+        btnEl.classList.add("wrong");
+        if (allBtns[item.answer]) allBtns[item.answer].classList.add("correct");
+        feedbackBox.style.background = "rgba(196, 92, 92, 0.18)";
+        feedbackBox.style.color = "#f2a7a7";
+        feedbackBox.textContent = `Incorrect. ${item.explain}`;
+      }
+
+      feedbackBox.classList.add("visible");
+      scoreText.textContent = `Score: ${score} / ${activeQuestions.length}`;
+      nextBtn.style.display = "inline-block";
+    }
+
+    function showResult() {
+      progressFill.style.width = "100%";
+      quizBox.style.display = "none";
+      resultBox.style.display = "block";
+      const pct = Math.round((score / activeQuestions.length) * 100);
+      finalScoreText.textContent = `Your Score: ${score} / ${activeQuestions.length} (${pct}%)`;
+
+      if (window.HeroQuizProgress) {
+        const _score = typeof score !== "undefined" ? Number(score) : undefined;
+        const _total = typeof activeQuestions !== "undefined" && Array.isArray(activeQuestions)
+          ? activeQuestions.length
+          : (typeof ALL_QUESTIONS !== "undefined" && Array.isArray(ALL_QUESTIONS) ? ALL_QUESTIONS.length : undefined);
+        window.HeroQuizProgress.markCompleted({ score: _score, total: _total });
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex < activeQuestions.length) renderQuestion();
+      else showResult();
+    });
+
+    restartBtn.addEventListener("click", () => {
+      currentIndex = 0;
+      score = 0;
+      resultBox.style.display = "none";
+      quizBox.style.display = "block";
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+  <script src="../../quiz-progress.js"></script>
+</body>
+</html>
