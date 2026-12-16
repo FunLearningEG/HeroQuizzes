@@ -30,7 +30,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-1",
+    unit: "الوحدة الأولى",
     title: "الدرس الأول - الوحدة الأولى",
     path: "grade5/arabic/01-Arabic-U1-L1.html"
   },
@@ -40,7 +40,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-1",
+    unit: "الوحدة الأولى",
     title: "الدرس الثاني - الوحدة الأولى",
     path: "grade5/arabic/02-Arabic-U1-L2.html"
   },
@@ -50,7 +50,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-1",
+    unit: "الوحدة الأولى",
     title: "الدرس الثالث - الوحدة الأولى",
     path: "grade5/arabic/03-Arabic-U1-L3.html"
   },
@@ -60,7 +60,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-1",
+    unit: "الوحدة الأولى",
     title: "الدرس الرابع - الوحدة الأولى",
     path: "grade5/arabic/04-Arabic-U1-L4.html"
   },
@@ -70,7 +70,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-1",
+    unit: "الوحدة الأولى",
     title: "مراجعة الوحدة الأولى",
     path: "grade5/arabic/05-Arabic-U1-Review.html"
   },
@@ -80,7 +80,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-1",
+    unit: "الوحدة الأولى",
     title: "قصص الوحدة الأولى",
     path: "grade5/arabic/06-Arabic-U1-Stories.html"
   },
@@ -90,7 +90,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "الدرس الأول - الوحدة الثانية",
     path: "grade5/arabic/07-Arabic-U2-L1.html"
   },
@@ -100,7 +100,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "الدرس الثاني - الوحدة الثانية",
     path: "grade5/arabic/08-Arabic-U2-L2.html"
   },
@@ -110,7 +110,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "الدرس الثالث - الوحدة الثانية",
     path: "grade5/arabic/09-Arabic-U2-L3.html"
   },
@@ -120,7 +120,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "الدرس الرابع - الوحدة الثانية",
     path: "grade5/arabic/10-Arabic-U2-L4.html"
   },
@@ -130,7 +130,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "مراجعة الوحدة الثانية",
     path: "grade5/arabic/11-Arabic-U2-Review.html"
   },
@@ -140,7 +140,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "قصص الوحدة الثانية",
     path: "grade5/arabic/12-Arabic-U2-Stories.html"
   },
@@ -150,7 +150,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "الدرس الأول - الوحدة الثالثة",
     path: "grade5/arabic/13-Arabic-U3-L1.html"
   },
@@ -160,7 +160,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "الدرس الثاني - الوحدة الثالثة",
     path: "grade5/arabic/14-Arabic-U3-L2.html"
   },
@@ -170,7 +170,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "الدرس الثالث - الوحدة الثالثة",
     path: "grade5/arabic/15-Arabic-U3-L3.html"
   },
@@ -180,7 +180,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "الدرس الرابع - الوحدة الثالثة",
     path: "grade5/arabic/16-Arabic-U3-L4.html"
   },
@@ -190,7 +190,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "مراجعة الوحدة الثالثة",
     path: "grade5/arabic/17-Arabic-U3-Review.html"
   },
@@ -200,7 +200,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "قصص الوحدة الثالثة",
     path: "grade5/arabic/18-Arabic-U3-Stories.html"
   },
@@ -668,7 +668,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-1",
+    unit: "الوحدة الأولى",
     title: "الدرس الأول - الوحدة الأولى",
     path: "grade5/social/01-Social-U1-L1.html"
   },
@@ -678,7 +678,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-1",
+    unit: "الوحدة الأولى",
     title: "الدرس الثاني - الوحدة الأولى",
     path: "grade5/social/02-Social-U1-L2.html"
   },
@@ -688,7 +688,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-1",
+    unit: "الوحدة الأولى",
     title: "الدرس الثالث - الوحدة الأولى",
     path: "grade5/social/03-Social-U1-L3.html"
   },
@@ -698,7 +698,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-1",
+    unit: "الوحدة الأولى",
     title: "الدرس الرابع - الوحدة الأولى",
     path: "grade5/social/04-Social-U1-L4.html"
   },
@@ -708,7 +708,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-1",
+    unit: "الوحدة الأولى",
     title: "تقييم الوحدة الأولى",
     path: "grade5/social/05-Unit1-Assessment.html"
   },
@@ -718,7 +718,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "الدرس الأول - الوحدة الثانية",
     path: "grade5/social/06-Social-U2-L1.html"
   },
@@ -728,7 +728,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "الدرس الثاني - الوحدة الثانية",
     path: "grade5/social/07-Social-U2-L2.html"
   },
@@ -738,7 +738,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "الدرس الثالث - الوحدة الثانية",
     path: "grade5/social/08-Social-U2-L3.html"
   },
@@ -748,7 +748,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "الدرس الرابع - الوحدة الثانية",
     path: "grade5/social/09-Social-U2-L4.html"
   },
@@ -758,7 +758,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "تقييم الوحدة الثانية",
     path: "grade5/social/10-Unit2-Assessment.html"
   },
@@ -768,7 +768,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "الدرس الأول - الوحدة الثالثة",
     path: "grade5/social/11-Social-U3-L1.html"
   },
@@ -778,7 +778,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "الدرس الثاني - الوحدة الثالثة",
     path: "grade5/social/12-Social-U3-L2.html"
   },
@@ -788,7 +788,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "الدرس الثالث - الوحدة الثالثة",
     path: "grade5/social/13-Social-U3-L3.html"
   },
@@ -798,7 +798,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "تقييم الوحدة الثالثة",
     path: "grade5/social/14-Unit3-Assessment.html"
   },
@@ -808,7 +808,7 @@ const LESSONS = [
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
     subjectLabel: "الدراسات الاجتماعية",
-    unit: "general-review",
+    unit: "المراجعة العامة",
     title: "مراجعة عامة - الفصل الدراسي الأول",
     path: "grade5/social/15-First-Term-General-Review.html"
   },
@@ -944,8 +944,8 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "Unit 1: قيم تحمي شبابنا",
-    title: "Lesson 1: آداب التعامل مع الوالدين (نص استماع)",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
+    title: "الدرس الأول: آداب التعامل مع الوالدين (نص استماع)",
     path: "prep3/arabic/01-Arabic-U1-L1.html"
   },
   {
@@ -954,7 +954,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "Unit 1: قيم تحمي شبابنا",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
     title: "اختبار الدرس الأول: آداب التعامل مع الوالدين",
     path: "prep3/arabic/02-Arabic-U1-L1-test.html"
   },
@@ -964,8 +964,8 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "Unit 1: قيم تحمي شبابنا",
-    title: "Lesson 2: أغلى من الذهب + اسم الفاعل",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
+    title: "الدرس الثاني: أغلى من الذهب + اسم الفاعل",
     path: "prep3/arabic/03-Arabic-U1-L2.html"
   },
   {
@@ -974,7 +974,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "Unit 1: قيم تحمي شبابنا",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
     title: "اختبار الدرس الثاني: أغلى من الذهب واسم الفاعل",
     path: "prep3/arabic/04-Arabic-U1-L2-test.html"
   },
@@ -984,8 +984,8 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "Unit 1: قيم تحمي شبابنا",
-    title: "Lesson 3: الصداقة + اسم المفعول",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
+    title: "الدرس الثالث: الصداقة + اسم المفعول",
     path: "prep3/arabic/05-Arabic-U1-L3.html"
   },
   {
@@ -994,7 +994,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "Unit 1: قيم تحمي شبابنا",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
     title: "اختبار الدرس الثالث: الصداقة واسم المفعول",
     path: "prep3/arabic/06-Arabic-U1-L3-test.html"
   },
@@ -1004,8 +1004,8 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "Unit 1: قيم تحمي شبابنا",
-    title: "Lesson 4: تحية للشباب (نص شعري)",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
+    title: "الدرس الرابع: تحية للشباب (نص شعري)",
     path: "prep3/arabic/07-Arabic-U1-L4.html"
   },
   {
@@ -1014,7 +1014,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "Unit 1: قيم تحمي شبابنا",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
     title: "اختبار الدرس الرابع: تحية للشباب",
     path: "prep3/arabic/08-Arabic-U1-L4-test.html"
   },
@@ -1024,7 +1024,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "Unit 1: قيم تحمي شبابنا",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
     title: "اختبار شامل على الوحدة الأولى",
     path: "prep3/arabic/09-Arabic-U1-comp_test.html"
   },
@@ -1038,7 +1038,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "اختبار الدرس الأول - الوحدة الثانية",
     path: "prep3/arabic/11-Arabic-U2-L1-test.html"
   },
@@ -1048,7 +1048,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "الدرس الثاني - الوحدة الثانية",
     path: "prep3/arabic/12-Arabic-U2-L2.html"
   },
@@ -1058,7 +1058,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "اختبار الدرس الثاني - الوحدة الثانية",
     path: "prep3/arabic/13-Arabic-U2-L2-test.html"
   },
@@ -1068,7 +1068,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "الدرس الثالث - الوحدة الثانية",
     path: "prep3/arabic/14-Arabic-U2-L3.html"
   },
@@ -1078,7 +1078,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "اختبار الدرس الثالث - الوحدة الثانية",
     path: "prep3/arabic/15-Arabic-U2-L3-test.html"
   },
@@ -1088,7 +1088,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "الدرس الرابع - الوحدة الثانية",
     path: "prep3/arabic/16-Arabic-U2-L4.html"
   },
@@ -1098,7 +1098,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "اختبار الدرس الرابع - الوحدة الثانية",
     path: "prep3/arabic/17-Arabic-U2-L4-test.html"
   },
@@ -1108,7 +1108,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-2",
+    unit: "الوحدة الثانية",
     title: "اختبار شامل على الوحدة الثانية",
     path: "prep3/arabic/18-Arabic-U2-comp_test.html"
   },
@@ -1122,7 +1122,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "الدرس الأول - الوحدة الثالثة",
     path: "prep3/arabic/19-Arabic-U3-L1.html"
   },
@@ -1132,7 +1132,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "اختبار الدرس الأول - الوحدة الثالثة",
     path: "prep3/arabic/20-Arabic-U3-L1-test.html"
   },
@@ -1142,7 +1142,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "الدرس الثاني - الوحدة الثالثة",
     path: "prep3/arabic/21-Arabic-U3-L2.html"
   },
@@ -1152,7 +1152,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "اختبار الدرس الثاني - الوحدة الثالثة",
     path: "prep3/arabic/22-Arabic-U3-L2-test.html"
   },
@@ -1162,7 +1162,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "الدرس الثالث - الوحدة الثالثة",
     path: "prep3/arabic/23-Arabic-U3-L3.html"
   },
@@ -1172,7 +1172,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "اختبار الدرس الثالث - الوحدة الثالثة",
     path: "prep3/arabic/24-Arabic-U3-L3-test.html"
   },
@@ -1182,7 +1182,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "الدرس الرابع - الوحدة الثالثة",
     path: "prep3/arabic/25-Arabic-U3-L4.html"
   },
@@ -1192,7 +1192,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "اختبار الدرس الرابع - الوحدة الثالثة",
     path: "prep3/arabic/26-Arabic-U3-L4-test.html"
   },
@@ -1202,7 +1202,7 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "unit-3",
+    unit: "الوحدة الثالثة",
     title: "اختبار شامل على الوحدة الثالثة",
     path: "prep3/arabic/27-Arabic-U3-comp_test.html"
   }
