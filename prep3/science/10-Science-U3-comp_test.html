@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 3 Comprehensive Exam | Variation of Traits in Living Organisms</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 72px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 1.95rem; margin-bottom: 8px; color: #ffffff; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    ul { margin-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; color: #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: var(--surface-2); color: var(--accent); }
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .q-title { font-weight: 600; color: #f8fafc; margin-bottom: 10px; }
+    .options label { display: block; margin: 6px 0; cursor: pointer; color: #e2e8f0; }
+    .q-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #ffffff;
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      margin-right: 8px;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.94rem;
+    }
+    .feedback.show { display: block; }
+    .feedback.incorrect {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #fecaca;
+    }
+    .note {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      color: #cbd5e1;
+      margin: 12px 0;
+    }
+
+    .exam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      margin-bottom: 22px;
+    }
+    .score-box { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Unit 3 Comprehensive Exam</div>
+      <h1>Variation of Traits in Living Organisms</h1>
+      <p class="subtitle">Comprehensive Assessment Covering Lesson 1 (Heredity &amp; Variation of Traits) and Lesson 2 (Natural Selection &amp; Artificial Selection)</p>
+    </header>
+
+    <div class="exam-bar">
+      <div class="score-box" id="scoreSummary">MCQ Score: Not graded yet (0 / 10)</div>
+      <div>
+        <button type="button" onclick="gradeAllMcq()">Submit &amp; Grade MCQs</button>
+        <button type="button" class="btn-secondary" onclick="toggleAllModelAnswers()">Toggle All Model Answers</button>
+        <button type="button" class="btn-danger" onclick="resetExam()">Reset Exam</button>
+      </div>
+    </div>
+
+    <section>
+      <h2>Part I: Multiple Choice Questions (10 Questions)</h2>
+
+      <div class="q-card">
+        <p class="q-title">1. The allele for brown eyes (<em>B</em>) is dominant over blue eyes (<em>b</em>). What is the genotype of a blue-eyed individual?</p>
+        <div class="options">
+          <label><input type="radio" name="u3mcq1" value="a" /> a) <em>BB</em></label>
+          <label><input type="radio" name="u3mcq1" value="b" /> b) <em>Bb</em></label>
+          <label><input type="radio" name="u3mcq1" value="c" /> c) <em>bb</em></label>
+          <label><input type="radio" name="u3mcq1" value="d" /> d) Either <em>BB</em> or <em>Bb</em></label>
+        </div>
+        <div class="feedback" id="fb-u3mcq1">Correct: <strong>c) <em>bb</em></strong> (recessive trait requires two recessive alleles).</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">2. How are inherited traits passed from parents to offspring?</p>
+        <div class="options">
+          <label><input type="radio" name="u3mcq2" value="a" /> a) Through genes carried by gametes</label>
+          <label><input type="radio" name="u3mcq2" value="b" /> b) Through acquired skills learned after birth</label>
+          <label><input type="radio" name="u3mcq2" value="c" /> c) Through blood type matching only</label>
+          <label><input type="radio" name="u3mcq2" value="d" /> d) Only from the mother's cytoplasm</label>
+        </div>
+        <div class="feedback" id="fb-u3mcq2">Correct: <strong>a) Through genes carried by gametes</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">3. In Mendel's second law (independent assortment), what is the expected phenotypic ratio in the $F_2$ generation of a dihybrid cross (<em>RrYy</em> $\times$ <em>RrYy</em>)?</p>
+        <div class="options">
+          <label><input type="radio" name="u3mcq3" value="a" /> a) 1 : 1 : 1 : 1</label>
+          <label><input type="radio" name="u3mcq3" value="b" /> b) 9 : 3 : 3 : 1</label>
+          <label><input type="radio" name="u3mcq3" value="c" /> c) 3 : 1</label>
+          <label><input type="radio" name="u3mcq3" value="d" /> d) 100% dominant</label>
+        </div>
+        <div class="feedback" id="fb-u3mcq3">Correct: <strong>b) 9 : 3 : 3 : 1</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">4. Which of the following is an inherited disease discussed in Lesson 1?</p>
+        <div class="options">
+          <label><input type="radio" name="u3mcq4" value="a" /> a) Influenza</label>
+          <label><input type="radio" name="u3mcq4" value="b" /> b) Thalassemia</label>
+          <label><input type="radio" name="u3mcq4" value="c" /> c) Food poisoning</label>
+          <label><input type="radio" name="u3mcq4" value="d" /> d) Common cold</label>
+        </div>
+        <div class="feedback" id="fb-u3mcq4">Correct: <strong>b) Thalassemia</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">5. What is the main purpose of comprehensive genetic screening?</p>
+        <div class="options">
+          <label><input type="radio" name="u3mcq5" value="a" /> a) Early detection of genetic disorders</label>
+          <label><input type="radio" name="u3mcq5" value="b" /> b) Eliminating all mutations in nature</label>
+          <label><input type="radio" name="u3mcq5" value="c" /> c) Increasing population carrying capacity</label>
+          <label><input type="radio" name="u3mcq5" value="d" /> d) Replacing meiosis with mitosis</label>
+        </div>
+        <div class="feedback" id="fb-u3mcq5">Correct: <strong>a) Early detection of genetic disorders</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">6. Which factor prevents exponential population growth from continuing indefinitely?</p>
+        <div class="options">
+          <label><input type="radio" name="u3mcq6" value="a" /> a) Environmental resistance</label>
+          <label><input type="radio" name="u3mcq6" value="b" /> b) Unlimited food supply</label>
+          <label><input type="radio" name="u3mcq6" value="c" /> c) Absence of predators and disease</label>
+          <label><input type="radio" name="u3mcq6" value="d" /> d) Zero mortality</label>
+        </div>
+        <div class="feedback" id="fb-u3mcq6">Correct: <strong>a) Environmental resistance</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">7. Which of the following is an environmental factor affecting population growth?</p>
+        <div class="options">
+          <label><input type="radio" name="u3mcq7" value="a" /> a) Amount of available food</label>
+          <label><input type="radio" name="u3mcq7" value="b" /> b) Inherited fur color</label>
+          <label><input type="radio" name="u3mcq7" value="c" /> c) Allele sequence on a gene</label>
+          <label><input type="radio" name="u3mcq7" value="d" /> d) Beak shape allele</label>
+        </div>
+        <div class="feedback" id="fb-u3mcq7">Correct: <strong>a) Amount of available food</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">8. Which trait helps an organism survive in a cold environment?</p>
+        <div class="options">
+          <label><input type="radio" name="u3mcq8" value="a" /> a) Thick fur</label>
+          <label><input type="radio" name="u3mcq8" value="b" /> b) Lack of insulation</label>
+          <label><input type="radio" name="u3mcq8" value="c" /> c) Inability to store energy</label>
+          <label><input type="radio" name="u3mcq8" value="d" /> d) Thin skin with no fat</label>
+        </div>
+        <div class="feedback" id="fb-u3mcq8">Correct: <strong>a) Thick fur</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">9. One purpose of artificial selection is:</p>
+        <div class="options">
+          <label><input type="radio" name="u3mcq9" value="a" /> a) Increasing agricultural crop or animal production</label>
+          <label><input type="radio" name="u3mcq9" value="b" /> b) Preventing any change across generations</label>
+          <label><input type="radio" name="u3mcq9" value="c" /> c) Removing all dominant alleles</label>
+          <label><input type="radio" name="u3mcq9" value="d" /> d) Stopping reproduction in livestock</label>
+        </div>
+        <div class="feedback" id="fb-u3mcq9">Correct: <strong>a) Increasing agricultural crop or animal production</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">10. Which pair represents modern techniques for preserving desirable traits?</p>
+        <div class="options">
+          <label><input type="radio" name="u3mcq10" value="a" /> a) Gamete preservation and tissue culture</label>
+          <label><input type="radio" name="u3mcq10" value="b" /> b) Seed planting by hand only</label>
+          <label><input type="radio" name="u3mcq10" value="c" /> c) Natural forest fires</label>
+          <label><input type="radio" name="u3mcq10" value="d" /> d) Seasonal migration</label>
+        </div>
+        <div class="feedback" id="fb-u3mcq10">Correct: <strong>a) Gamete preservation and tissue culture</strong>.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part II: Definitions, Comparisons &amp; Short Explanations (5 Questions)</h2>
+
+      <div class="q-card">
+        <p class="q-title">11. Define <strong>genotype</strong>, <strong>phenotype</strong>, and the <strong>principle of complete dominance</strong>.</p>
+        <input type="text" class="q-input" placeholder="Write your definitions..." />
+        <div class="feedback" id="fb-u3sa11">Model Answer: <strong>Genotype</strong> is the genetic makeup (alleles an individual carries); <strong>phenotype</strong> is the observable inherited trait; the <strong>principle of complete dominance</strong> occurs when a dominant trait appears and completely masks a contrasting recessive trait in a heterozygote.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">12. Explain how a child can be affected by a recessive inherited disease even when both parents appear healthy.</p>
+        <input type="text" class="q-input" placeholder="Write your explanation..." />
+        <div class="feedback" id="fb-u3sa12">Model Answer: Both parents can be heterozygous carriers (<em>Rr</em>) who appear healthy because the normal allele (<em>R</em>) is dominant over the recessive disease allele (<em>r</em>), and the child is affected if they inherit one <em>r</em> allele from each parent (<em>rr</em>).</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">13. Define <strong>carrying capacity</strong> and explain why population growth slows down and stabilizes.</p>
+        <input type="text" class="q-input" placeholder="Write your explanation..." />
+        <div class="feedback" id="fb-u3sa13">Model Answer: <strong>Carrying capacity</strong> is the maximum number of individuals of a species that an environment can sustainably support. As population size rises, limited resources cause environmental resistance (competition, resource depletion, disease), slowing growth until stabilization.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">14. Compare <strong>natural selection</strong> and <strong>artificial selection</strong> in terms of selection factor, purpose, and rate of change.</p>
+        <input type="text" class="q-input" placeholder="Write your comparison..." />
+        <div class="feedback" id="fb-u3sa14">Model Answer: <strong>Natural selection</strong> is driven by the environment for survival/adaptation and usually acts gradually over long periods; <strong>artificial selection</strong> is driven by humans for desirable traits/needs and can produce change over a relatively short time.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">15. Compare <strong>traditional</strong> and <strong>modern</strong> techniques for preserving desirable traits, and mention the balance issue in artificial selection.</p>
+        <input type="text" class="q-input" placeholder="Write your answer..." />
+        <div class="feedback" id="fb-u3sa15">Model Answer: Traditional techniques include crossbreeding superior breeds and selecting top plants; modern techniques include gamete/cell preservation (gene banks) and tissue culture. While artificial selection improves breeds/yields, over-selection can reduce genetic diversity.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const mcqKey = {
+      u3mcq1: "c", u3mcq2: "a", u3mcq3: "b", u3mcq4: "b", u3mcq5: "a",
+      u3mcq6: "a", u3mcq7: "a", u3mcq8: "a", u3mcq9: "a", u3mcq10: "a"
+    };
+    function gradeAllMcq() {
+      let score = 0;
+      const total = Object.keys(mcqKey).length;
+      for (const [name, correct] of Object.entries(mcqKey)) {
+        const selected = document.querySelector(`input[name="${name}"]:checked`);
+        const fb = document.getElementById(`fb-${name}`);
+        fb.classList.add("show");
+        if (selected && selected.value === correct) {
+          score += 1;
+          fb.classList.remove("incorrect");
+        } else {
+          fb.classList.add("incorrect");
+        }
+      }
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("scoreSummary").textContent = `MCQ Score: ${score} / ${total} (${pct}%)`;
+    }
+    function toggleAllModelAnswers() {
+      document.querySelectorAll('[id^="fb-u3sa"]').forEach((p) => p.classList.toggle("show"));
+    }
+    function resetExam() {
+      document.querySelectorAll('input[type="radio"]').forEach((r) => { r.checked = false; });
+      document.querySelectorAll('input[type="text"]').forEach((t) => { t.value = ""; });
+      document.querySelectorAll('.feedback').forEach((f) => { f.classList.remove("show", "incorrect"); });
+      document.getElementById("scoreSummary").textContent = "MCQ Score: Not graded yet (0 / 10)";
+    }
+  </script>
+</body>
+</html>
