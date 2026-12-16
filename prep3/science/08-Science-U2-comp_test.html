@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>08-Science-U2-comp_test | Unit 2 Comprehensive Exam: Electricity and Magnetism</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 72px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .exam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      margin-bottom: 22px;
+    }
+
+    .score-box {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.32rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .q-title {
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 10px;
+    }
+
+    .options label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+      color: #e2e8f0;
+    }
+
+    .q-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #ffffff;
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.94rem;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.incorrect {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #fecaca;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Prep 3 Science • Unit 2 Comprehensive Exam</div>
+      <h1>Unit 2: Electricity and Magnetism</h1>
+      <p class="subtitle">Comprehensive Assessment Covering Lesson 1 (Electric Current), Lesson 2 (Electric Circuits), and Lesson 3 (Electric and Magnetic Forces)</p>
+    </header>
+
+    <div class="exam-bar">
+      <div class="score-box" id="scoreSummary">MCQ Score: Not graded yet (0 / 12)</div>
+      <div class="actions-row">
+        <button type="button" onclick="gradeAllMcq()">Submit &amp; Grade MCQs</button>
+        <button type="button" class="btn-secondary" onclick="toggleAllModelAnswers()">Toggle All Model Answers</button>
+        <button type="button" class="btn-danger" onclick="resetExam()">Reset Exam</button>
+      </div>
+    </div>
+
+    <section>
+      <h2>Part I: Multiple Choice Questions (12 Questions)</h2>
+
+      <div class="q-card">
+        <p class="q-title">1. Which unit is equivalent to coulomb per second ($	ext{C/s}$)?</p>
+        <div class="options">
+          <label><input type="radio" name="mcq1" value="a" /> a) Volt</label>
+          <label><input type="radio" name="mcq1" value="b" /> b) Ohm</label>
+          <label><input type="radio" name="mcq1" value="c" /> c) Ampere</label>
+          <label><input type="radio" name="mcq1" value="d" /> d) Watt</label>
+        </div>
+        <div class="feedback" id="fb-mcq1">Correct: <strong>c) Ampere</strong> ($I = rac{Q}{t}$, measured in $	ext{A} = 	ext{C/s}$).</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">2. How is a voltmeter connected in an electric circuit to measure potential difference across a component?</p>
+        <div class="options">
+          <label><input type="radio" name="mcq2" value="a" /> a) In series with the electric source only</label>
+          <label><input type="radio" name="mcq2" value="b" /> b) In parallel across the two points/component</label>
+          <label><input type="radio" name="mcq2" value="c" /> c) In series with the rheostat</label>
+          <label><input type="radio" name="mcq2" value="d" /> d) Inside the electric cell</label>
+        </div>
+        <div class="feedback" id="fb-mcq2">Correct: <strong>b) In parallel across the two points/component</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">3. Three identical electric cells, each of electromotive force $2	ext{ V}$, are connected in parallel. What is the total electromotive force of the battery?</p>
+        <div class="options">
+          <label><input type="radio" name="mcq3" value="a" /> a) $6	ext{ V}$</label>
+          <label><input type="radio" name="mcq3" value="b" /> b) $4	ext{ V}$</label>
+          <label><input type="radio" name="mcq3" value="c" /> c) $2	ext{ V}$</label>
+          <label><input type="radio" name="mcq3" value="d" /> d) $0.67	ext{ V}$</label>
+        </div>
+        <div class="feedback" id="fb-mcq3">Correct: <strong>c) $2	ext{ V}$</strong>. In parallel, the emf of identical cells equals the emf of a single cell.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">4. At constant temperature, the electric resistance of a metallic wire increases when:</p>
+        <div class="options">
+          <label><input type="radio" name="mcq4" value="a" /> a) its length decreases</label>
+          <label><input type="radio" name="mcq4" value="b" /> b) its cross-sectional area increases</label>
+          <label><input type="radio" name="mcq4" value="c" /> c) its length increases and thickness decreases</label>
+          <label><input type="radio" name="mcq4" value="d" /> d) it is replaced by a material of lower resistivity</label>
+        </div>
+        <div class="feedback" id="fb-mcq4">Correct: <strong>c) its length increases and thickness decreases</strong> (or higher material resistivity).</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">5. According to Ohm's Law, the graph of electric current intensity ($I$) versus potential difference ($V$) for a fixed resistor at constant temperature is:</p>
+        <div class="options">
+          <label><input type="radio" name="mcq5" value="a" /> a) a horizontal line parallel to the $V$-axis</label>
+          <label><input type="radio" name="mcq5" value="b" /> b) a curved line decreasing with $V$</label>
+          <label><input type="radio" name="mcq5" value="c" /> c) a straight line passing through the origin</label>
+          <label><input type="radio" name="mcq5" value="d" /> d) a vertical line passing through $V = 0$</label>
+        </div>
+        <div class="feedback" id="fb-mcq5">Correct: <strong>c) a straight line passing through the origin</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">6. Four identical resistors of $8\ \Omega$ each are connected in parallel. What is their equivalent resistance ($R'$)? </p>
+        <div class="options">
+          <label><input type="radio" name="mcq6" value="a" /> a) $32\ \Omega$</label>
+          <label><input type="radio" name="mcq6" value="b" /> b) $12\ \Omega$</label>
+          <label><input type="radio" name="mcq6" value="c" /> c) $4\ \Omega$</label>
+          <label><input type="radio" name="mcq6" value="d" /> d) $2\ \Omega$</label>
+        </div>
+        <div class="feedback" id="fb-mcq6">Correct: <strong>d) $2\ \Omega$</strong> ($R' = rac{R}{n} = rac{8}{4} = 2\ \Omega$).</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">7. Why are household electrical appliances connected in parallel?</p>
+        <div class="options">
+          <label><input type="radio" name="mcq7" value="a" /> a) So that turning off one appliance switches off all others</label>
+          <label><input type="radio" name="mcq7" value="b" /> b) So each appliance can operate independently with its own path to the source</label>
+          <label><input type="radio" name="mcq7" value="c" /> c) To maximize total circuit resistance</label>
+          <label><input type="radio" name="mcq7" value="d" /> d) Because alternating current only flows in parallel</label>
+        </div>
+        <div class="feedback" id="fb-mcq7">Correct: <strong>b) So each appliance can operate independently with its own path to the source</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">8. Which unit is commonly used to measure household electric energy consumption and equals $3.6 	imes 10^6	ext{ J}$?</p>
+        <div class="options">
+          <label><input type="radio" name="mcq8" value="a" /> a) Watt ($	ext{W}$)</label>
+          <label><input type="radio" name="mcq8" value="b" /> b) Coulomb ($	ext{C}$)</label>
+          <label><input type="radio" name="mcq8" value="c" /> c) Kilowatt-hour ($	ext{kW}\cdot	ext{h}$)</label>
+          <label><input type="radio" name="mcq8" value="d" /> d) Volt ($	ext{V}$)</label>
+        </div>
+        <div class="feedback" id="fb-mcq8">Correct: <strong>c) Kilowatt-hour ($	ext{kW}\cdot	ext{h}$)</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">9. In Oersted's experiment, closing the circuit with a wire above and parallel to a compass causes:</p>
+        <div class="options">
+          <label><input type="radio" name="mcq9" value="a" /> a) the compass needle to deflect due to a magnetic field around the wire</label>
+          <label><input type="radio" name="mcq9" value="b" /> b) the compass needle to melt</label>
+          <label><input type="radio" name="mcq9" value="c" /> c) the battery voltage to become alternating</label>
+          <label><input type="radio" name="mcq9" value="d" /> d) the soft iron core to become a permanent magnet</label>
+        </div>
+        <div class="feedback" id="fb-mcq9">Correct: <strong>a) the compass needle to deflect due to a magnetic field around the wire</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">10. Which change increases the strength of an electromagnet?</p>
+        <div class="options">
+          <label><input type="radio" name="mcq10" value="a" /> a) Decreasing the number of coil turns</label>
+          <label><input type="radio" name="mcq10" value="b" /> b) Decreasing the electric current intensity in the coil</label>
+          <label><input type="radio" name="mcq10" value="c" /> c) Increasing the number of coil turns or electric current intensity</label>
+          <label><input type="radio" name="mcq10" value="d" /> d) Opening the electric switch</label>
+        </div>
+        <div class="feedback" id="fb-mcq10">Correct: <strong>c) Increasing the number of coil turns or electric current intensity</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">11. Which device converts electrical energy into mechanical (kinetic) energy using magnetic forces/torque?</p>
+        <div class="options">
+          <label><input type="radio" name="mcq11" value="a" /> a) Electric generator</label>
+          <label><input type="radio" name="mcq11" value="b" /> b) Electric motor</label>
+          <label><input type="radio" name="mcq11" value="c" /> c) Rheostat</label>
+          <label><input type="radio" name="mcq11" value="d" /> d) Voltmeter</label>
+        </div>
+        <div class="feedback" id="fb-mcq11">Correct: <strong>b) Electric motor</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">12. Increasing the rotational speed of an electric generator coil relative to the magnet:</p>
+        <div class="options">
+          <label><input type="radio" name="mcq12" value="a" /> a) decreases the generated electromotive force</label>
+          <label><input type="radio" name="mcq12" value="b" /> b) increases the generated electromotive force</label>
+          <label><input type="radio" name="mcq12" value="c" /> c) stops electric current completely</label>
+          <label><input type="radio" name="mcq12" value="d" /> d) converts the generator into a fixed resistor</label>
+        </div>
+        <div class="feedback" id="fb-mcq12">Correct: <strong>b) increases the generated electromotive force</strong>.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part II: Scientific Terms, Calculations &amp; Short Explanations (6 Questions)</h2>
+
+      <div class="q-card">
+        <p class="q-title">13. Scientific Term: The work done to move one coulomb of electric charge between two points.</p>
+        <input type="text" class="q-input" placeholder="Write your answer..." />
+        <div class="feedback" id="fb-sa13">Model Answer: <strong>Electric potential difference (Voltage)</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">14. Calculation (Current Intensity): A charge of $18	ext{ C}$ passes through a conductor cross-section in $3	ext{ s}$. Calculate the electric current intensity ($I$).</p>
+        <input type="text" class="q-input" placeholder="Write steps and value in amperes..." />
+        <div class="feedback" id="fb-sa14">Model Answer: $I = rac{Q}{t} = rac{18}{3} = 6	ext{ A}$.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">15. Calculation (Ohm's Law &amp; Series Resistors): Two identical resistors are connected in series to a $12	ext{ V}$ source, and a current of $2	ext{ A}$ flows. Find the equivalent resistance and the resistance of each resistor.</p>
+        <input type="text" class="q-input" placeholder="Write steps and values in ohms..." />
+        <div class="feedback" id="fb-sa15">Model Answer: $R' = rac{V}{I} = rac{12}{2} = 6\ \Omega$. Since $R' = n 	imes R$ with $n = 2$, each resistor is $R = rac{6}{2} = 3\ \Omega$.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">16. Calculation (Energy Cost): A $2000	ext{ W}$ appliance operates for $3	ext{ hours}$. Calculate the energy consumed in $	ext{kW}\cdot	ext{h}$ and the cost at $1.55	ext{ EGP/kW}\cdot	ext{h}$.</p>
+        <input type="text" class="q-input" placeholder="Write steps, energy in kWh, and cost..." />
+        <div class="feedback" id="fb-sa16">Model Answer: $P = rac{2000}{1000} = 2	ext{ kW}$; $E = 2 	imes 3 = 6	ext{ kW}\cdot	ext{h}$; $	ext{Cost} = 6 	imes 1.55 = 9.30	ext{ EGP}$.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">17. Give Reason: Why is soft iron used as the core of an electromagnet, and why should electrical equipment be kept dry and wires properly insulated?</p>
+        <input type="text" class="q-input" placeholder="Write your explanation..." />
+        <div class="feedback" id="fb-sa17">Model Answer: Soft iron is easily magnetized and demagnetized, making the electromagnet a temporary magnet. Dryness and proper insulation prevent electric shock because tap water conducts electricity and exposed conductors can cause shocks or short circuits/fires.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">18. Comparison &amp; Factors: State two factors that increase the torque on an electric motor coil, and give two advantages of alternating current (AC) from power station generators.</p>
+        <input type="text" class="q-input" placeholder="Write your answer..." />
+        <div class="feedback" id="fb-sa18">Model Answer: Motor torque increases with higher current intensity, more coil turns, larger coil area, or stronger/more magnets. AC from power stations transmits efficiently over long distances with relatively low energy loss and can be converted into DC.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const mcqKey = {
+      mcq1: "c",
+      mcq2: "b",
+      mcq3: "c",
+      mcq4: "c",
+      mcq5: "c",
+      mcq6: "d",
+      mcq7: "b",
+      mcq8: "c",
+      mcq9: "a",
+      mcq10: "c",
+      mcq11: "b",
+      mcq12: "b"
+    };
+
+    function gradeAllMcq() {
+      let score = 0;
+      const total = Object.keys(mcqKey).length;
+
+      for (const [name, correct] of Object.entries(mcqKey)) {
+        const selected = document.querySelector(`input[name="${name}"]:checked`);
+        const fb = document.getElementById(`fb-${name}`);
+        fb.classList.add("show");
+        if (selected && selected.value === correct) {
+          score += 1;
+          fb.classList.remove("incorrect");
+        } else {
+          fb.classList.add("incorrect");
+        }
+      }
+
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("scoreSummary").textContent =
+        `MCQ Score: ${score} / ${total} (${pct}%)`;
+    }
+
+    function toggleAllModelAnswers() {
+      const panels = document.querySelectorAll('[id^="fb-sa"]');
+      panels.forEach((p) => p.classList.toggle("show"));
+    }
+
+    function resetExam() {
+      document.querySelectorAll('input[type="radio"]').forEach((r) => { r.checked = false; });
+      document.querySelectorAll('input[type="text"]').forEach((t) => { t.value = ""; });
+      document.querySelectorAll('.feedback').forEach((f) => {
+        f.classList.remove("show", "incorrect");
+      });
+      document.getElementById("scoreSummary").textContent = "MCQ Score: Not graded yet (0 / 12)";
+    }
+  </script>
+</body>
+</html>
