@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 3 - Lesson 1 | Heredity and Variation of Traits</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 72px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 1.95rem; margin-bottom: 8px; color: #ffffff; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    ul { margin-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; color: #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.94rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: var(--surface-2); color: var(--accent); }
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .q-title { font-weight: 600; color: #f8fafc; margin-bottom: 10px; }
+    .options label { display: block; margin: 6px 0; cursor: pointer; color: #e2e8f0; }
+    .q-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #ffffff;
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      margin-right: 8px;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.94rem;
+    }
+    .feedback.show { display: block; }
+    .feedback.incorrect {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #fecaca;
+    }
+    .note {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      color: #cbd5e1;
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Unit 3 • Lesson 1</div>
+      <h1>Heredity and Variation of Traits</h1>
+      <p class="subtitle">DNA, Chromosomes &amp; Genes, Alleles &amp; Dominance, Mendel's Laws, Punnett Squares, Genetic Diversity, and Inherited Diseases</p>
+    </header>
+
+    <section>
+      <h2>1. DNA, Chromosomes, Genes &amp; Inheritance</h2>
+      <ul>
+        <li><strong>DNA &amp; Chromosomes:</strong> Genetic information is stored as DNA (Deoxyribonucleic Acid), which coils around proteins to form chromosomes inside the cell nucleus.</li>
+        <li><strong>Gene &amp; Allele:</strong> A <strong>gene</strong> is a segment of genetic material carrying instructions for a specific inherited trait; different forms/copies of the same gene are called <strong>alleles</strong>.</li>
+        <li><strong>Gametes &amp; Fertilization:</strong> Gametes (sperm and ovum) form via meiosis with half the genetic material (one copy of each gene); fertilization restores two copies (one from each parent).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Dominance, Genotype, Phenotype &amp; Mendel's Laws</h2>
+      <ul>
+        <li><strong>Genotype vs. Phenotype:</strong> <strong>Genotype</strong> is the allele combination an individual carries (e.g., <em>BB</em>, <em>Bb</em>, or <em>bb</em>); <strong>phenotype</strong> is the observable trait (e.g., brown eyes vs. blue eyes).</li>
+        <li><strong>Dominant vs. Recessive Allele:</strong> In complete dominance, a <strong>dominant allele</strong> (capital letter, e.g., <em>B</em>) masks a <strong>recessive allele</strong> (lowercase letter, e.g., <em>b</em>) in a heterozygote (<em>Bb</em>); the recessive trait appears only when homozygous recessive (<em>bb</em>).</li>
+        <li><strong>Mendel's First Law (Law of Segregation):</strong> Crossing two purebreds with contrasting traits yields $100\%$ dominant trait in $F_1$; crossing $F_1$ individuals yields a $3:1$ (dominant : recessive) phenotypic ratio in $F_2$.</li>
+        <li><strong>Mendel's Second Law (Law of Independent Assortment):</strong> Allele pairs for different traits segregate independently during gamete formation, yielding a $9:3:3:1$ phenotypic ratio in $F_2$ of a dihybrid cross (with each trait individually in a $3:1$ ratio).</li>
+      </ul>
+      <div class="note"><strong>Punnett Square:</strong> A grid used to predict possible offspring genotypes and phenotypes and their probabilities from parental gametes.</div>
+    </section>
+
+    <section>
+      <h2>3. Genetic Diversity &amp; Inherited Diseases</h2>
+      <ul>
+        <li><strong>Genetic Diversity:</strong> Variation in inherited traits among individuals increases adaptability and supports survival over time.</li>
+        <li><strong>Recessive Inherited Diseases:</strong> When a disease-causing allele is recessive (e.g., <em>r</em>), a heterozygous carrier (<em>Rr</em>) has no symptoms but can pass <em>r</em> to offspring; a child is affected when inheriting <em>rr</em> (examples: <strong>Thalassemia</strong> and <strong>Galactosemia</strong>).</li>
+        <li><strong>Consanguinity &amp; Prevention:</strong> Marriage between close relatives increases the chance that both partners carry the same recessive disease allele; premarital screening and <strong>genetic counseling</strong> help reduce disease transmission.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Lesson 1 Assessment (Interactive Quiz)</h2>
+
+      <div class="q-card">
+        <p class="q-title">Q1. What is the DNA segment that carries the genetic information for a specific trait?</p>
+        <div class="options">
+          <label><input type="radio" name="u3l1q1" value="a" /> a) Chromosome</label>
+          <label><input type="radio" name="u3l1q1" value="b" /> b) Gene</label>
+          <label><input type="radio" name="u3l1q1" value="c" /> c) Nucleus</label>
+          <label><input type="radio" name="u3l1q1" value="d" /> d) Protein</label>
+        </div>
+        <button type="button" onclick="checkMcq('u3l1q1', 'b')">Check Answer</button>
+        <div class="feedback" id="fb-u3l1q1">Correct: <strong>b) Gene</strong>.</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">Q2. When two hybrid yellow-seeded pea plants (<em>Yy</em>) are crossed, what percentage of offspring is expected to have green seeds (<em>yy</em>)?</p>
+        <div class="options">
+          <label><input type="radio" name="u3l1q2" value="a" /> a) 25%</label>
+          <label><input type="radio" name="u3l1q2" value="b" /> b) 50%</label>
+          <label><input type="radio" name="u3l1q2" value="c" /> c) 75%</label>
+          <label><input type="radio" name="u3l1q2" value="d" /> d) 100%</label>
+        </div>
+        <button type="button" onclick="checkMcq('u3l1q2', 'a')">Check Answer</button>
+        <div class="feedback" id="fb-u3l1q2">Correct: <strong>a) 25%</strong> ($1/4$ of $F_2$ is <em>yy</em>).</div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-title">Q3. Why does the probability of certain inherited diseases increase in marriages between close relatives, and how can risk be reduced?</p>
+        <input type="text" class="q-input" placeholder="Type your answer..." />
+        <button type="button" class="btn-secondary" onclick="toggleAnswer('fb-u3l1q3')">Show Model Answer</button>
+        <div class="feedback" id="fb-u3l1q3">Model Answer: Close relatives share more genes inherited from common ancestors, increasing the likelihood that both carry the same recessive disease-causing allele and have an affected child (<em>rr</em>). Risk can be reduced through premarital medical/genetic screening and genetic counseling.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function checkMcq(name, correct) {
+      const sel = document.querySelector(`input[name="${name}"]:checked`);
+      const fb = document.getElementById(`fb-${name}`);
+      fb.classList.add("show");
+      if (sel && sel.value === correct) {
+        fb.classList.remove("incorrect");
+      } else {
+        fb.classList.add("incorrect");
+      }
+    }
+    function toggleAnswer(id) {
+      document.getElementById(id).classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
