@@ -16,13 +16,12 @@ jobs:
       - name: Run quiz hook updater
         run: |
           python3 - <<'EOF'
+          import os
           from pathlib import Path
           import re
 
           ROOT = Path(".")
           TARGET_FOLDERS = ["grade5", "prep3"]
-          THEME_LINK = '  <link rel="stylesheet" href="../../quiz-theme.css" />\n'
-          PROGRESS_SCRIPT = '  <script src="../../quiz-progress.js"></script>\n'
 
           HOOK_CALL = (
               '      if (window.HeroQuizProgress) {\n'
@@ -40,11 +39,10 @@ jobs:
               r"(function\s+renderResult\s*\([^)]*\)\s*\{)",
           ]
 
-          BAD_HOME_PATTERNS = [
-              (re.compile(r'''(href\s*=\s*["'])(?:\.\./|/|\./)?(?:index|lessons)\.html(?=["'])'''), r"\1../../lessons.html"),
-              (re.compile(r'''((?:window\.)?location(?:\.href)?\s*=\s*["'])(?:\.\./|/|\./)?(?:index|lessons)\.html(?=["'])'''), r"\1../../lessons.html"),
-              (re.compile(r'''(location\.assign\(\s*["'])(?:\.\./|/|\./)?(?:index|lessons)\.html(?=["']\s*\))'''), r"\1../../lessons.html"),
-          ]
+          def rel_asset(html_file: Path, asset_name: str) -> str:
+              asset_path = ROOT / asset_name
+              rel = os.path.relpath(asset_path, start=html_file.parent)
+              return Path(rel).as_posix()
 
           updated = []
           for folder in TARGET_FOLDERS:
@@ -55,23 +53,36 @@ jobs:
                   text = html_file.read_text(encoding="utf-8")
                   before = text
 
-                  if "quiz-theme.css" not in text:
+                  theme_href = rel_asset(html_file, "quiz-theme.css")
+                  progress_src = rel_asset(html_file, "quiz-progress.js")
+
+                  theme_link = f'  <link rel="stylesheet" href="{theme_href}" data-hq-theme="1" />\n'
+                  progress_script = f'  <script src="{progress_src}" data-hq-progress="1"></script>\n'
+
+                  # تحديث/إضافة رابط الثيم الموحد
+                  if 'data-hq-theme="1"' in text:
+                      text = re.sub(
+                          r'<link[^>]*data-hq-theme="1"[^>]*>\s*',
+                          theme_link,
+                          text,
+                          count=1,
+                      )
+                  elif "quiz-theme.css" not in text:
                       if "</head>" in text:
-                          text = text.replace("</head>", f"{THEME_LINK}</head>", 1)
+                          text = text.replace("</head>", f"{theme_link}</head>", 1)
                       elif "</body>" in text:
-                          text = text.replace("</body>", f"{THEME_LINK}</body>", 1)
+                          text = text.replace("</body>", f"{theme_link}</body>", 1)
 
-                  if "quiz-progress.js" not in text and "</body>" in text:
-                      text = text.replace("</body>", f"{PROGRESS_SCRIPT}</body>", 1)
+                  # إضافة سكريبت التقدم قبل </body>
+                  if 'data-hq-progress="1"' not in text and "quiz-progress.js" not in text and "</body>" in text:
+                      text = text.replace("</body>", f"{progress_script}</body>", 1)
 
+                  # حقن hook إكمال الاختبار مرة واحدة
                   if "HeroQuizProgress.markCompleted" not in text:
                       for pat in RESULT_FUNC_PATTERNS:
                           if re.search(pat, text):
                               text = re.sub(pat, r"\1\n" + HOOK_CALL, text, count=1)
                               break
-
-                  for bad_re, replacement in BAD_HOME_PATTERNS:
-                      text = bad_re.sub(replacement, text)
 
                   if text != before:
                       html_file.write_text(text, encoding="utf-8")
@@ -90,6 +101,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "chore: hook quiz-theme.css and quiz-progress.js into quiz pages"
+            git commit -m "chore: unify quiz theme and progress hooks across quiz pages"
             git push
           fi
