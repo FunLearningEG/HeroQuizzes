@@ -1205,6 +1205,90 @@ const LESSONS = [
     unit: "الوحدة الثالثة",
     title: "اختبار شامل على الوحدة الثالثة",
     path: "prep3/arabic/27-Arabic-U3-comp_test.html"
+  },
+
+  // ==========================================
+  // الصف الخامس الابتدائي — التربية الدينية الإسلامية — الوحدة الأولى (grade5/islamic/)
+  // ==========================================
+  {
+    id: "g5-01-islamic-u1-l1-test",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الأولى: الإيمان والسلام",
+    title: "اختبار الدرس الأول: الإيمان بالكتب السماوية",
+    path: "grade5/islamic/01-Islamic-U1-L1-test.html"
+  },
+  {
+    id: "g5-02-islamic-u1-l2-test",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الأولى: الإيمان والسلام",
+    title: "اختبار الدرس الثاني: سورة الإنسان",
+    path: "grade5/islamic/02-Islamic-U1-L2-test.html"
+  },
+  {
+    id: "g5-03-islamic-u1-l3-test",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الأولى: الإيمان والسلام",
+    title: "اختبار الدرس الثالث: أحكام النون الساكنة والتنوين",
+    path: "grade5/islamic/03-Islamic-U1-L3-test.html"
+  },
+  {
+    id: "g5-04-islamic-u1-l4-test",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الأولى: الإيمان والسلام",
+    title: "اختبار الدرس الرابع: رمضان شهر الصيام",
+    path: "grade5/islamic/04-Islamic-U1-L4-test.html"
+  },
+  {
+    id: "g5-05-islamic-u1-l5-test",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الأولى: الإيمان والسلام",
+    title: "اختبار الدرس الخامس: صلح الحديبية",
+    path: "grade5/islamic/05-Islamic-U1-L5-test.html"
+  },
+  {
+    id: "g5-06-islamic-u1-l6-test",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الأولى: الإيمان والسلام",
+    title: "اختبار الدرس السادس: أبو ذر الغفاري رضي الله عنه",
+    path: "grade5/islamic/06-Islamic-U1-L6-test.html"
+  },
+  {
+    id: "g5-07-islamic-u1-l7-test",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الأولى: الإيمان والسلام",
+    title: "اختبار الدرس السابع: حق الجار",
+    path: "grade5/islamic/07-Islamic-U1-L7-test.html"
+  },
+  {
+    id: "g5-08-islamic-u1-exam",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الأولى: الإيمان والسلام",
+    title: "الاختبار الشامل على الوحدة الأولى: الإيمان والسلام",
+    path: "grade5/islamic/08-Islamic-U1-comp_test.html"
   }
 ];
 
