@@ -145,40 +145,7 @@ a[href*="index.html"] {
   color: var(--hq-muted) !important;
 }
 
-/* Progress Track: only true empty/bar tracks (never wrappers containing text or inner bars) */
-.progress-track:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
-.progress-bar-wrap:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
-.progress-wrap:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
-.bar:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
-.bar-wrap:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
-.meter:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)) {
-  position: relative;
-  display: block;
-  width: 100%;
-  min-height: 10px;
-  background: var(--hq-panel-2) !important;
-  border: 1px solid var(--hq-border) !important;
-  border-radius: var(--hq-radius-pill) !important;
-  overflow: hidden !important;
-}
-
-/* Neutralize pill/border rules on containers holding meta text or progress elements */
-.bar:has(span, div, strong, b, p, .progress-fill, .progress-bar, .bar-fill, #progressFill),
-.progress-wrap:has(span, div, strong, b, p, .progress-fill, .progress-bar, .bar-fill, #progressFill),
-.progress-track:has(span, div, strong, b, p, .progress-fill, .progress-bar, .bar-fill, #progressFill),
-.bar-wrap:has(span, div, strong, b, p, .progress-fill, .progress-bar, .bar-fill, #progressFill),
-.progress-bar-wrap:has(span, div, strong, b, p, .progress-fill, .progress-bar, .bar-fill, #progressFill) {
-  background: transparent !important;
-  background-image: none !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  overflow: visible !important;
-  min-height: 0 !important;
-  padding-inline: 0 !important;
-}
-
-/* Meta / status text row */
+/* Meta / status text row (always clean, outside rail capsules) */
 .progress-row,
 .quiz-meta,
 .meta-row,
@@ -201,7 +168,60 @@ a[href*="index.html"] {
   overflow: visible !important;
 }
 
-/* Actual progress rail & fill */
+/* Containers that wrap text + bar (keep transparent so text isn't clipped) */
+.bar:has(span, div, strong, b, p, .progress-fill, .progress-bar, .bar-fill, #progressFill),
+.progress-wrap:has(span, div, strong, b, p, .progress-fill, .progress-bar, .bar-fill, #progressFill),
+.progress-track:has(span, div, strong, b, p, .progress-fill, .progress-bar, .bar-fill, #progressFill),
+.bar-wrap:has(span, div, strong, b, p, .progress-fill, .progress-bar, .bar-fill, #progressFill),
+.progress-bar-wrap:has(span, div, strong, b, p, .progress-fill, .progress-bar, .bar-fill, #progressFill) {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  min-height: 0 !important;
+  padding-inline: 0 !important;
+}
+
+/* True Progress Track (full-width dark rail) */
+.progress-track:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
+.progress-bar-wrap:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
+.progress-wrap:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
+.bar:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
+.bar-wrap:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
+.meter:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
+.progress-rail,
+.progress-bg,
+.bar-bg,
+.track {
+  position: relative;
+  display: block;
+  width: 100% !important;
+  min-height: 10px;
+  background: var(--hq-panel-2) !important;
+  border: 1px solid var(--hq-border) !important;
+  border-radius: var(--hq-radius-pill) !important;
+  overflow: hidden !important;
+}
+
+/* If a wrapper has a single inner fill element, paint the wrapper as the rail */
+.progress-track:has(> .progress-fill:only-child),
+.progress-bar-wrap:has(> .progress-fill:only-child),
+.progress-wrap:has(> .progress-fill:only-child),
+.bar-wrap:has(> .bar-fill:only-child),
+.progress-wrap:has(> #progressFill:only-child),
+.progress-track:has(> #progressFill:only-child) {
+  display: block;
+  width: 100% !important;
+  min-height: 10px;
+  background: var(--hq-panel-2) !important;
+  border: 1px solid var(--hq-border) !important;
+  border-radius: var(--hq-radius-pill) !important;
+  overflow: hidden !important;
+}
+
+/* Active fill bar (teal) */
 .progress-fill,
 .progress-bar,
 .bar-fill,
@@ -209,6 +229,7 @@ a[href*="index.html"] {
 [class*="progress-fill"] {
   position: relative;
   z-index: 1;
+  height: 100%;
   min-height: 10px;
   pointer-events: none;
   background: linear-gradient(90deg, var(--hq-teal) 0%, var(--hq-teal-bright) 100%) !important;
