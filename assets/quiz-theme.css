@@ -145,23 +145,7 @@ a[href*="index.html"] {
   color: var(--hq-muted) !important;
 }
 
-/* Progress Track & Meta Row (Safe - never paints text rows) */
-.progress-track,
-.progress-bar-wrap,
-.progress-wrap,
-.bar,
-.bar-wrap,
-.meter {
-  position: relative;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  overflow: visible !important;
-}
-
-.progress-wrap > div:first-child:has(span),
-.progress-track > div:first-child:has(span),
-.bar-wrap > div:first-child:has(span),
+/* Status / Meta Row (always clean and above progress rail) */
 .progress-row,
 .quiz-meta,
 .meta-row,
@@ -183,7 +167,35 @@ a[href*="index.html"] {
   color: var(--hq-text) !important;
 }
 
-/* Target ONLY the actual progress fill element */
+/* Progress Track (dark full-width rail) */
+.progress-track,
+.progress-bar-wrap,
+.progress-wrap,
+.bar,
+.bar-wrap,
+.meter {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 10px;
+  background: var(--hq-panel-2) !important;
+  border: 1px solid var(--hq-border) !important;
+  border-radius: var(--hq-radius-pill) !important;
+  overflow: hidden !important;
+}
+
+/* Keep wrapper transparent if it directly holds a text meta row */
+.progress-wrap:has(> .progress-row),
+.progress-track:has(> .progress-row),
+.bar-wrap:has(> .progress-row),
+.progress-wrap:has(> .meta-row),
+.progress-track:has(> .meta-row) {
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+}
+
+/* Active fill bar (teal) */
 .progress-fill,
 .progress-bar,
 .bar-fill,
@@ -191,10 +203,11 @@ a[href*="index.html"] {
 [class*="progress-fill"] {
   position: relative;
   z-index: 1;
+  height: 100%;
+  min-height: 10px;
   pointer-events: none;
   background: linear-gradient(90deg, var(--hq-teal) 0%, var(--hq-teal-bright) 100%) !important;
   border-radius: var(--hq-radius-pill) !important;
-  min-width: 0;
 }
 
 /* Question Type Tag */
