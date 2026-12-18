@@ -151,16 +151,30 @@ a[href*="index.html"] {
 .meta-row,
 .status-row,
 .score-row,
+.progress-header,
+.progress-info,
 .progress-row:is([class*="pill"], [class*="badge"]),
 .quiz-meta:is([class*="pill"], [class*="badge"]),
 .meta-row:is([class*="pill"], [class*="badge"]),
 .status-row:is([class*="pill"], [class*="badge"]) {
+  position: relative;
+  z-index: 2;
   background: transparent !important;
   background-image: none !important;
   border: none !important;
   box-shadow: none !important;
   border-radius: 0 !important;
   color: var(--hq-text) !important;
+}
+
+/* Stop generic bar/progress rules from painting text containers */
+.bar:has(> span),
+.progress:has(> span),
+.progress-wrap:has(> .progress-row),
+.progress-track:has(> .progress-row) {
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
 }
 
 /* Progress Track & Active Fill */
@@ -187,6 +201,9 @@ a[href*="index.html"] {
 .bar-fill,
 #progressFill,
 [class*="progress-fill"] {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
   background: linear-gradient(90deg, var(--hq-teal) 0%, var(--hq-teal-bright) 100%) !important;
   min-width: 0;
 }
