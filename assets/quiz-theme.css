@@ -274,3 +274,38 @@ button:disabled,
   opacity: 0.45;
   cursor: default;
 }
+
+/* Forced Unified Override for Legacy Inline Styles */
+html[data-hq-ready="1"] body,
+body[data-hq-theme-applied="1"] {
+  background: radial-gradient(circle at top right, #0f243d 0%, #070d16 60%) !important;
+  color: #e6eef8 !important;
+}
+
+.topbar .crumb,
+.topbar .pill,
+.topbar .badge,
+.breadcrumb,
+[class*="crumb"],
+[class*="pill"] {
+  background: #0c1624 !important;
+  border-color: #1d3550 !important;
+  color: #67e8f9 !important;
+}
+
+.hero,
+.quiz-header,
+.header-card,
+.q-card,
+.question-card,
+#stage {
+  background: #0c1624 !important;
+  border-color: #1d3550 !important;
+}
+
+.opt,
+.option-btn {
+  background: #112033 !important;
+  border-color: #1d3550 !important;
+  color: #e6eef8 !important;
+}
