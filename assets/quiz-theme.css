@@ -145,7 +145,23 @@ a[href*="index.html"] {
   color: var(--hq-muted) !important;
 }
 
-/* Status / Meta Row Reset (prevents pill wrapping around question/score line) */
+/* Progress Track & Meta Row (Safe - never paints text rows) */
+.progress-track,
+.progress-bar-wrap,
+.progress-wrap,
+.bar,
+.bar-wrap,
+.meter {
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+.progress-wrap > div:first-child:has(span),
+.progress-track > div:first-child:has(span),
+.bar-wrap > div:first-child:has(span),
 .progress-row,
 .quiz-meta,
 .meta-row,
@@ -167,35 +183,7 @@ a[href*="index.html"] {
   color: var(--hq-text) !important;
 }
 
-/* Stop generic bar/progress rules from painting text containers */
-.bar:has(> span),
-.progress:has(> span),
-.progress-wrap:has(> .progress-row),
-.progress-track:has(> .progress-row) {
-  background: transparent !important;
-  border: none !important;
-  overflow: visible !important;
-}
-
-/* Progress Track & Active Fill */
-.progress-track,
-.progress-bar-wrap,
-.progress-wrap,
-.bar,
-.bar-wrap,
-.meter {
-  position: relative;
-  background: var(--hq-panel-2) !important;
-  border: 1px solid var(--hq-border) !important;
-  border-radius: var(--hq-radius-pill) !important;
-  overflow: hidden !important;
-}
-
-.progress-track > div,
-.progress-bar-wrap > div,
-.progress-wrap > div,
-.bar-wrap > div,
-.meter > div,
+/* Target ONLY the actual progress fill element */
 .progress-fill,
 .progress-bar,
 .bar-fill,
@@ -205,6 +193,7 @@ a[href*="index.html"] {
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(90deg, var(--hq-teal) 0%, var(--hq-teal-bright) 100%) !important;
+  border-radius: var(--hq-radius-pill) !important;
   min-width: 0;
 }
 
