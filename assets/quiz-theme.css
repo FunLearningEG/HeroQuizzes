@@ -145,22 +145,50 @@ a[href*="index.html"] {
   color: var(--hq-muted) !important;
 }
 
-/* Progress Bar */
-.progress-track,
-.progress-bar-wrap,
-.bar,
-[class*="progress"] > div:first-child {
-  background: var(--hq-panel-2) !important;
-  border-radius: var(--hq-radius-pill) !important;
-  overflow: hidden;
+/* Status / Meta Row Reset (prevents pill wrapping around question/score line) */
+.progress-row,
+.quiz-meta,
+.meta-row,
+.status-row,
+.score-row,
+.progress-row:is([class*="pill"], [class*="badge"]),
+.quiz-meta:is([class*="pill"], [class*="badge"]),
+.meta-row:is([class*="pill"], [class*="badge"]),
+.status-row:is([class*="pill"], [class*="badge"]) {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  color: var(--hq-text) !important;
 }
 
+/* Progress Track & Active Fill */
+.progress-track,
+.progress-bar-wrap,
+.progress-wrap,
+.bar,
+.bar-wrap,
+.meter {
+  position: relative;
+  background: var(--hq-panel-2) !important;
+  border: 1px solid var(--hq-border) !important;
+  border-radius: var(--hq-radius-pill) !important;
+  overflow: hidden !important;
+}
+
+.progress-track > div,
+.progress-bar-wrap > div,
+.progress-wrap > div,
+.bar-wrap > div,
+.meter > div,
 .progress-fill,
 .progress-bar,
 .bar-fill,
 #progressFill,
 [class*="progress-fill"] {
   background: linear-gradient(90deg, var(--hq-teal) 0%, var(--hq-teal-bright) 100%) !important;
+  min-width: 0;
 }
 
 /* Question Type Tag */
