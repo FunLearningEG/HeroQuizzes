@@ -1762,4 +1762,3 @@ function getSubjectsByStage(stage) {
   });
   return Array.from(map.values());
 }
-```[cite: 128]
