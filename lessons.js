@@ -21,9 +21,6 @@ const ALL_GRADES = [
 ];
 
 const LESSONS = [
-  // ==========================================
-  // الصف الخامس الابتدائي — اللغة العربية (grade5/arabic/)
-  // ==========================================
   {
     id: "g5-01-arabic-u1-l1",
     stage: "grade5",
@@ -31,7 +28,7 @@ const LESSONS = [
     subject: "arabic",
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الأولى",
-    title: "الدرس الأول - الوحدة الأولى",
+    title: "الدرس 1 - الوحدة الأولى",
     path: "grade5/arabic/01-Arabic-U1-L1.html"
   },
   {
@@ -41,7 +38,7 @@ const LESSONS = [
     subject: "arabic",
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الأولى",
-    title: "الدرس الثاني - الوحدة الأولى",
+    title: "الدرس 2 - الوحدة الأولى",
     path: "grade5/arabic/02-Arabic-U1-L2.html"
   },
   {
@@ -51,7 +48,7 @@ const LESSONS = [
     subject: "arabic",
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الأولى",
-    title: "الدرس الثالث - الوحدة الأولى",
+    title: "الدرس 3 - الوحدة الأولى",
     path: "grade5/arabic/03-Arabic-U1-L3.html"
   },
   {
@@ -61,7 +58,7 @@ const LESSONS = [
     subject: "arabic",
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الأولى",
-    title: "الدرس الرابع - الوحدة الأولى",
+    title: "الدرس 4 - الوحدة الأولى",
     path: "grade5/arabic/04-Arabic-U1-L4.html"
   },
   {
@@ -91,7 +88,7 @@ const LESSONS = [
     subject: "arabic",
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الثانية",
-    title: "الدرس الأول - الوحدة الثانية",
+    title: "الدرس 1 - الوحدة الثانية",
     path: "grade5/arabic/07-Arabic-U2-L1.html"
   },
   {
@@ -101,7 +98,7 @@ const LESSONS = [
     subject: "arabic",
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الثانية",
-    title: "الدرس الثاني - الوحدة الثانية",
+    title: "الدرس 2 - الوحدة الثانية",
     path: "grade5/arabic/08-Arabic-U2-L2.html"
   },
   {
@@ -111,7 +108,7 @@ const LESSONS = [
     subject: "arabic",
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الثانية",
-    title: "الدرس الثالث - الوحدة الثانية",
+    title: "الدرس 3 - الوحدة الثانية",
     path: "grade5/arabic/09-Arabic-U2-L3.html"
   },
   {
@@ -121,7 +118,7 @@ const LESSONS = [
     subject: "arabic",
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الثانية",
-    title: "الدرس الرابع - الوحدة الثانية",
+    title: "الدرس 4 - الوحدة الثانية",
     path: "grade5/arabic/10-Arabic-U2-L4.html"
   },
   {
@@ -151,7 +148,7 @@ const LESSONS = [
     subject: "arabic",
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الثالثة",
-    title: "الدرس الأول - الوحدة الثالثة",
+    title: "الدرس 1 - الوحدة الثالثة",
     path: "grade5/arabic/13-Arabic-U3-L1.html"
   },
   {
@@ -161,7 +158,7 @@ const LESSONS = [
     subject: "arabic",
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الثالثة",
-    title: "الدرس الثاني - الوحدة الثالثة",
+    title: "الدرس 2 - الوحدة الثالثة",
     path: "grade5/arabic/14-Arabic-U3-L2.html"
   },
   {
@@ -171,7 +168,7 @@ const LESSONS = [
     subject: "arabic",
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الثالثة",
-    title: "الدرس الثالث - الوحدة الثالثة",
+    title: "الدرس 3 - الوحدة الثالثة",
     path: "grade5/arabic/15-Arabic-U3-L3.html"
   },
   {
@@ -181,7 +178,7 @@ const LESSONS = [
     subject: "arabic",
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الثالثة",
-    title: "الدرس الرابع - الوحدة الثالثة",
+    title: "الدرس 4 - الوحدة الثالثة",
     path: "grade5/arabic/16-Arabic-U3-L4.html"
   },
   {
@@ -204,12 +201,8 @@ const LESSONS = [
     title: "قصص الوحدة الثالثة",
     path: "grade5/arabic/18-Arabic-U3-Stories.html"
   },
-
-  // ==========================================
-  // الصف الخامس الابتدائي — العلوم (grade5/science/)
-  // ==========================================
   {
-    id: "g5-01-science-ch1-l1",
+    id: "g5-01-01-science-ch1-l1",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -219,7 +212,7 @@ const LESSONS = [
     path: "grade5/science/01-science-ch1-l1.html"
   },
   {
-    id: "g5-02-science-ch1-l2",
+    id: "g5-02-02-science-ch1-l2",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -229,7 +222,7 @@ const LESSONS = [
     path: "grade5/science/02-science-ch1-l2.html"
   },
   {
-    id: "g5-03-science-ch1-l3",
+    id: "g5-03-03-science-ch1-l3",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -239,7 +232,7 @@ const LESSONS = [
     path: "grade5/science/03-science-ch1-l3.html"
   },
   {
-    id: "g5-04-science-ch1-l4",
+    id: "g5-04-04-science-ch1-l4",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -249,7 +242,7 @@ const LESSONS = [
     path: "grade5/science/04-science-ch1-l4.html"
   },
   {
-    id: "g5-05-science-ch1-review",
+    id: "g5-05-05-science-ch1-review",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -259,7 +252,7 @@ const LESSONS = [
     path: "grade5/science/05-science-ch1-review.html"
   },
   {
-    id: "g5-06-science-ch1-enrichment",
+    id: "g5-06-06-science-ch1-enrichment",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -269,7 +262,7 @@ const LESSONS = [
     path: "grade5/science/06-science-ch1-enrichment.html"
   },
   {
-    id: "g5-07-science-ch2-l1",
+    id: "g5-07-07-science-ch2-l1",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -279,7 +272,7 @@ const LESSONS = [
     path: "grade5/science/07-science-ch2-l1.html"
   },
   {
-    id: "g5-08-science-ch2-l2",
+    id: "g5-08-08-science-ch2-l2",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -289,7 +282,7 @@ const LESSONS = [
     path: "grade5/science/08-science-ch2-l2.html"
   },
   {
-    id: "g5-09-science-ch2-review",
+    id: "g5-09-09-science-ch2-review",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -299,7 +292,7 @@ const LESSONS = [
     path: "grade5/science/09-science-ch2-review.html"
   },
   {
-    id: "g5-10-science-ch2-enrichment",
+    id: "g5-10-10-science-ch2-enrichment",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -309,7 +302,7 @@ const LESSONS = [
     path: "grade5/science/10-science-ch2-enrichment.html"
   },
   {
-    id: "g5-11-science-ch3-l1",
+    id: "g5-11-11-science-ch3-l1",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -319,7 +312,7 @@ const LESSONS = [
     path: "grade5/science/11-science-ch3-l1.html"
   },
   {
-    id: "g5-12-science-ch3-l2",
+    id: "g5-12-12-science-ch3-l2",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -329,7 +322,7 @@ const LESSONS = [
     path: "grade5/science/12-science-ch3-l2.html"
   },
   {
-    id: "g5-13-science-ch3-l3",
+    id: "g5-13-13-science-ch3-l3",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -339,7 +332,7 @@ const LESSONS = [
     path: "grade5/science/13-science-ch3-l3.html"
   },
   {
-    id: "g5-14-science-ch3-l4",
+    id: "g5-14-14-science-ch3-l4",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -349,7 +342,7 @@ const LESSONS = [
     path: "grade5/science/14-science-ch3-l4.html"
   },
   {
-    id: "g5-15-science-ch3-l5",
+    id: "g5-15-15-science-ch3-l5",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -359,7 +352,7 @@ const LESSONS = [
     path: "grade5/science/15-science-ch3-l5.html"
   },
   {
-    id: "g5-16-science-ch3-review",
+    id: "g5-16-16-science-ch3-review",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -369,7 +362,7 @@ const LESSONS = [
     path: "grade5/science/16-science-ch3-review.html"
   },
   {
-    id: "g5-17-science-ch4-l1",
+    id: "g5-17-17-science-ch4-l1",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -379,7 +372,7 @@ const LESSONS = [
     path: "grade5/science/17-science-ch4-l1.html"
   },
   {
-    id: "g5-18-science-ch4-l2",
+    id: "g5-18-18-science-ch4-l2",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -389,7 +382,7 @@ const LESSONS = [
     path: "grade5/science/18-science-ch4-l2.html"
   },
   {
-    id: "g5-19-science-ch4-review",
+    id: "g5-19-19-science-ch4-review",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -399,7 +392,7 @@ const LESSONS = [
     path: "grade5/science/19-science-ch4-review.html"
   },
   {
-    id: "g5-20-science-ch3-4-enrichment",
+    id: "g5-20-20-science-ch3-4-enrichment",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -409,7 +402,7 @@ const LESSONS = [
     path: "grade5/science/20-science-ch3&4-enrichment.html"
   },
   {
-    id: "g5-21-science-ch5-l1",
+    id: "g5-21-21-science-ch5-l1",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -419,7 +412,7 @@ const LESSONS = [
     path: "grade5/science/21-science-ch5-l1.html"
   },
   {
-    id: "g5-22-science-ch5-l2",
+    id: "g5-22-22-science-ch5-l2",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -429,7 +422,7 @@ const LESSONS = [
     path: "grade5/science/22-science-ch5-l2.html"
   },
   {
-    id: "g5-23-science-ch5-l3",
+    id: "g5-23-23-science-ch5-l3",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -439,7 +432,7 @@ const LESSONS = [
     path: "grade5/science/23-science-ch5-l3.html"
   },
   {
-    id: "g5-24-science-ch5-review",
+    id: "g5-24-24-science-ch5-review",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -449,7 +442,7 @@ const LESSONS = [
     path: "grade5/science/24-science-ch5-review.html"
   },
   {
-    id: "g5-25-science-ch6-l1",
+    id: "g5-25-25-science-ch6-l1",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -459,7 +452,7 @@ const LESSONS = [
     path: "grade5/science/25-science-ch6-l1.html"
   },
   {
-    id: "g5-26-science-ch6-l2",
+    id: "g5-26-26-science-ch6-l2",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -469,7 +462,7 @@ const LESSONS = [
     path: "grade5/science/26-science-ch6-l2.html"
   },
   {
-    id: "g5-27-science-ch6-l3",
+    id: "g5-27-27-science-ch6-l3",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -479,7 +472,7 @@ const LESSONS = [
     path: "grade5/science/27-science-ch6-l3.html"
   },
   {
-    id: "g5-28-science-ch6-review",
+    id: "g5-28-28-science-ch6-review",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -489,7 +482,7 @@ const LESSONS = [
     path: "grade5/science/28-science-ch6-review.html"
   },
   {
-    id: "g5-29-science-ch7-l1",
+    id: "g5-29-29-science-ch7-l1",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -499,7 +492,7 @@ const LESSONS = [
     path: "grade5/science/29-science-ch7-l1.html"
   },
   {
-    id: "g5-30-science-ch7-l2",
+    id: "g5-30-30-science-ch7-l2",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -509,7 +502,7 @@ const LESSONS = [
     path: "grade5/science/30-science-ch7-l2.html"
   },
   {
-    id: "g5-31-science-ch7-l3",
+    id: "g5-31-31-science-ch7-l3",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -519,7 +512,7 @@ const LESSONS = [
     path: "grade5/science/31-science-ch7-l3.html"
   },
   {
-    id: "g5-32-science-ch7-review",
+    id: "g5-32-32-science-ch7-review",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -529,7 +522,7 @@ const LESSONS = [
     path: "grade5/science/32-science-ch7-review.html"
   },
   {
-    id: "g5-33-science-ch8-l1",
+    id: "g5-33-33-science-ch8-l1",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -539,7 +532,7 @@ const LESSONS = [
     path: "grade5/science/33-science-ch8-l1.html"
   },
   {
-    id: "g5-34-science-ch8-l2",
+    id: "g5-34-34-science-ch8-l2",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -549,7 +542,7 @@ const LESSONS = [
     path: "grade5/science/34-science-ch8-l2.html"
   },
   {
-    id: "g5-35-science-ch8-l3",
+    id: "g5-35-35-science-ch8-l3",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -559,7 +552,7 @@ const LESSONS = [
     path: "grade5/science/35-science-ch8-l3.html"
   },
   {
-    id: "g5-36-science-ch8-review",
+    id: "g5-36-36-science-ch8-review",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -569,7 +562,7 @@ const LESSONS = [
     path: "grade5/science/36-science-ch8-review.html"
   },
   {
-    id: "g5-37-science-ch9-l1",
+    id: "g5-37-37-science-ch9-l1",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -579,7 +572,7 @@ const LESSONS = [
     path: "grade5/science/37-science-ch9-l1.html"
   },
   {
-    id: "g5-38-science-ch9-l2",
+    id: "g5-38-38-science-ch9-l2",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -589,7 +582,7 @@ const LESSONS = [
     path: "grade5/science/38-science-ch9-l2.html"
   },
   {
-    id: "g5-39-science-ch9-l3",
+    id: "g5-39-39-science-ch9-l3",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -599,7 +592,7 @@ const LESSONS = [
     path: "grade5/science/39-science-ch9-l3.html"
   },
   {
-    id: "g5-40-science-ch9-review",
+    id: "g5-40-40-science-ch9-review",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -609,7 +602,7 @@ const LESSONS = [
     path: "grade5/science/40-science-ch9-review.html"
   },
   {
-    id: "g5-41-science-ch9-enrichment",
+    id: "g5-41-41-science-ch9-enrichment",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -619,7 +612,7 @@ const LESSONS = [
     path: "grade5/science/41-science-ch9-enrichment.html"
   },
   {
-    id: "g5-42-science-inquiry-fair-tests",
+    id: "g5-42-42-science-inquiry-fair-tests",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -629,7 +622,7 @@ const LESSONS = [
     path: "grade5/science/42-science-inquiry-fair-tests.html"
   },
   {
-    id: "g5-43-science-inquiry-microscope",
+    id: "g5-43-43-science-inquiry-microscope",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -639,7 +632,7 @@ const LESSONS = [
     path: "grade5/science/43-science-inquiry-microscope.html"
   },
   {
-    id: "g5-44-science-inquiry-tracking-changes",
+    id: "g5-44-44-science-inquiry-tracking-changes",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -649,7 +642,7 @@ const LESSONS = [
     path: "grade5/science/44-science-inquiry-tracking-changes.html"
   },
   {
-    id: "g5-45-science-inquiry-cycle",
+    id: "g5-45-45-science-inquiry-cycle",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "science",
@@ -658,12 +651,8 @@ const LESSONS = [
     title: "Inquiry - Cycle",
     path: "grade5/science/45-science-inquiry-cycle.html"
   },
-
-  // ==========================================
-  // الصف الخامس الابتدائي — الدراسات الاجتماعية (grade5/social/)
-  // ==========================================
   {
-    id: "g5-01-social-u1-l1",
+    id: "g5-01-01-social-u1-l1",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -673,7 +662,7 @@ const LESSONS = [
     path: "grade5/social/01-Social-U1-L1.html"
   },
   {
-    id: "g5-02-social-u1-l2",
+    id: "g5-02-02-social-u1-l2",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -683,7 +672,7 @@ const LESSONS = [
     path: "grade5/social/02-Social-U1-L2.html"
   },
   {
-    id: "g5-03-social-u1-l3",
+    id: "g5-03-03-social-u1-l3",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -693,7 +682,7 @@ const LESSONS = [
     path: "grade5/social/03-Social-U1-L3.html"
   },
   {
-    id: "g5-04-social-u1-l4",
+    id: "g5-04-04-social-u1-l4",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -703,7 +692,7 @@ const LESSONS = [
     path: "grade5/social/04-Social-U1-L4.html"
   },
   {
-    id: "g5-05-unit1-assessment",
+    id: "g5-05-05-unit1-assessment",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -713,7 +702,7 @@ const LESSONS = [
     path: "grade5/social/05-Unit1-Assessment.html"
   },
   {
-    id: "g5-06-social-u2-l1",
+    id: "g5-06-06-social-u2-l1",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -723,7 +712,7 @@ const LESSONS = [
     path: "grade5/social/06-Social-U2-L1.html"
   },
   {
-    id: "g5-07-social-u2-l2",
+    id: "g5-07-07-social-u2-l2",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -733,7 +722,7 @@ const LESSONS = [
     path: "grade5/social/07-Social-U2-L2.html"
   },
   {
-    id: "g5-08-social-u2-l3",
+    id: "g5-08-08-social-u2-l3",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -743,7 +732,7 @@ const LESSONS = [
     path: "grade5/social/08-Social-U2-L3.html"
   },
   {
-    id: "g5-09-social-u2-l4",
+    id: "g5-09-09-social-u2-l4",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -753,7 +742,7 @@ const LESSONS = [
     path: "grade5/social/09-Social-U2-L4.html"
   },
   {
-    id: "g5-10-unit2-assessment",
+    id: "g5-10-10-unit2-assessment",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -763,7 +752,7 @@ const LESSONS = [
     path: "grade5/social/10-Unit2-Assessment.html"
   },
   {
-    id: "g5-11-social-u3-l1",
+    id: "g5-11-11-social-u3-l1",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -773,7 +762,7 @@ const LESSONS = [
     path: "grade5/social/11-Social-U3-L1.html"
   },
   {
-    id: "g5-12-social-u3-l2",
+    id: "g5-12-12-social-u3-l2",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -783,7 +772,7 @@ const LESSONS = [
     path: "grade5/social/12-Social-U3-L2.html"
   },
   {
-    id: "g5-13-social-u3-l3",
+    id: "g5-13-13-social-u3-l3",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -793,7 +782,7 @@ const LESSONS = [
     path: "grade5/social/13-Social-U3-L3.html"
   },
   {
-    id: "g5-14-unit3-assessment",
+    id: "g5-14-14-unit3-assessment",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -803,7 +792,7 @@ const LESSONS = [
     path: "grade5/social/14-Unit3-Assessment.html"
   },
   {
-    id: "g5-15-first-term-general-review",
+    id: "g5-15-15-first-term-general-review",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
     subject: "social",
@@ -812,10 +801,6 @@ const LESSONS = [
     title: "مراجعة عامة - الفصل الدراسي الأول",
     path: "grade5/social/15-First-Term-General-Review.html"
   },
-
-  // ==========================================
-  // الصف الثالث الإعدادي — الوحدة الأولى (prep3/science/)
-  // ==========================================
   {
     id: "prep3-science-u1-l1",
     stage: "prep3",
@@ -856,10 +841,6 @@ const LESSONS = [
     title: "Unit 1 Comprehensive Exam",
     path: "prep3/science/04-Science-U1-comp_test.html"
   },
-
-  // ==========================================
-  // الصف الثالث الإعدادي — الوحدة الثانية (prep3/science/)
-  // ==========================================
   {
     id: "prep3-science-u2-l1",
     stage: "prep3",
@@ -900,10 +881,6 @@ const LESSONS = [
     title: "Unit 2 Comprehensive Exam",
     path: "prep3/science/08-Science-U2-comp_test.html"
   },
-
-  // ==========================================
-  // الصف الثالث الإعدادي — الوحدة الثالثة (prep3/science/)
-  // ==========================================
   {
     id: "prep3-science-u3-l1",
     stage: "prep3",
@@ -934,10 +911,6 @@ const LESSONS = [
     title: "Unit 3 Comprehensive Exam",
     path: "prep3/science/11-Science-U3-comp_test.html"
   },
-
-  // ==========================================
-  // الصف الثالث الإعدادي — اللغة العربية — الوحدة الأولى (prep3/arabic/)
-  // ==========================================
   {
     id: "prep3-arabic-u1-l1",
     stage: "prep3",
@@ -1028,10 +1001,6 @@ const LESSONS = [
     title: "اختبار شامل على الوحدة الأولى",
     path: "prep3/arabic/09-Arabic-U1-comp_test.html"
   },
-
-  // ==========================================
-  // الصف الثالث الإعدادي — اللغة العربية — الوحدة الثانية (prep3/arabic/)
-  // ==========================================
   {
     id: "prep3-arabic-u2-l1-test",
     stage: "prep3",
@@ -1112,10 +1081,6 @@ const LESSONS = [
     title: "اختبار شامل على الوحدة الثانية",
     path: "prep3/arabic/18-Arabic-U2-comp_test.html"
   },
-
-  // ==========================================
-  // الصف الثالث الإعدادي — اللغة العربية — الوحدة الثالثة (prep3/arabic/)
-  // ==========================================
   {
     id: "prep3-arabic-u3-l1",
     stage: "prep3",
@@ -1206,10 +1171,6 @@ const LESSONS = [
     title: "اختبار شامل على الوحدة الثالثة",
     path: "prep3/arabic/27-Arabic-U3-comp_test.html"
   },
-
-  // ==========================================
-  // الصف الخامس الابتدائي — التربية الدينية الإسلامية — الوحدة الأولى (grade5/islamic/)
-  // ==========================================
   {
     id: "g5-01-islamic-u1-l1-test",
     stage: "grade5",
@@ -1289,6 +1250,146 @@ const LESSONS = [
     unit: "الوحدة الأولى: الإيمان والسلام",
     title: "الاختبار الشامل على الوحدة الأولى: الإيمان والسلام",
     path: "grade5/islamic/08-Islamic-U1-comp_test.html"
+  },
+  {
+    id: "g5-09-islamic-u2-l1",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثانية: طريق الإيمان",
+    title: "العقيدة: القرآن الكريم آخر الكتب السماوية",
+    path: "grade5/islamic/09-Islamic-U2-L1.html"
+  },
+  {
+    id: "g5-10-islamic-u2-l2",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثانية: طريق الإيمان",
+    title: "القرآن والتفسير: سورة القيامة",
+    path: "grade5/islamic/10-Islamic-U2-L2.html"
+  },
+  {
+    id: "g5-11-islamic-u2-l3",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثانية: طريق الإيمان",
+    title: "القرآن والتفسير: مخارج الحروف",
+    path: "grade5/islamic/11-Islamic-U2-L3.html"
+  },
+  {
+    id: "g5-12-islamic-u2-l4",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثانية: طريق الإيمان",
+    title: "العبادات: معنى الصوم",
+    path: "grade5/islamic/12-Islamic-U2-L4.html"
+  },
+  {
+    id: "g5-13-islamic-u2-l5",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثانية: طريق الإيمان",
+    title: "السير والشخصيات: رسائل النبي ﷺ إلى الملوك",
+    path: "grade5/islamic/13-Islamic-U2-L5.html"
+  },
+  {
+    id: "g5-14-islamic-u2-l6",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثانية: طريق الإيمان",
+    title: "السير والشخصيات: زيد بن ثابت رضي الله عنه",
+    path: "grade5/islamic/14-Islamic-U2-L6.html"
+  },
+  {
+    id: "g5-15-islamic-u2-l7",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثانية: طريق الإيمان",
+    title: "القيم والأخلاق: طلب العلم",
+    path: "grade5/islamic/15-Islamic-U2-L7.html"
+  },
+  {
+    id: "g5-16-islamic-u2-exam",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثانية: طريق الإيمان",
+    title: "الاختبار الشامل للوحدة الثانية: طريق الإيمان",
+    path: "grade5/islamic/16-Islamic-U2-comp_test.html"
+  },
+  {
+    id: "g5-17-islamic-u3-l1",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثالثة",
+    title: "الدرس الأول - الوحدة الثالثة",
+    path: "grade5/islamic/17-Islamic-U3-L1.html"
+  },
+  {
+    id: "g5-18-islamic-u3-l2",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثالثة",
+    title: "الدرس الثاني - الوحدة الثالثة",
+    path: "grade5/islamic/18-Islamic-U3-L2.html"
+  },
+  {
+    id: "g5-19-islamic-u3-l3",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثالثة",
+    title: "الدرس الثالث - الوحدة الثالثة",
+    path: "grade5/islamic/19-Islamic-U3-L3.html"
+  },
+  {
+    id: "g5-20-islamic-u3-l4",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثالثة",
+    title: "الدرس الرابع - الوحدة الثالثة",
+    path: "grade5/islamic/20-Islamic-U3-L4.html"
+  },
+  {
+    id: "g5-21-islamic-u3-l5",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثالثة",
+    title: "الدرس الخامس - الوحدة الثالثة",
+    path: "grade5/islamic/21-Islamic-U3-L5.html"
+  },
+  {
+    id: "g5-22-islamic-u3-exam",
+    stage: "grade5",
+    stageLabel: "الصف الخامس الابتدائي",
+    subject: "islamic",
+    subjectLabel: "التربية الدينية الإسلامية",
+    unit: "الوحدة الثالثة",
+    title: "الاختبار الشامل للوحدة الثالثة",
+    path: "grade5/islamic/22-Islamic-U3-comp_test.html"
   }
 ];
 
