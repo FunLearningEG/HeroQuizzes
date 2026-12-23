@@ -5,6 +5,7 @@ ROOT = Path(".")
 TARGET_FOLDERS = ["grade5", "prep3"]
 
 PROGRESS_SCRIPT = '  <script src="../../quiz-progress.js"></script>\n'
+THEME_SCRIPT = '  <script src="/HeroQuizzes/assets/quiz-theme.js"></script>\n'
 
 HOOK_CALL = (
     '      if (window.HeroQuizProgress) {\n'
@@ -34,9 +35,23 @@ for folder in TARGET_FOLDERS:
         content = html_file.read_text(encoding="utf-8")
         before = content
 
+        # 1) Ensure quiz-theme.js is loaded (before quiz-progress.js / closing body)
+        if "quiz-theme.js" not in content:
+            if "quiz-progress.js" in content:
+                content = re.sub(
+                    r'([ \t]*<script[^>]*quiz-progress\.js[^>]*></script>)',
+                    THEME_SCRIPT.rstrip("\n") + r"\n\1",
+                    content,
+                    count=1,
+                )
+            elif "</body>" in content:
+                content = content.replace("</body>", f"{THEME_SCRIPT}</body>", 1)
+
+        # 2) Ensure quiz-progress.js is loaded
         if "quiz-progress.js" not in content and "</body>" in content:
             content = content.replace("</body>", f"{PROGRESS_SCRIPT}</body>", 1)
 
+        # 3) Ensure completion hook exists
         hooked = "HeroQuizProgress.markCompleted" in content
         if not hooked:
             for pattern in RESULT_FUNC_PATTERNS:
