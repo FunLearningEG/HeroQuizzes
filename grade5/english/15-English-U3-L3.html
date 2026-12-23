@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15-English-U3-L3 — Story Time: The Two Frogs | HeroQuizzes</title>
+  <link rel="stylesheet" href="../../assets/quiz-theme.css" />
+  <style>
+    :root {
+      --bg: #0b1320;
+      --card: #132033;
+      --card-2: #182942;
+      --text: #eef6ff;
+      --muted: #9fb3c8;
+      --accent: #14b8a6;
+      --accent-2: #0ea5e9;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: rgba(255,255,255,0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(20,184,166,0.14), transparent 45%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, var(--card), var(--card-2));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(20,184,166,0.16);
+      color: #5eead4;
+      border: 1px solid rgba(94,234,212,0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .note-box {
+      margin-top: 14px;
+      background: rgba(14,165,233,0.10);
+      border-left: 4px solid var(--accent-2);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #dbeafe;
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .q-title { font-weight: 700; font-size: 16px; margin-bottom: 12px; line-height: 1.45; }
+    .opts { display: grid; gap: 8px; }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .opt:hover { border-color: var(--accent); }
+    .opt input { accent-color: var(--accent); }
+    .opt.correct { border-color: var(--ok); background: rgba(34,197,94,0.14); }
+    .opt.wrong { border-color: var(--bad); background: rgba(239,68,68,0.14); }
+    .feedback {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+    .feedback.ok { display: block; color: #4ade80; }
+    .feedback.bad { display: block; color: #fca5a5; }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #052024; }
+    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .score-box {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(20,184,166,0.18), rgba(14,165,233,0.14));
+      border: 1px solid rgba(94,234,212,0.35);
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 18px;
+      font-weight: 800;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">Grade 5 • English • Unit 3: When Nature Changes</div>
+      <h1>15-English-U3-L3: Story Time: The Two Frogs</h1>
+      <div class="meta">Lesson 3 Quiz — Story, Moral & Vowel Digraphs</div>
+      
+    </div>
+    <form id="quizForm"></form>
+    <div class="actions">
+      <button type="button" class="btn-primary" id="submitBtn">Submit &amp; Check Answers</button>
+      <button type="button" class="btn-secondary" id="resetBtn">Reset Quiz</button>
+    </div>
+    <div class="score-box" id="scoreBox"></div>
+  </div>
+  <script src="../../assets/quiz-progress.js"></script>
+  <script>
+    const QUIZ_ID = "15-english-u3-l3";
+    const QUESTIONS = [
+  {
+    "id": "u3l3-1",
+    "question": "A _____ is a deep hole dug in the ground to find water.",
+    "options": [
+      "well",
+      "pond",
+      "fly",
+      "leaf"
+    ],
+    "answer": 0,
+    "explanation": "From Lesson 3 definitions."
+  },
+  {
+    "id": "u3l3-2",
+    "question": "Why did the two frogs decide not to live in the well?",
+    "options": [
+      "It might dry up and trap them",
+      "It was too sunny",
+      "There were too many boats",
+      "It was too small for trees"
+    ],
+    "answer": 0,
+    "explanation": "Thinking before making a choice kept them safe."
+  },
+  {
+    "id": "u3l3-3",
+    "question": "Which word has a vowel digraph?",
+    "options": [
+      "boat",
+      "cup",
+      "hot",
+      "frog"
+    ],
+    "answer": 0,
+    "explanation": "In 'boat', 'oa' is a vowel digraph making one sound."
+  },
+  {
+    "id": "u3l3-4",
+    "question": "The _____ sailed across the lake.",
+    "options": [
+      "boat",
+      "well",
+      "fly",
+      "leaf"
+    ],
+    "answer": 0,
+    "explanation": "From Lesson 3 fill-in-the-blanks."
+  },
+  {
+    "id": "u3l3-5",
+    "question": "True or False: The story tells us to think before we make a decision.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "That is the moral of 'The Two Frogs'."
+  }
+];
+    const form = document.getElementById("quizForm");
+
+    QUESTIONS.forEach((q, idx) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.dataset.qid = q.id;
+      const optsHtml = q.options.map((opt, oIdx) => `
+        <label class="opt" data-opt="${oIdx}">
+          <input type="radio" name="q_${idx}" value="${oIdx}" />
+          <span>${opt}</span>
+        </label>
+      `).join("");
+      card.innerHTML = `
+        <div class="q-title">${idx + 1}. ${q.question}</div>
+        <div class="opts">${optsHtml}</div>
+        <div class="feedback" id="fb_${idx}"></div>
+      `;
+      form.appendChild(card);
+    });
+
+    function gradeQuiz() {
+      let correctCount = 0;
+      QUESTIONS.forEach((q, idx) => {
+        const card = form.querySelector(`[data-qid="${q.id}"]`);
+        const labels = card.querySelectorAll(".opt");
+        labels.forEach(l => l.classList.remove("correct", "wrong"));
+        const selected = form.querySelector(`input[name="q_${idx}"]:checked`);
+        const fb = document.getElementById(`fb_${idx}`);
+        fb.className = "feedback";
+
+        const chosen = selected ? Number(selected.value) : -1;
+        labels[q.answer].classList.add("correct");
+
+        if (chosen === q.answer) {
+          correctCount++;
+          fb.textContent = "Correct! " + (q.explanation || "");
+          fb.classList.add("ok");
+        } else {
+          if (chosen >= 0) labels[chosen].classList.add("wrong");
+          fb.textContent = "Model Answer: " + q.options[q.answer] + (q.explanation ? " — " + q.explanation : "");
+          fb.classList.add("bad");
+        }
+      });
+
+      const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+      const scoreBox = document.getElementById("scoreBox");
+      scoreBox.style.display = "block";
+      scoreBox.textContent = `Score: ${correctCount} / ${QUESTIONS.length} (${pct}%)`;
+
+      if (typeof window.saveQuizProgress === "function") {
+        window.saveQuizProgress(QUIZ_ID, correctCount, QUESTIONS.length);
+      }
+    }
+
+    document.getElementById("submitBtn").addEventListener("click", gradeQuiz);
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      form.reset();
+      document.querySelectorAll(".opt").forEach(l => l.classList.remove("correct", "wrong"));
+      document.querySelectorAll(".feedback").forEach(f => { f.className = "feedback"; f.textContent = ""; });
+      document.getElementById("scoreBox").style.display = "none";
+    });
+  </script>
+</body>
+</html>
