@@ -191,9 +191,12 @@ a[href*="index.html"] {
 .bar:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
 .bar-wrap:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
 .meter:not(:has(span, div, strong, b, p, .progress-row, .meta-row, .status-row, .progress-fill, .progress-bar, .bar-fill, #progressFill)),
+.progress:not(:has(.progress-row, .meta-row, .status-row, span, strong, b)),
 .progress-rail,
 .progress-bg,
 .bar-bg,
+.progress-bar-track,
+.hq-progress-track,
 .track {
   position: relative;
   display: block;
