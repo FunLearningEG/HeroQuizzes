@@ -15,7 +15,6 @@
           : "assets/";
       })();
 
-  // 1) Inject unified CSS once
   if (!document.getElementById("hq-unified-theme-css")) {
     const link = document.createElement("link");
     link.id = "hq-unified-theme-css";
@@ -24,15 +23,14 @@
     document.head.appendChild(link);
   }
 
-  // 2) Centralized audio resolver & player
-  const soundCache = Object.create(null);
-
   function resolveSoundUrl(input) {
-    if (typeof input !== "string") return input;
+    if (typeof input !== "string" || !input) return input;
     const match = input.match(/(?:^|\/)(correct|wrong)\.mp3(?:\?.*)?$/i);
     if (!match) return input;
     return assetsBase + match[1].toLowerCase() + ".mp3";
   }
+
+  const NativeAudio = window.Audio;
 
   window.hqSoundUrl = function (name) {
     const clean = String(name || "").replace(/\.mp3$/i, "").toLowerCase();
@@ -40,32 +38,17 @@
   };
 
   window.hqPlaySound = function (name) {
-    const url = window.hqSoundUrl(name);
-    let audio = soundCache[url];
-    if (!audio) {
-      audio = new Audio(url);
-      audio.preload = "auto";
-      soundCache[url] = audio;
-    } else {
-      audio.currentTime = 0;
-    }
+    const audio = new NativeAudio(window.hqSoundUrl(name));
+    audio.preload = "auto";
     audio.play().catch(() => {});
   };
 
-  // 3) Intercept legacy new Audio("correct.mp3" / "wrong.mp3") calls
-  const OriginalAudio = window.Audio;
-  if (OriginalAudio && !OriginalAudio.__hqPatched) {
+  if (NativeAudio && !NativeAudio.__hqPatched) {
     const PatchedAudio = function (audioSrc) {
-      const fixedSrc = resolveSoundUrl(audioSrc);
-      if (typeof fixedSrc === "string" && fixedSrc !== audioSrc) {
-        if (!soundCache[fixedSrc]) {
-          soundCache[fixedSrc] = new OriginalAudio(fixedSrc);
-        }
-        return soundCache[fixedSrc];
-      }
-      return new OriginalAudio(audioSrc);
+      const fixedSrc = typeof audioSrc === "string" ? resolveSoundUrl(audioSrc) : audioSrc;
+      return fixedSrc !== undefined ? new NativeAudio(fixedSrc) : new NativeAudio();
     };
-    PatchedAudio.prototype = OriginalAudio.prototype;
+    PatchedAudio.prototype = NativeAudio.prototype;
     PatchedAudio.__hqPatched = true;
     window.Audio = PatchedAudio;
   }
