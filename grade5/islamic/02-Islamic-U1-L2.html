@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>القرآن والتفسير: سورة الإنسان — HeroQuizzes</title>
+  <link rel="stylesheet" href="../../assets/quiz-theme.css" />
+  <style>
+    :root { --accent: #0f766e; --accent-soft: #ccfbf1; --bg: #0b1320; --card: #132033; --text: #f1f5f9; --muted: #94a3b8; --ok: #2dd4bf; --err: #fb7185; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    .wrap { max-width:860px; margin:24px auto; padding:0 16px 48px; }
+    .card { background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:24px; margin-bottom:20px; }
+    .badge { display:inline-block; background:var(--accent-soft); color:var(--accent); font-weight:700; padding:4px 12px; border-radius:999px; font-size:.85rem; }
+    h1 { margin:12px 0 6px; font-size:1.5rem; }
+    h2 { font-size:1.15rem; border-bottom:1px solid rgba(255,255,255,.08); padding-bottom:8px; margin-top:0; }
+    .q-item { margin:14px 0; padding:14px; border-radius:12px; background:rgba(255,255,255,.03); border:1px solid transparent; }
+    .q-item.is-correct { border-color: rgba(45,212,191,.45); }
+    .q-item.is-wrong { border-color: rgba(251,113,133,.55); }
+    .opts label { display:block; margin:6px 0; cursor:pointer; }
+    input[type="text"], textarea { width:100%; box-sizing:border-box; margin-top:8px; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:#0b1320; color:var(--text); font-family:inherit; }
+    button { background:var(--accent); color:#fff; border:none; padding:12px 22px; border-radius:12px; font-weight:700; cursor:pointer; font-size:1rem; }
+    .feedback { display:none; margin-top:10px; padding:10px 12px; border-radius:10px; font-size:.92rem; }
+    .feedback.ok { display:block; background:rgba(45,212,191,.12); color:var(--ok); }
+    .feedback.err { display:block; background:rgba(251,113,133,.14); color:#fecdd3; border-right:3px solid var(--err); }
+    .feedback.model { display:block; background:rgba(148,163,184,.12); color:#e2e8f0; border-right:3px solid #38bdf8; }
+    .score-box { font-size:1.15rem; font-weight:700; margin-top:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <span class="badge">الصف الخامس الابتدائي • التربية الإسلامية • U1-L2</span>
+      <h1>القرآن والتفسير: سورة الإنسان</h1>
+      <div style="color:var(--muted);font-size:.92rem;">اختبار تفاعلي يشمل: اختيار من متعدد + إكمال + أسئلة مقالية (يظهر التصحيح النموذجي تلقائيًا عند الخطأ)</div>
+    </div>
+    <div id="quiz-root"></div>
+    <div class="card">
+      <button type="button" onclick="gradeQuiz()">تصحيح الاختبار وحفظ النتيجة</button>
+      <div id="score-box" class="score-box"></div>
+    </div>
+  </div>
+  <script src="../../assets/quiz-progress.js"></script>
+  <script>
+    const QUIZ = {"filename": "02-Islamic-U1-L2.html", "code": "U1-L2", "title": "القرآن والتفسير: سورة الإنسان", "mcq": [{"q": "سورة الإنسان سورة:", "opts": ["مكية", "مدنية", "عدد آياتها 20 آية"], "ans": 1}, {"q": "معنى كلمة «سلسبيلا»:", "opts": ["جنة واسعة", "عين ماء في الجنة ماؤها طيب", "شراب ممزوج بالزنجبيل"], "ans": 1}, {"q": "من صفات الأبرار الواردة في السورة:", "opts": ["إطعام الطعام على حبه للمسكين واليتيم والأسير", "حب الدنيا وإهمال الآخرة", "التكبر على الآخرين"], "ans": 0}], "fill": [{"q": "خلق الله الإنسان من نطفة أمشاج، وجعله ........... بصيرًا.", "ans": "سميعًا"}, {"q": "«الأبرار» هم ........... الذين يعملون الخير.", "ans": "الصالحون"}, {"q": "«نضرة» تعني ........... وحسنًا في الوجوه.", "ans": "بهجة"}], "essay": [{"q": "ما المقصود بقوله تعالى: ﴿هَلْ أَتَى عَلَى الْإِنسَانِ حِينٌ مِّنَ الدَّهْرِ لَمْ يَكُن شَيْئًا مَّذْكُورًا﴾؟", "ans": "أي مرّ على الإنسان زمن طويل قبل خلقه لم يكن له فيه وجود يُذكر."}, {"q": "كيف نُحسن إلى الآخرين كما أرشدت السورة؟", "ans": "بمساعدة الفقراء والمحتاجين وإطعام الطعام لوجه الله دون انتظار جزاء أو شكور."}, {"q": "صف حال المؤمنين في الجنة كما فهمت من السورة.", "ans": "ينعمون في الجنة متكئين على الأرائك في ثياب سندس وإستبرق، فلا يرون شمسًا ولا زمهريرًا، ويجدون نعيمًا دائمًا."}]};
+    function renderQuiz() {
+      const root = document.getElementById('quiz-root');
+      let html = '';
+      html += '<div class="card"><h2>أولًا: اختر الإجابة الصحيحة</h2>';
+      QUIZ.mcq.forEach((m, i) => {
+        html += `<div class="q-item" id="mcq_box_${i}"><div><strong>${i+1}. ${m.q}</strong></div><div class="opts">`;
+        m.opts.forEach((o, j) => {
+          html += `<label><input type="radio" name="mcq_${i}" value="${j}"> ${o}</label>`;
+        });
+        html += `</div><div class="feedback" id="mcq_fb_${i}"></div></div>`;
+      });
+      html += '</div>';
+
+      html += '<div class="card"><h2>ثانيًا: أكمل الفراغ</h2>';
+      QUIZ.fill.forEach((f, i) => {
+        html += `<div class="q-item" id="fill_box_${i}"><div><strong>${i+1}. ${f.q}</strong></div>`;
+        html += `<input type="text" id="fill_${i}" placeholder="اكتب الإجابة هنا...">`;
+        html += `<div class="feedback" id="fill_fb_${i}"></div></div>`;
+      });
+      html += '</div>';
+
+      html += '<div class="card"><h2>ثالثًا: أسئلة مقالية</h2>';
+      QUIZ.essay.forEach((e, i) => {
+        html += `<div class="q-item" id="essay_box_${i}"><div><strong>${i+1}. ${e.q}</strong></div>`;
+        html += `<textarea id="essay_${i}" rows="3" placeholder="اكتب إجابتك باختصار..."></textarea>`;
+        html += `<div class="feedback" id="essay_fb_${i}"></div></div>`;
+      });
+      html += '</div>';
+      root.innerHTML = html;
+    }
+    function normalize(s) {
+      return (s || '').trim().replace(/[ًٌٍَُِّْ]/g, '').replace(/\s+/g, ' ');
+    }
+    function setFeedback(boxId, fbId, stateClass, text) {
+      const box = document.getElementById(boxId);
+      const fb = document.getElementById(fbId);
+      box.classList.remove('is-correct', 'is-wrong');
+      if (stateClass === 'ok') box.classList.add('is-correct');
+      if (stateClass === 'err') box.classList.add('is-wrong');
+      fb.className = `feedback ${stateClass}`;
+      fb.textContent = text;
+    }
+    function gradeQuiz() {
+      let correct = 0;
+      const total = QUIZ.mcq.length + QUIZ.fill.length;
+
+      QUIZ.mcq.forEach((m, i) => {
+        const sel = document.querySelector(`input[name="mcq_${i}"]:checked`);
+        const chosen = sel ? Number(sel.value) : -1;
+        if (chosen === m.ans) {
+          correct++;
+          setFeedback(`mcq_box_${i}`, `mcq_fb_${i}`, 'ok', 'إجابة صحيحة.');
+        } else {
+          const prefix = chosen === -1 ? 'لم تختر إجابة.' : 'إجابة خاطئة.';
+          setFeedback(`mcq_box_${i}`, `mcq_fb_${i}`, 'err', `${prefix} الإجابة النموذجية: ${m.opts[m.ans]}`);
+        }
+      });
+
+      QUIZ.fill.forEach((f, i) => {
+        const raw = document.getElementById(`fill_${i}`).value;
+        const val = normalize(raw);
+        if (val && val === normalize(f.ans)) {
+          correct++;
+          setFeedback(`fill_box_${i}`, `fill_fb_${i}`, 'ok', 'إجابة صحيحة.');
+        } else {
+          const prefix = !val ? 'لم تكتب إجابة.' : 'إجابة خاطئة.';
+          setFeedback(`fill_box_${i}`, `fill_fb_${i}`, 'err', `${prefix} الإجابة النموذجية: ${f.ans}`);
+        }
+      });
+
+      QUIZ.essay.forEach((e, i) => {
+        const val = normalize(document.getElementById(`essay_${i}`).value);
+        if (!val) {
+          setFeedback(`essay_box_${i}`, `essay_fb_${i}`, 'err', `لم تكتب إجابة. الإجابة النموذجية: ${e.ans}`);
+        } else {
+          setFeedback(`essay_box_${i}`, `essay_fb_${i}`, 'model', `الإجابة النموذجية للمراجعة: ${e.ans}`);
+        }
+      });
+
+      const pct = Math.round((correct / total) * 100);
+      document.getElementById('score-box').textContent = `النتيجة التلقائية (الاختيار + الإكمال): ${correct} / ${total} (${pct}%)`;
+      if (window.QuizProgress && typeof window.QuizProgress.save === 'function') {
+        window.QuizProgress.save(QUIZ.code, { score: correct, total, pct });
+      }
+    }
+    renderQuiz();
+  </script>
+</body>
+</html>
