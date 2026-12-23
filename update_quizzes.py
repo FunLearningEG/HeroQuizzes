@@ -4,8 +4,8 @@ import re
 ROOT = Path(".")
 TARGET_FOLDERS = ["grade5", "prep3"]
 
-PROGRESS_SCRIPT = '  <script src="../../quiz-progress.js"></script>\n'
 THEME_SCRIPT = '  <script src="/HeroQuizzes/assets/quiz-theme.js"></script>\n'
+PROGRESS_SCRIPT = '  <script src="../../quiz-progress.js"></script>\n'
 
 HOOK_CALL = (
     '      if (window.HeroQuizProgress) {\n'
@@ -23,6 +23,11 @@ RESULT_FUNC_PATTERNS = [
     r"(function\s+renderResult\s*\([^)]*\)\s*\{)",
 ]
 
+SOUND_PATH_PATTERN = re.compile(
+    r'(["\'])(?:\./|\.\./)*(?:assets/)?(correct|wrong)\.mp3(?:\?[^"\']*)?\1',
+    re.IGNORECASE,
+)
+
 updated_files = []
 needs_manual_hook = []
 
@@ -35,7 +40,13 @@ for folder in TARGET_FOLDERS:
         content = html_file.read_text(encoding="utf-8")
         before = content
 
-        # 1) Ensure quiz-theme.js is loaded (before quiz-progress.js / closing body)
+        # 1) Rewrite direct/relative correct.mp3 & wrong.mp3 references to unified assets path
+        content = SOUND_PATH_PATTERN.sub(
+            lambda m: f'{m.group(1)}/HeroQuizzes/assets/{m.group(2).lower()}.mp3{m.group(1)}',
+            content,
+        )
+
+        # 2) Ensure quiz-theme.js is loaded before quiz-progress.js (or before </body>)
         if "quiz-theme.js" not in content:
             if "quiz-progress.js" in content:
                 content = re.sub(
@@ -47,11 +58,11 @@ for folder in TARGET_FOLDERS:
             elif "</body>" in content:
                 content = content.replace("</body>", f"{THEME_SCRIPT}</body>", 1)
 
-        # 2) Ensure quiz-progress.js is loaded
+        # 3) Ensure quiz-progress.js is loaded
         if "quiz-progress.js" not in content and "</body>" in content:
             content = content.replace("</body>", f"{PROGRESS_SCRIPT}</body>", 1)
 
-        # 3) Ensure completion hook exists
+        # 4) Ensure completion hook exists inside result functions
         hooked = "HeroQuizProgress.markCompleted" in content
         if not hooked:
             for pattern in RESULT_FUNC_PATTERNS:
