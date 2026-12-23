@@ -12,7 +12,7 @@
         const repoIdx = parts.indexOf("HeroQuizzes");
         return repoIdx !== -1
           ? "/" + parts.slice(0, repoIdx + 1).join("/") + "/assets/"
-          : "assets/";
+          : "/HeroQuizzes/assets/";
       })();
 
   if (!document.getElementById("hq-unified-theme-css")) {
@@ -38,6 +38,7 @@
   };
 
   window.hqPlaySound = function (name) {
+    if (!NativeAudio) return;
     const audio = new NativeAudio(window.hqSoundUrl(name));
     audio.preload = "auto";
     audio.play().catch(() => {});
