@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guidance Model 3 - Third Guidance Model — HeroQuizzes</title>
+  <link rel="stylesheet" href="../../assets/quiz-theme.css" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:24px; }
+    .wrap { max-width:920px; margin:0 auto; background:#111827; border:1px solid #1f2937; border-radius:16px; padding:28px; }
+    h1 { margin:0 0 6px; color:#2dd4bf; font-size:1.6rem; }
+    .sub { color:#94a3b8; margin:0 0 20px; }
+    h2 { color:#38bdf8; border-bottom:1px solid #1f2937; padding-bottom:6px; margin-top:28px; font-size:1.2rem; }
+    .q-card { background:#0b1220; border:1px solid #1e293b; border-radius:12px; padding:14px 16px; margin:12px 0; }
+    .q-text { margin:0 0 10px; font-weight:600; }
+    .opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px; }
+    .opt { display:flex; gap:8px; align-items:center; background:#111827; padding:8px 10px; border-radius:8px; cursor:pointer; border:1px solid #1f2937; }
+    .passage { background:#0b1220; border-left:4px solid #2dd4bf; padding:14px 16px; border-radius:8px; line-height:1.7; color:#cbd5e1; }
+    .ans-input { width:100%; box-sizing:border-box; background:#111827; color:#e2e8f0; border:1px solid #334155; border-radius:8px; padding:8px 10px; margin-top:6px; }
+    .mini-btn { margin-top:8px; background:#1e293b; color:#2dd4bf; border:1px solid #2dd4bf; border-radius:8px; padding:5px 12px; cursor:pointer; font-size:0.85rem; }
+    .hint { display:none; margin-top:8px; padding:8px 12px; background:#062826; border-radius:8px; color:#99f6e4; font-size:0.92rem; }
+    .dlg-box { background:#0b1220; border:1px solid #1e293b; border-radius:12px; padding:14px 16px; }
+    .dlg-line { margin:6px 0; }
+    .speaker { color:#2dd4bf; font-weight:700; }
+    .actions { display:flex; gap:12px; align-items:center; margin-top:28px; flex-wrap:wrap; }
+    .btn-primary { background:#0d9488; color:#fff; border:none; padding:12px 22px; border-radius:10px; font-weight:700; cursor:pointer; }
+    .score-box { font-size:1.1rem; font-weight:700; color:#2dd4bf; }
+    .correct { color:#34d399; font-weight:600; margin-top:6px; }
+    .wrong { color:#f87171; font-weight:600; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Guidance Model 3 - Third Guidance Model</h1>
+    <p class="sub">Third Guidance Model (Prep 3 - First Term 2026/2027)</p>
+
+    <h2>1. Choose the correct answer from a, b, c or d</h2>
+    <div class="q-card"><p class="q-text">1. Because of life stress, everyone seems frustrated. The synonym of "frustrated" is ____.</p><div class="opts"><label class="opt"><input type="radio" name="mcq_1" value="comfortable" data-ans="upset"> <strong>a)</strong> comfortable</label><label class="opt"><input type="radio" name="mcq_1" value="relaxed" data-ans="upset"> <strong>b)</strong> relaxed</label><label class="opt"><input type="radio" name="mcq_1" value="upset" data-ans="upset"> <strong>c)</strong> upset</label><label class="opt"><input type="radio" name="mcq_1" value="cooperative" data-ans="upset"> <strong>d)</strong> cooperative</label></div><div class="fb" id="fb_mcq_1"></div></div>
+<div class="q-card"><p class="q-text">2. We add the prefix "____" to give the opposite of "abled".</p><div class="opts"><label class="opt"><input type="radio" name="mcq_2" value="im-" data-ans="dis-"> <strong>a)</strong> im-</label><label class="opt"><input type="radio" name="mcq_2" value="in-" data-ans="dis-"> <strong>b)</strong> in-</label><label class="opt"><input type="radio" name="mcq_2" value="ir-" data-ans="dis-"> <strong>c)</strong> ir-</label><label class="opt"><input type="radio" name="mcq_2" value="dis-" data-ans="dis-"> <strong>d)</strong> dis-</label></div><div class="fb" id="fb_mcq_2"></div></div>
+<div class="q-card"><p class="q-text">3. Modern ____ improves our daily lives greatly.</p><div class="opts"><label class="opt"><input type="radio" name="mcq_3" value="emotion" data-ans="technology"> <strong>a)</strong> emotion</label><label class="opt"><input type="radio" name="mcq_3" value="technology" data-ans="technology"> <strong>b)</strong> technology</label><label class="opt"><input type="radio" name="mcq_3" value="invitations" data-ans="technology"> <strong>c)</strong> invitations</label><label class="opt"><input type="radio" name="mcq_3" value="reactions" data-ans="technology"> <strong>d)</strong> reactions</label></div><div class="fb" id="fb_mcq_3"></div></div>
+<div class="q-card"><p class="q-text">4. These beliefs ____ my character and help me know what's right.</p><div class="opts"><label class="opt"><input type="radio" name="mcq_4" value="share" data-ans="shape"> <strong>a)</strong> share</label><label class="opt"><input type="radio" name="mcq_4" value="shape" data-ans="shape"> <strong>b)</strong> shape</label><label class="opt"><input type="radio" name="mcq_4" value="chop" data-ans="shape"> <strong>c)</strong> chop</label><label class="opt"><input type="radio" name="mcq_4" value="shade" data-ans="shape"> <strong>d)</strong> shade</label></div><div class="fb" id="fb_mcq_4"></div></div>
+<div class="q-card"><p class="q-text">5. The ability to understand and share someone else's feelings is defined as ____.</p><div class="opts"><label class="opt"><input type="radio" name="mcq_5" value="safety" data-ans="empathy"> <strong>a)</strong> safety</label><label class="opt"><input type="radio" name="mcq_5" value="curiosity" data-ans="empathy"> <strong>b)</strong> curiosity</label><label class="opt"><input type="radio" name="mcq_5" value="empathy" data-ans="empathy"> <strong>c)</strong> empathy</label><label class="opt"><input type="radio" name="mcq_5" value="imagination" data-ans="empathy"> <strong>d)</strong> imagination</label></div><div class="fb" id="fb_mcq_5"></div></div>
+
+    <h2>2. Read the following text, then answer the questions: (Aya & Active Listening)</h2>
+    <div class="passage">Aya used to think that good communication meant talking a lot. During a class activity, however, she learned that listening can be just as important. Her group had to plan a school event, and everyone had a different idea. At first, they spoke at the same time and made little progress. Their teacher suggested that each student should listen carefully before replying. Aya began to ask questions instead of judging ideas immediately. The group then combined the best suggestions and created a simple plan. They also decided to keep their phones away during the meeting so that everyone could concentrate. By the end of the meeting, the students had finished their plan and felt proud of their teamwork. Aya realized that communication is not only about sending messages. It is also about understanding other people, respecting differences and finding solutions together. She later used the same approach when she had a disagreement with her younger brother.</div>
+    <div class="q-card"><p class="q-text">1. What did Aya learn during the class activity?</p><div class="opts"><label class="opt"><input type="radio" name="pmcq_1" value="Speaking is more important than listening." data-ans="Listening is an important part of communication."> <strong>a)</strong> Speaking is more important than listening.</label><label class="opt"><input type="radio" name="pmcq_1" value="Phones always improve teamwork." data-ans="Listening is an important part of communication."> <strong>b)</strong> Phones always improve teamwork.</label><label class="opt"><input type="radio" name="pmcq_1" value="Listening is an important part of communication." data-ans="Listening is an important part of communication."> <strong>c)</strong> Listening is an important part of communication.</label><label class="opt"><input type="radio" name="pmcq_1" value="Everyone should have the same opinion." data-ans="Listening is an important part of communication."> <strong>d)</strong> Everyone should have the same opinion.</label></div><div class="fb" id="fb_pmcq_1"></div></div>
+<div class="q-card"><p class="q-text">2. The word "combined" means ____.</p><div class="opts"><label class="opt"><input type="radio" name="pmcq_2" value="put together" data-ans="put together"> <strong>a)</strong> put together</label><label class="opt"><input type="radio" name="pmcq_2" value="got separated" data-ans="put together"> <strong>b)</strong> got separated</label><label class="opt"><input type="radio" name="pmcq_2" value="forgot" data-ans="put together"> <strong>c)</strong> forgot</label><label class="opt"><input type="radio" name="pmcq_2" value="rejected" data-ans="put together"> <strong>d)</strong> rejected</label></div><div class="fb" id="fb_pmcq_2"></div></div>
+    <div class="q-card"><p class="q-text">1. Why did the group make little progress at first?</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_popen_1')">Show Model Answer</button><div class="hint" id="hint_popen_1"><strong>Model Answer:</strong> Because everyone spoke at the same time and had different ideas.</div></div>
+<div class="q-card"><p class="q-text">2. What did the teacher suggest?</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_popen_2')">Show Model Answer</button><div class="hint" id="hint_popen_2"><strong>Model Answer:</strong> The teacher suggested that each student should listen carefully before replying.</div></div>
+<div class="q-card"><p class="q-text">3. Mention two things the students did to improve their meeting.</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_popen_3')">Show Model Answer</button><div class="hint" id="hint_popen_3"><strong>Model Answer:</strong> They combined the best suggestions into a simple plan and kept their phones away to concentrate.</div></div>
+<div class="q-card"><p class="q-text">4. What can you infer about Aya's way of dealing with disagreements after the activity?</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_popen_4')">Show Model Answer</button><div class="hint" id="hint_popen_4"><strong>Model Answer:</strong> She listens calmly, asks questions, and seeks mutual solutions instead of arguing.</div></div>
+
+    <h2>3. STORY — "The School Garden Project"</h2>
+    <div class="q-card"><p class="q-text">1. When some plants did not grow well, Zeina ____.</p><div class="opts"><label class="opt"><input type="radio" name="smcq_1" value="blamed her friends for their carelessness" data-ans="worked with the team to solve the problem"> <strong>a)</strong> blamed her friends for their carelessness</label><label class="opt"><input type="radio" name="smcq_1" value="worked with the team to solve the problem" data-ans="worked with the team to solve the problem"> <strong>b)</strong> worked with the team to solve the problem</label><label class="opt"><input type="radio" name="smcq_1" value="ignored the problem" data-ans="worked with the team to solve the problem"> <strong>c)</strong> ignored the problem</label><label class="opt"><input type="radio" name="smcq_1" value="left the school" data-ans="worked with the team to solve the problem"> <strong>d)</strong> left the school</label></div><div class="fb" id="fb_smcq_1"></div></div>
+<div class="q-card"><p class="q-text">2. At the end of the story, Zeina became a better leader because she learned to ____.</p><div class="opts"><label class="opt"><input type="radio" name="smcq_2" value="work alone" data-ans="take responsibility"> <strong>a)</strong> work alone</label><label class="opt"><input type="radio" name="smcq_2" value="avoid challenges" data-ans="take responsibility"> <strong>b)</strong> avoid challenges</label><label class="opt"><input type="radio" name="smcq_2" value="take responsibility" data-ans="take responsibility"> <strong>c)</strong> take responsibility</label><label class="opt"><input type="radio" name="smcq_2" value="stop making plans" data-ans="take responsibility"> <strong>d)</strong> stop making plans</label></div><div class="fb" id="fb_smcq_2"></div></div>
+    <div class="q-card"><p class="q-text">1. What did Nancy think of the garden idea at first?</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_sopen_1')">Show Model Answer</button><div class="hint" id="hint_sopen_1"><strong>Model Answer:</strong> She was skeptical/hesitant at first before seeing the team's effort and results.</div></div>
+<div class="q-card"><p class="q-text">2. What role did Ms. Huda play in the story?</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_sopen_2')">Show Model Answer</button><div class="hint" id="hint_sopen_2"><strong>Model Answer:</strong> She guided and supported the students with advice and encouragement.</div></div>
+
+    <h2>4. Rewrite the following sentences</h2>
+    <div class="q-card"><p class="q-text">1. The secretary will send the message to everyone next week. (be)</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_rw_1')">Show Model Answer</button><div class="hint" id="hint_rw_1"><strong>Model Answer:</strong> The message will be sent to everyone next week.</div></div>
+<div class="q-card"><p class="q-text">2. It's necessary to respect your teachers. (must)</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_rw_2')">Show Model Answer</button><div class="hint" id="hint_rw_2"><strong>Model Answer:</strong> You must respect your teachers.</div></div>
+<div class="q-card"><p class="q-text">3. Hani didn't ask me for help so I didn't help him. (If)</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_rw_3')">Show Model Answer</button><div class="hint" id="hint_rw_3"><strong>Model Answer:</strong> If Hani had asked me for help, I would have helped him.</div></div>
+
+    <h2>5. Complete the sentences with the correct form</h2>
+    <div class="q-card"><p class="q-text">1. I ____ (not see) the movie yet.</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_comp_1')">Show Model Answer</button><div class="hint" id="hint_comp_1"><strong>Model Answer:</strong> haven't seen</div></div>
+<div class="q-card"><p class="q-text">2. We should ____ (discussion) our ideas before choosing the best one.</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_comp_2')">Show Model Answer</button><div class="hint" id="hint_comp_2"><strong>Model Answer:</strong> discuss</div></div>
+<div class="q-card"><p class="q-text">3. ____ (Didn't) explore ideas from only one person or point of view.</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_comp_3')">Show Model Answer</button><div class="hint" id="hint_comp_3"><strong>Model Answer:</strong> Don't</div></div>
+
+    <h2>6. Complete the following dialogue</h2>
+    <p class="sub">Salma and Nour are planning for a picnic.</p>
+    <div class="dlg-box"><div class="dlg-line"><span class="speaker">Salma:</span> <span>How are you, Nour?</span></div>
+<div class="dlg-line"><span class="speaker">Nour:</span> <span>Fine, Salma. (1) What are you doing?</span></div>
+<div class="dlg-line"><span class="speaker">Salma:</span> <span>We are planning for a picnic. Would you like to join us?</span></div>
+<div class="dlg-line"><span class="speaker">Nour:</span> <span>Yes, I would love to. (2) Where are we going?</span></div>
+<div class="dlg-line"><span class="speaker">Salma:</span> <span>To Al-Azhar Park, but we need to book tickets.</span></div>
+<div class="dlg-line"><span class="speaker">Nour:</span> <span>(3) I can help book the tickets online.</span></div>
+<div class="dlg-line"><span class="speaker">Salma:</span> <span>That is very kind of you. I hope we all enjoy our time.</span></div>
+<div class="dlg-line"><span class="speaker">Nour:</span> <span>(4) Me too! See you soon.</span></div></div>
+
+    <h2>7. Writing</h2>
+    <div class="q-card"><p class="q-text">Write a blog post of ONE HUNDRED AND TEN (110) words on: "Your screen time habits and goals"</p><textarea class="ans-input" rows="6" placeholder="Write your paragraph / blog post (~110 words) here..."></textarea></div>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" onclick="gradeQuiz()">Check MCQ Score</button>
+      <span class="score-box" id="scoreBox"></span>
+    </div>
+  </div>
+  <script src="../../assets/quiz-progress.js"></script>
+  <script>
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+    function gradeQuiz() {
+      const cards = document.querySelectorAll(".q-card");
+      let total = 0, correct = 0;
+      cards.forEach((card) => {
+        const radios = card.querySelectorAll("input[type=radio]");
+        if (!radios.length) return;
+        total++;
+        const ans = radios[0].dataset.ans;
+        const checked = card.querySelector("input[type=radio]:checked");
+        const fb = card.querySelector(".fb");
+        if (checked && checked.value === ans) {
+          correct++;
+          if (fb) { fb.className = "fb correct"; fb.textContent = "Correct!"; }
+        } else {
+          if (fb) { fb.className = "fb wrong"; fb.textContent = "Incorrect — Answer: " + ans; }
+        }
+      });
+      document.getElementById("scoreBox").textContent = "MCQ Score: " + correct + " / " + total;
+      if (typeof saveQuizProgress === "function") {
+        saveQuizProgress("prep3-english-model-3", correct, total);
+      }
+    }
+  </script>
+</body>
+</html>

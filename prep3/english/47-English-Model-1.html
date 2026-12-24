@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guidance Model 1 - First Guidance Model — HeroQuizzes</title>
+  <link rel="stylesheet" href="../../assets/quiz-theme.css" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:24px; }
+    .wrap { max-width:920px; margin:0 auto; background:#111827; border:1px solid #1f2937; border-radius:16px; padding:28px; }
+    h1 { margin:0 0 6px; color:#2dd4bf; font-size:1.6rem; }
+    .sub { color:#94a3b8; margin:0 0 20px; }
+    h2 { color:#38bdf8; border-bottom:1px solid #1f2937; padding-bottom:6px; margin-top:28px; font-size:1.2rem; }
+    .q-card { background:#0b1220; border:1px solid #1e293b; border-radius:12px; padding:14px 16px; margin:12px 0; }
+    .q-text { margin:0 0 10px; font-weight:600; }
+    .opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px; }
+    .opt { display:flex; gap:8px; align-items:center; background:#111827; padding:8px 10px; border-radius:8px; cursor:pointer; border:1px solid #1f2937; }
+    .passage { background:#0b1220; border-left:4px solid #2dd4bf; padding:14px 16px; border-radius:8px; line-height:1.7; color:#cbd5e1; }
+    .ans-input { width:100%; box-sizing:border-box; background:#111827; color:#e2e8f0; border:1px solid #334155; border-radius:8px; padding:8px 10px; margin-top:6px; }
+    .mini-btn { margin-top:8px; background:#1e293b; color:#2dd4bf; border:1px solid #2dd4bf; border-radius:8px; padding:5px 12px; cursor:pointer; font-size:0.85rem; }
+    .hint { display:none; margin-top:8px; padding:8px 12px; background:#062826; border-radius:8px; color:#99f6e4; font-size:0.92rem; }
+    .dlg-box { background:#0b1220; border:1px solid #1e293b; border-radius:12px; padding:14px 16px; }
+    .dlg-line { margin:6px 0; }
+    .speaker { color:#2dd4bf; font-weight:700; }
+    .actions { display:flex; gap:12px; align-items:center; margin-top:28px; flex-wrap:wrap; }
+    .btn-primary { background:#0d9488; color:#fff; border:none; padding:12px 22px; border-radius:10px; font-weight:700; cursor:pointer; }
+    .score-box { font-size:1.1rem; font-weight:700; color:#2dd4bf; }
+    .correct { color:#34d399; font-weight:600; margin-top:6px; }
+    .wrong { color:#f87171; font-weight:600; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Guidance Model 1 - First Guidance Model</h1>
+    <p class="sub">First Guidance Model (Prep 3 - First Term 2026/2027)</p>
+
+    <h2>1. Choose the correct answer from a, b, c or d</h2>
+    <div class="q-card"><p class="q-text">1. Reading books is ____ because it helps you gain knowledge and understand different cultures.</p><div class="opts"><label class="opt"><input type="radio" name="mcq_1" value="dangerous" data-ans="useful"> <strong>a)</strong> dangerous</label><label class="opt"><input type="radio" name="mcq_1" value="boring" data-ans="useful"> <strong>b)</strong> boring</label><label class="opt"><input type="radio" name="mcq_1" value="useful" data-ans="useful"> <strong>c)</strong> useful</label><label class="opt"><input type="radio" name="mcq_1" value="process" data-ans="useful"> <strong>d)</strong> process</label></div><div class="fb" id="fb_mcq_1"></div></div>
+<div class="q-card"><p class="q-text">2. A ____ is a series of steps or actions taken to achieve something.</p><div class="opts"><label class="opt"><input type="radio" name="mcq_2" value="process" data-ans="process"> <strong>a)</strong> process</label><label class="opt"><input type="radio" name="mcq_2" value="message" data-ans="process"> <strong>b)</strong> message</label><label class="opt"><input type="radio" name="mcq_2" value="gesture" data-ans="process"> <strong>c)</strong> gesture</label><label class="opt"><input type="radio" name="mcq_2" value="conflict" data-ans="process"> <strong>d)</strong> conflict</label></div><div class="fb" id="fb_mcq_2"></div></div>
+<div class="q-card"><p class="q-text">3. To turn the adjective "careful" into an adverb, we add the suffix ____.</p><div class="opts"><label class="opt"><input type="radio" name="mcq_3" value="-ly" data-ans="-ly"> <strong>a)</strong> -ly</label><label class="opt"><input type="radio" name="mcq_3" value="-ion" data-ans="-ly"> <strong>b)</strong> -ion</label><label class="opt"><input type="radio" name="mcq_3" value="-ness" data-ans="-ly"> <strong>c)</strong> -ness</label><label class="opt"><input type="radio" name="mcq_3" value="-ing" data-ans="-ly"> <strong>d)</strong> -ing</label></div><div class="fb" id="fb_mcq_3"></div></div>
+<div class="q-card"><p class="q-text">4. The synonym of "kind" is ____.</p><div class="opts"><label class="opt"><input type="radio" name="mcq_4" value="cruel" data-ans="friendly"> <strong>a)</strong> cruel</label><label class="opt"><input type="radio" name="mcq_4" value="unkind" data-ans="friendly"> <strong>b)</strong> unkind</label><label class="opt"><input type="radio" name="mcq_4" value="bad" data-ans="friendly"> <strong>c)</strong> bad</label><label class="opt"><input type="radio" name="mcq_4" value="friendly" data-ans="friendly"> <strong>d)</strong> friendly</label></div><div class="fb" id="fb_mcq_4"></div></div>
+<div class="q-card"><p class="q-text">5. We add the prefix ____ to give the opposite of "patient".</p><div class="opts"><label class="opt"><input type="radio" name="mcq_5" value="in-" data-ans="im-"> <strong>a)</strong> in-</label><label class="opt"><input type="radio" name="mcq_5" value="il-" data-ans="im-"> <strong>b)</strong> il-</label><label class="opt"><input type="radio" name="mcq_5" value="im-" data-ans="im-"> <strong>c)</strong> im-</label><label class="opt"><input type="radio" name="mcq_5" value="un-" data-ans="im-"> <strong>d)</strong> un-</label></div><div class="fb" id="fb_mcq_5"></div></div>
+
+    <h2>2. Read the following text, then answer the questions: (Tamer & Family Digital Screens)</h2>
+    <div class="passage">Last year, Tamer noticed that his family had become distant and rarely talked together. In the past, dinner was always a cheerful time filled with laughter and meaningful discussions. However, things changed as each family member became extremely interested in digital screens. Tamer spent hours scrolling through social media, his sister played online games constantly, and their parents were always busy checking work emails on laptops. During meals, an awkward silence filled the room because everyone was glued to a glowing device. One evening, Tamer felt frustrated by this cold atmosphere and decided to take the initiative. He politely asked everyone to put their smartphones into a wooden box before sitting down. Although his sister hesitated at first, she agreed. That night, they talked about their school projects, shared personal dreams, and listened to each other without any interruptions. That simple choice rebuilt their emotional bond and taught them that real face-to-face communication is very important.</div>
+    <div class="q-card"><p class="q-text">1. What is the main idea of the passage?</p><div class="opts"><label class="opt"><input type="radio" name="pmcq_1" value="Online gaming habits" data-ans="Reconnecting the family bonds"> <strong>a)</strong> Online gaming habits</label><label class="opt"><input type="radio" name="pmcq_1" value="Buying modern digital devices" data-ans="Reconnecting the family bonds"> <strong>b)</strong> Buying modern digital devices</label><label class="opt"><input type="radio" name="pmcq_1" value="Reconnecting the family bonds" data-ans="Reconnecting the family bonds"> <strong>c)</strong> Reconnecting the family bonds</label><label class="opt"><input type="radio" name="pmcq_1" value="Healthy cooking at home" data-ans="Reconnecting the family bonds"> <strong>d)</strong> Healthy cooking at home</label></div><div class="fb" id="fb_pmcq_1"></div></div>
+<div class="q-card"><p class="q-text">2. According to the passage, the underlined word "awkward" means ____.</p><div class="opts"><label class="opt"><input type="radio" name="pmcq_2" value="comfortable and relaxing" data-ans="uncomfortable and strange"> <strong>a)</strong> comfortable and relaxing</label><label class="opt"><input type="radio" name="pmcq_2" value="uncomfortable and strange" data-ans="uncomfortable and strange"> <strong>b)</strong> uncomfortable and strange</label><label class="opt"><input type="radio" name="pmcq_2" value="noisy and cheerful" data-ans="uncomfortable and strange"> <strong>c)</strong> noisy and cheerful</label><label class="opt"><input type="radio" name="pmcq_2" value="funny and exciting" data-ans="uncomfortable and strange"> <strong>d)</strong> funny and exciting</label></div><div class="fb" id="fb_pmcq_2"></div></div>
+    <div class="q-card"><p class="q-text">1. What action did Tamer take to break the silence during dinner?</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_popen_1')">Show Model Answer</button><div class="hint" id="hint_popen_1"><strong>Model Answer:</strong> He politely asked everyone to put their smartphones into a wooden box before sitting down.</div></div>
+<div class="q-card"><p class="q-text">2. How was family dinner in the past different from dinner after using screens?</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_popen_2')">Show Model Answer</button><div class="hint" id="hint_popen_2"><strong>Model Answer:</strong> In the past, dinner was cheerful with laughter and meaningful discussions, whereas after screens an awkward silence filled the room.</div></div>
+<div class="q-card"><p class="q-text">3. Why do you think Tamer's sister hesitated before putting her phone in the box?</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_popen_3')">Show Model Answer</button><div class="hint" id="hint_popen_3"><strong>Model Answer:</strong> Because she was used to playing online games constantly and found it hard to stop at first.</div></div>
+<div class="q-card"><p class="q-text">4. What important lesson does this story teach us about technology and family?</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_popen_4')">Show Model Answer</button><div class="hint" id="hint_popen_4"><strong>Model Answer:</strong> Real face-to-face communication is essential and we should limit screens to rebuild family bonds.</div></div>
+
+    <h2>3. STORY — "The School Garden Project"</h2>
+    <div class="q-card"><p class="q-text">1. Some members wanted to ____, but Zeina encouraged them to go on.</p><div class="opts"><label class="opt"><input type="radio" name="smcq_1" value="quit" data-ans="quit"> <strong>a)</strong> quit</label><label class="opt"><input type="radio" name="smcq_1" value="compose" data-ans="quit"> <strong>b)</strong> compose</label><label class="opt"><input type="radio" name="smcq_1" value="create" data-ans="quit"> <strong>c)</strong> create</label><label class="opt"><input type="radio" name="smcq_1" value="innovate" data-ans="quit"> <strong>d)</strong> innovate</label></div><div class="fb" id="fb_smcq_1"></div></div>
+<div class="q-card"><p class="q-text">2. The students were no longer just classmates, they were ____.</p><div class="opts"><label class="opt"><input type="radio" name="smcq_2" value="strangers" data-ans="a team"> <strong>a)</strong> strangers</label><label class="opt"><input type="radio" name="smcq_2" value="visitors" data-ans="a team"> <strong>b)</strong> visitors</label><label class="opt"><input type="radio" name="smcq_2" value="a competitor" data-ans="a team"> <strong>c)</strong> a competitor</label><label class="opt"><input type="radio" name="smcq_2" value="a team" data-ans="a team"> <strong>d)</strong> a team</label></div><div class="fb" id="fb_smcq_2"></div></div>
+    <div class="q-card"><p class="q-text">1. How did the project affect Nancy and Amal?</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_sopen_1')">Show Model Answer</button><div class="hint" id="hint_sopen_1"><strong>Model Answer:</strong> It brought them closer together as active contributors working toward a shared goal.</div></div>
+<div class="q-card"><p class="q-text">2. Do you think small ideas really can lead to big changes? Why?</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_sopen_2')">Show Model Answer</button><div class="hint" id="hint_sopen_2"><strong>Model Answer:</strong> Yes, because consistent teamwork and practical action can inspire the whole school community.</div></div>
+
+    <h2>4. Rewrite the following sentences</h2>
+    <div class="q-card"><p class="q-text">1. She arrived a short time ago. (just)</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_rw_1')">Show Model Answer</button><div class="hint" id="hint_rw_1"><strong>Model Answer:</strong> She has just arrived.</div></div>
+<div class="q-card"><p class="q-text">2. Salma was late so her mother was angry. (If)</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_rw_2')">Show Model Answer</button><div class="hint" id="hint_rw_2"><strong>Model Answer:</strong> If Salma hadn't been late, her mother wouldn't have been angry.</div></div>
+<div class="q-card"><p class="q-text">3. Randa will finish the answers soon. (The answers)</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_rw_3')">Show Model Answer</button><div class="hint" id="hint_rw_3"><strong>Model Answer:</strong> The answers will be finished by Randa soon.</div></div>
+
+    <h2>5. Complete the sentences with the correct form</h2>
+    <div class="q-card"><p class="q-text">1. You should ____ (obeyed) your teachers.</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_comp_1')">Show Model Answer</button><div class="hint" id="hint_comp_1"><strong>Model Answer:</strong> obey</div></div>
+<div class="q-card"><p class="q-text">2. Never ____ (comes) late for school.</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_comp_2')">Show Model Answer</button><div class="hint" id="hint_comp_2"><strong>Model Answer:</strong> come</div></div>
+<div class="q-card"><p class="q-text">3. Adham ____ (Say) it was an interesting story.</p><textarea class="ans-input" rows="2" placeholder="Write your answer here..."></textarea><button type="button" class="mini-btn" onclick="toggleHint('hint_comp_3')">Show Model Answer</button><div class="hint" id="hint_comp_3"><strong>Model Answer:</strong> said</div></div>
+
+    <h2>6. Complete the following dialogue</h2>
+    <p class="sub">Nada and Aya are planning a visit to the Egyptian Museum.</p>
+    <div class="dlg-box"><div class="dlg-line"><span class="speaker">Nada:</span> <span>Hi Aya! Are you free tomorrow?</span></div>
+<div class="dlg-line"><span class="speaker">Aya:</span> <span>Hi Nada! Yes, I don't have any plans.</span></div>
+<div class="dlg-line"><span class="speaker">Aya:</span> <span>(1) What are you going to do?</span></div>
+<div class="dlg-line"><span class="speaker">Nada:</span> <span>We are going to visit the Egyptian Museum. Would you like to join us?</span></div>
+<div class="dlg-line"><span class="speaker">Aya:</span> <span>(2) Yes, I'd love to! How will we go?</span></div>
+<div class="dlg-line"><span class="speaker">Nada:</span> <span>So, we will take the metro to get there early.</span></div>
+<div class="dlg-line"><span class="speaker">Aya:</span> <span>(3) Where and when shall we meet?</span></div>
+<div class="dlg-line"><span class="speaker">Nada:</span> <span>We will meet at the metro station at 9:00 a.m.</span></div>
+<div class="dlg-line"><span class="speaker">Aya:</span> <span>(4) Great, see you there!</span></div>
+<div class="dlg-line"><span class="speaker">Aya:</span> <span>See you tomorrow!</span></div></div>
+
+    <h2>7. Writing</h2>
+    <div class="q-card"><p class="q-text">Write a paragraph of ONE HUNDRED AND TEN (110) words on: "The importance of sports"</p><textarea class="ans-input" rows="6" placeholder="Write your paragraph / blog post (~110 words) here..."></textarea></div>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" onclick="gradeQuiz()">Check MCQ Score</button>
+      <span class="score-box" id="scoreBox"></span>
+    </div>
+  </div>
+  <script src="../../assets/quiz-progress.js"></script>
+  <script>
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+    function gradeQuiz() {
+      const cards = document.querySelectorAll(".q-card");
+      let total = 0, correct = 0;
+      cards.forEach((card) => {
+        const radios = card.querySelectorAll("input[type=radio]");
+        if (!radios.length) return;
+        total++;
+        const ans = radios[0].dataset.ans;
+        const checked = card.querySelector("input[type=radio]:checked");
+        const fb = card.querySelector(".fb");
+        if (checked && checked.value === ans) {
+          correct++;
+          if (fb) { fb.className = "fb correct"; fb.textContent = "Correct!"; }
+        } else {
+          if (fb) { fb.className = "fb wrong"; fb.textContent = "Incorrect — Answer: " + ans; }
+        }
+      });
+      document.getElementById("scoreBox").textContent = "MCQ Score: " + correct + " / " + total;
+      if (typeof saveQuizProgress === "function") {
+        saveQuizProgress("prep3-english-model-1", correct, total);
+      }
+    }
+  </script>
+</body>
+</html>
