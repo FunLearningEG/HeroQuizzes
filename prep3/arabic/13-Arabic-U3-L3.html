@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار الدرس الثالث: مستقبل مصر في الزراعة + اسم الآلة + الهمزة المتطرفة — HeroQuizzes</title>
+  <link rel="stylesheet" href="../../assets/quiz-theme.css" />
+  
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #111b2e;
+      --card-2: #0f172a;
+      --border: #1e3a4c;
+      --accent: #14b8a6;
+      --accent-2: #2dd4bf;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #07101d 0%, #0b1220 100%);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 24px 14px 60px;
+    }
+    .container { max-width: 880px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #0f293a 0%, #111b2e 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 26px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.15);
+      color: var(--accent-2);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 4px; font-size: 1.55rem; }
+    .sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .progress-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+    .bar {
+      width: 100%;
+      height: 10px;
+      background: #0b1220;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+    .stage-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    .sec-tag {
+      font-size: 0.88rem;
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .passage {
+      background: var(--card-2);
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+    .q-text {
+      margin: 0 0 14px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid #243247;
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .opt:hover { border-color: var(--accent-2); }
+    .opt.is-correct {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+      color: #d1fae5;
+    }
+    .opt.is-wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.14);
+      color: #fee2e2;
+    }
+    .ans-input {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      resize: vertical;
+    }
+    .fb { margin-top: 12px; font-weight: 700; font-size: 0.96rem; }
+    .fb.ok { color: #34d399; }
+    .fb.bad { color: #f87171; }
+    .model-ans {
+      display: none;
+      margin-top: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .nav-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      background: var(--accent);
+      color: #062020;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      background: rgba(20, 184, 166, 0.12);
+      color: var(--accent-2);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .summary-box { text-align: center; padding: 10px 0; }
+    .summary-score { font-size: 1.5rem; font-weight: 800; color: var(--accent-2); margin: 8px 0; }
+    .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
+  </style>
+
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="badge">الوحدة الثالثة • الدرس الثالث</span>
+      <h1>اختبار الدرس الثالث: مستقبل مصر في الزراعة + اسم الآلة + الهمزة المتطرفة</h1>
+      <p class="sub">الصف الثالث الإعدادي — الفصل الدراسي الأول</p>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span id="counter">السؤال 1</span>
+        <span>تصحيح فوري • وضع السؤال الواحد</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+    <div class="stage-card" id="stage"></div>
+    <div class="nav">
+      <div class="nav-group">
+        <button type="button" class="btn-ghost" id="prevBtn" onclick="goPrev()">السابق</button>
+        <button type="button" class="btn" id="nextBtn" onclick="goNext()">التالي</button>
+        <button type="button" class="btn" id="finishBtn" style="display:none" onclick="finishQuiz()">إنهاء وعرض النتيجة</button>
+      </div>
+    </div>
+  </div>
+  <script>window.QUIZ_DATA = {"id": "prep3-arabic-u3-l3", "items": [{"section": "أولًا: القراءة والمفردات", "passage": "«يستهدف هذا المشروع الضخم استصلاح نحو أربعة ملايين ونصف مليون فدان؛ بغرض تعزيز الأمن الغذائي، وتحقيق الاكتفاء الذاتي المنشود».", "type": "mcq", "q": "مرادف «المقنن» في وصف الاعتماد على المياه الجوفية:", "options": ["المنظم المدروس", "الكبير", "السريع", "المتزايد"], "ans": "المنظم المدروس"}, {"section": "أولًا: القراءة والمفردات", "type": "mcq", "q": "مضاد «الجائر»:", "options": ["الرشيد", "الجيد", "القريب", "المستمر"], "ans": "الرشيد"}, {"section": "أولًا: القراءة والمفردات", "type": "mcq", "q": "علاقة «حفاظًا على كل قطرة ماء» بما قبلها:", "options": ["تعليل", "نتيجة", "توضيح", "توكيد"], "ans": "تعليل"}, {"section": "أولًا: القراءة والمفردات", "type": "essay", "q": "ما التحدي الأكبر أمام المشروع، وكيف واجهته الدولة؟", "model": "توفير مصادر ري دائمة؛ وتمت مواجهته بمعالجة مياه الصرف الزراعي، وتقنين المياه الجوفية، وتطبيق الري الحديث كالتنقيط."}, {"section": "ثانيًا: القواعد النحوية (اسم الآلة)", "type": "mcq", "q": "«التفوق التكنولوجي مقياس تقدم الأمم» — «مقياس» على وزن:", "options": ["مِفْعَال", "مِفْعَل", "مِفْعَلَة", "فَاعِلَة"], "ans": "مِفْعَال"}, {"section": "ثانيًا: القواعد النحوية (اسم الآلة)", "type": "mcq", "q": "الجملة التي تشتمل على اسم آلة من الفعل «نشر»:", "options": ["يشق المكافح طريقه بمنشار الإرادة", "الناشر الأمين يصون الفكر", "المنشور العلمي يضيء الطريق", "نشر العلم واجب"], "ans": "يشق المكافح طريقه بمنشار الإرادة"}, {"section": "ثانيًا: القواعد النحوية (اسم الآلة)", "type": "essay", "q": "صُغ اسم آلة من الفعل «صعد» مع بيان وزنه.", "model": "«مِصْعَد» على وزن «مِفْعَل»."}, {"section": "ثالثًا: القواعد الإملائية (الهمزة المتطرفة)", "type": "essay", "q": "صوّب الخطأ الإملائي في: «التباطؤ في العمل ليس من صفات المجتهدين» (إن كُتبت «التباطأ» في بعض النسخ).", "model": "«التباطؤ»؛ لأن الهمزة متطرفة وما قبلها مضموم فتُرسم على واو."}]};</script>
+  
+  <script src="../../assets/quiz-progress.js"></script>
+  <script>
+    const BASE_DATA = window.QUIZ_DATA;
+    const SHUFFLE_STORAGE_KEY = "heroquizzes_shuffle_state_" + (window.QUIZ_DATA ? window.QUIZ_DATA.id : "quiz");
+
+    function buildInitialItems() {
+      const base = cloneItems(BASE_DATA.items);
+      try {
+        const raw = localStorage.getItem(SHUFFLE_STORAGE_KEY);
+        if (!raw) return base;
+        const state = JSON.parse(raw);
+        if (!state || !state.completedOnce) return base;
+        return base.map((it, idx) => {
+          if (it.type !== "mcq") return it;
+          const lastOrder = state.lastOrders && state.lastOrders[idx];
+          const sourceOpts = Array.isArray(lastOrder) && lastOrder.length === it.options.length ? lastOrder : it.options;
+          return { ...it, options: shuffleDifferentOrder(sourceOpts) };
+        });
+      } catch (e) {
+        return base;
+      }
+    }
+
+    function persistCurrentOrders(markCompleted = false) {
+      try {
+        const orders = sessionItems.map(it => (it.type === "mcq" ? [...it.options] : null));
+        const prevRaw = localStorage.getItem(SHUFFLE_STORAGE_KEY);
+        const prev = prevRaw ? JSON.parse(prevRaw) : {};
+        localStorage.setItem(SHUFFLE_STORAGE_KEY, JSON.stringify({
+          completedOnce: Boolean(prev.completedOnce || markCompleted),
+          lastOrders: orders
+        }));
+      } catch (e) {}
+    }
+
+    let sessionItems = buildInitialItems();
+    let current = 0;
+    let answers = {};
+    let essayAnswers = {};
+    let shownModels = {};
+    let isReviewRound = false;
+
+    function cloneItems(items) {
+      return items.map(it => ({
+        ...it,
+        options: Array.isArray(it.options) ? [...it.options] : undefined
+      }));
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function isAnswered(idx) {
+      const it = sessionItems[idx];
+      if (!it) return false;
+      if (it.type === "mcq") return typeof answers[idx] !== "undefined";
+      return Boolean((essayAnswers[idx] || "").trim()) || Boolean(shownModels[idx]);
+    }
+
+    function getAnsweredCount() {
+      let count = 0;
+      for (let i = 0; i < sessionItems.length; i++) {
+        if (isAnswered(i)) count++;
+      }
+      return count;
+    }
+
+    function updateProgressBar(forceComplete = false) {
+      const total = sessionItems.length;
+      const counter = document.getElementById("counter");
+      const fill = document.getElementById("barFill");
+      if (forceComplete) {
+        counter.textContent = `اكتمل الاختبار (${total} / ${total})`;
+        fill.style.width = "100%";
+        return;
+      }
+      const answeredCount = getAnsweredCount();
+      const pct = total > 0 ? (answeredCount / total) * 100 : 0;
+      fill.style.width = `${pct}%`;
+      counter.textContent = `السؤال ${current + 1} من ${total}`;
+    }
+
+    function shuffleDifferentOrder(options) {
+      if (!Array.isArray(options) || options.length <= 1) return [...(options || [])];
+      const prevKey = options.join("||");
+      let candidate = shuffleArray(options);
+      let guards = 0;
+      while (candidate.join("||") === prevKey && guards < 12) {
+        candidate = shuffleArray(options);
+        guards++;
+      }
+      if (candidate.join("||") === prevKey) {
+        candidate = [...options.slice(1), options[0]];
+      }
+      return candidate;
+    }
+
+    function getWrongMcqItems() {
+      const wrong = [];
+      sessionItems.forEach((it, idx) => {
+        if (it.type === "mcq" && answers[idx] !== it.ans) {
+          wrong.push({
+            ...it,
+            options: shuffleDifferentOrder(it.options)
+          });
+        }
+      });
+      return wrong;
+    }
+
+    function retryWrongQuestions() {
+      const wrongItems = getWrongMcqItems();
+      if (!wrongItems.length) return;
+      sessionItems = wrongItems;
+      current = 0;
+      answers = {};
+      essayAnswers = {};
+      shownModels = {};
+      isReviewRound = true;
+      renderStage();
+    }
+
+    function restartWithShuffledOptions() {
+      const prevSession = sessionItems;
+      sessionItems = BASE_DATA.items.map((it, idx) => {
+        if (it.type !== "mcq") return { ...it };
+        const prevOpts = (prevSession[idx] && prevSession[idx].options) || it.options;
+        return {
+          ...it,
+          options: shuffleDifferentOrder(prevOpts)
+        };
+      });
+      current = 0;
+      answers = {};
+      essayAnswers = {};
+      shownModels = {};
+      isReviewRound = false;
+      renderStage();
+    }
+
+    function renderStage() {
+      const total = sessionItems.length;
+      const stage = document.getElementById("stage");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const finishBtn = document.getElementById("finishBtn");
+
+      if (current >= total) {
+        updateProgressBar(true);
+        prevBtn.style.display = "none";
+        nextBtn.style.display = "none";
+        finishBtn.style.display = "none";
+
+        let mcqTotal = 0, mcqCorrect = 0, wrongCount = 0;
+        sessionItems.forEach((it, i) => {
+          if (it.type === "mcq") {
+            mcqTotal++;
+            if (answers[i] === it.ans) mcqCorrect++;
+            else wrongCount++;
+          }
+        });
+
+        if (!isReviewRound) {
+          persistCurrentOrders(true);
+          if (typeof saveQuizProgress === "function") {
+            saveQuizProgress(BASE_DATA.id, mcqCorrect, mcqTotal);
+          }
+        }
+
+        const retryBtnHtml = wrongCount > 0
+          ? `<button type="button" class="btn" onclick="retryWrongQuestions()">إعادة الأسئلة التي أخطأت فيها (${wrongCount})</button>`
+          : `<div class="fb ok">ممتاز! لم تخطئ في أي سؤال من أسئلة الاختيار من متعدد.</div>`;
+
+        stage.innerHTML = `
+          <div class="summary-box">
+            <div class="sec-tag">${isReviewRound ? "نتيجة جولة تصحيح الأخطاء" : "النتيجة النهائية"}</div>
+            <div class="summary-score">${mcqCorrect} / ${mcqTotal} في الاختيار من متعدد</div>
+            <div class="summary-actions">${retryBtnHtml}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const it = sessionItems[current];
+      prevBtn.style.display = current === 0 ? "none" : "inline-block";
+      nextBtn.style.display = current < total - 1 ? "inline-block" : "none";
+      finishBtn.style.display = current === total - 1 ? "inline-block" : "none";
+      updateProgressBar(false);
+
+      let html = `<div class="sec-tag">${it.section}${isReviewRound ? " • مراجعة الأخطاء" : ""}</div>`;
+      if (it.passage) html += `<div class="passage">${it.passage}</div>`;
+      html += `<p class="q-text">${current + 1}. ${it.q}</p>`;
+
+      if (it.type === "mcq") {
+        const picked = answers[current];
+        const hasPicked = typeof picked !== "undefined";
+        html += `<div class="opts">`;
+        it.options.forEach(opt => {
+          const chk = picked === opt ? "checked" : "";
+          let cls = "opt";
+          if (hasPicked) {
+            if (opt === it.ans) cls += " is-correct";
+            else if (opt === picked) cls += " is-wrong";
+          }
+          const safeOpt = opt.replace(/"/g, "&quot;");
+          html += `<label class="${cls}"><input type="radio" name="opt" value="${safeOpt}" ${chk} onchange="pickMcq(this.value)"> ${opt}</label>`;
+        });
+        html += `</div>`;
+        if (hasPicked) {
+          if (picked === it.ans) {
+            html += `<div class="fb ok">إجابة صحيحة ✓</div>`;
+          } else {
+            html += `<div class="fb bad">إجابة غير صحيحة — الصواب: ${it.ans}</div>`;
+          }
+        }
+      } else {
+        const val = essayAnswers[current] || "";
+        const disp = shownModels[current] ? "block" : "none";
+        html += `<textarea class="ans-input" rows="${it.rows || 3}" oninput="saveEssay(this.value)" placeholder="اكتب إجابتك هنا...">${val}</textarea>`;
+        html += `<button type="button" class="btn-ghost" onclick="toggleModel()">عرض الإجابة النموذجية</button>`;
+        html += `<div class="model-ans" style="display:${disp}"><strong>الإجابة النموذجية:</strong> ${it.model}</div>`;
+      }
+      stage.innerHTML = html;
+    }
+
+    function pickMcq(val) {
+      answers[current] = val;
+      renderStage();
+    }
+    function saveEssay(val) {
+      essayAnswers[current] = val;
+      updateProgressBar(false);
+    }
+    function toggleModel() {
+      shownModels[current] = !shownModels[current];
+      renderStage();
+    }
+    function goPrev() {
+      if (current > 0) {
+        current--;
+        renderStage();
+      }
+    }
+    function goNext() {
+      if (current < sessionItems.length - 1) {
+        current++;
+        renderStage();
+      }
+    }
+    function finishQuiz() {
+      current = sessionItems.length;
+      renderStage();
+    }
+    renderStage();
+  </script>
+
+</body>
+</html>
