@@ -16,6 +16,7 @@
       --accent-2: #0ea5e9;
       --ok: #22c55e;
       --bad: #ef4444;
+      --warn: #f59e0b;
       --border: rgba(255,255,255,0.10);
     }
     * { box-sizing: border-box; }
@@ -33,7 +34,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 24px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .badge {
       display: inline-block;
@@ -46,55 +47,92 @@
       font-weight: 700;
       margin-bottom: 10px;
     }
+    .mode-badge {
+      display: inline-block;
+      background: rgba(245,158,11,0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(252,211,77,0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: 8px;
+    }
     h1 { margin: 0 0 6px; font-size: 26px; }
     .meta { color: var(--muted); font-size: 14px; }
-    .note-box {
-      margin-top: 14px;
-      background: rgba(14,165,233,0.10);
-      border-left: 4px solid var(--accent-2);
-      padding: 12px 14px;
-      border-radius: 10px;
+    .status-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       font-size: 14px;
-      color: #dbeafe;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
     }
     .q-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 14px;
+      border-radius: 18px;
+      padding: 22px;
     }
-    .q-title { font-weight: 700; font-size: 16px; margin-bottom: 12px; line-height: 1.45; }
-    .opts { display: grid; gap: 8px; }
+    .q-title { font-weight: 700; font-size: 18px; margin-bottom: 16px; line-height: 1.5; }
+    .opts { display: grid; gap: 10px; }
     .opt {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 14px;
+      padding: 13px 16px;
       cursor: pointer;
       transition: 0.15s ease;
     }
     .opt:hover { border-color: var(--accent); }
+    .opt.disabled { cursor: default; pointer-events: none; }
     .opt input { accent-color: var(--accent); }
-    .opt.correct { border-color: var(--ok); background: rgba(34,197,94,0.14); }
-    .opt.wrong { border-color: var(--bad); background: rgba(239,68,68,0.14); }
+    .opt.correct { border-color: var(--ok); background: rgba(34,197,94,0.16); }
+    .opt.wrong { border-color: var(--bad); background: rgba(239,68,68,0.16); }
     .feedback {
-      margin-top: 10px;
+      margin-top: 14px;
       font-size: 14px;
       font-weight: 600;
+      line-height: 1.5;
+      padding: 12px 14px;
+      border-radius: 12px;
       display: none;
     }
-    .feedback.ok { display: block; color: #4ade80; }
-    .feedback.bad { display: block; color: #fca5a5; }
+    .feedback.ok { display: block; color: #4ade80; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); }
+    .feedback.bad { display: block; color: #fca5a5; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35); }
     .actions {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 22px;
+      margin-top: 18px;
     }
+    .actions-left, .actions-right { display: flex; gap: 10px; flex-wrap: wrap; }
     button {
       border: none;
       border-radius: 12px;
@@ -103,149 +141,349 @@
       font-weight: 700;
       cursor: pointer;
     }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #052024; }
     .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .score-box {
-      margin-top: 18px;
+    .btn-warn { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(252,211,77,0.4); }
+    .summary-box {
       background: linear-gradient(135deg, rgba(20,184,166,0.18), rgba(14,165,233,0.14));
       border: 1px solid rgba(94,234,212,0.35);
-      border-radius: 16px;
-      padding: 18px 20px;
-      font-size: 18px;
-      font-weight: 800;
+      border-radius: 18px;
+      padding: 24px;
       display: none;
     }
+    .summary-score { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+    .summary-msg { color: var(--muted); font-size: 15px; margin-bottom: 18px; line-height: 1.5; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
       <div class="badge">Grade 5 • English • Unit 2: My Healthy Body</div>
-      <h1>10-English-U2-L4: Life Savers in Action</h1>
-      <div class="meta">Lesson 4 Quiz — Healthcare Heroes & Non-Fiction Writing</div>
-      
+      <h1>Lesson 4: Writing — Life Savers in Action</h1>
+      <div class="meta">Healthcare Heroes & Comprehension Quiz</div>
     </div>
-    <form id="quizForm"></form>
-    <div class="actions">
-      <button type="button" class="btn-primary" id="submitBtn">Submit &amp; Check Answers</button>
-      <button type="button" class="btn-secondary" id="resetBtn">Reset Quiz</button>
+
+    <div class="status-bar" id="statusBar">
+      <div class="status-top">
+        <span><span id="qCounter">Question 1 of 6</span><span id="modeBadge" class="mode-badge" style="display:none;">Retry Mistakes</span></span>
+        <span id="scoreCounter">Score: 0 / 6</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
     </div>
-    <div class="score-box" id="scoreBox"></div>
+
+    <div id="questionStage"></div>
+
+    <div class="actions" id="navActions">
+      <div class="actions-left">
+        <button type="button" class="btn-secondary" id="prevBtn" style="display:none;">Previous</button>
+      </div>
+      <div class="actions-right">
+        <button type="button" class="btn-primary" id="nextBtn" disabled>Next Question</button>
+      </div>
+    </div>
+
+    <div class="summary-box" id="summaryBox">
+      <div class="summary-score" id="summaryScore"></div>
+      <div class="summary-msg" id="summaryMsg"></div>
+      <div class="actions-left">
+        <button type="button" class="btn-warn" id="retryWrongBtn" style="display:none;">Retry Wrong Questions</button>
+        <button type="button" class="btn-primary" id="reviewBtn">Review Questions</button>
+        <button type="button" class="btn-secondary" id="restartBtn">Restart Full Quiz</button>
+      </div>
+    </div>
   </div>
+
   <script src="../../assets/quiz-progress.js"></script>
   <script>
-    const QUIZ_ID = "10-english-u2-l4";
+    const QUIZ_ID = "g5-10-english-u2-l4";
+    const IS_COMPREHENSIVE = false;
     const QUESTIONS = [
-  {
-    "id": "u2l4-1",
-    "question": "'To work around the clock' means _____.",
-    "options": [
-      "to work for long hours without much rest",
-      "to wear a watch",
-      "to sleep all day",
-      "to work only on Sundays"
-    ],
-    "answer": 0,
-    "explanation": "From Lesson 4 vocabulary."
-  },
-  {
-    "id": "u2l4-2",
-    "question": "'To give help on the spot' means _____.",
-    "options": [
-      "to help immediately",
-      "to help next year",
-      "to ignore patients",
-      "to close the hospital"
-    ],
-    "answer": 0,
-    "explanation": "Paramedics give help immediately in emergencies."
-  },
-  {
-    "id": "u2l4-3",
-    "question": "'To diagnose' means _____.",
-    "options": [
-      "to identify the cause of a problem or illness",
-      "to drive an ambulance",
-      "to bake bread",
-      "to clean windows"
-    ],
-    "answer": 0,
-    "explanation": "Doctors diagnose diseases and provide treatments."
-  },
-  {
-    "id": "u2l4-4",
-    "question": "Who makes sure patients receive the correct medicine and gives advice?",
-    "options": [
-      "Pharmacists",
-      "Drivers",
-      "Painters",
-      "Farmers"
-    ],
-    "answer": 0,
-    "explanation": "From 'Healthcare Heroes'."
-  }
+      {
+            "id": "u2l4-1",
+            "question": "To 'work around the clock' means _____.",
+            "options": [
+                  "to work for long hours without much rest",
+                  "to work in a room with a clock",
+                  "to work while watching a clock",
+                  "all workers must wear a watch"
+            ],
+            "answer": 0,
+            "explanation": "Working around the clock means working continuously for long hours."
+      },
+      {
+            "id": "u2l4-2",
+            "question": "To 'give help on the spot' means _____.",
+            "options": [
+                  "to help immediately",
+                  "to help after a long time",
+                  "to help only if asked",
+                  "to help with advice on medicine"
+            ],
+            "answer": 0,
+            "explanation": "On the spot means immediately at the place of emergency."
+      },
+      {
+            "id": "u2l4-3",
+            "question": "To 'diagnose' means _____.",
+            "options": [
+                  "to identify the cause of a problem or illness",
+                  "to treat patients",
+                  "to identify the emergency",
+                  "to transport patients"
+            ],
+            "answer": 0,
+            "explanation": "Doctors diagnose diseases to identify what is causing them."
+      },
+      {
+            "id": "u2l4-4",
+            "question": "Who makes sure patients receive the correct medicine and gives advice on safe use?",
+            "options": [
+                  "Pharmacists",
+                  "Paramedics",
+                  "Drivers",
+                  "Teachers"
+            ],
+            "answer": 0,
+            "explanation": "Pharmacists check medicines and explain how to use them safely."
+      },
+      {
+            "id": "u2l4-5",
+            "question": "Who responds quickly in emergencies and takes patients safely to hospitals?",
+            "options": [
+                  "Paramedics",
+                  "Pharmacists",
+                  "Writers",
+                  "Painters"
+            ],
+            "answer": 0,
+            "explanation": "Paramedics provide urgent help on the spot and transport patients."
+      },
+      {
+            "id": "u2l4-6",
+            "question": "How should we thank healthcare workers according to the text?",
+            "options": [
+                  "By caring for our health and showing them respect",
+                  "By ignoring their advice",
+                  "By skipping medicine",
+                  "By staying indoors all year"
+            ],
+            "answer": 0,
+            "explanation": "We thank them by caring for our health and showing respect."
+      }
 ];
-    const form = document.getElementById("quizForm");
 
-    QUESTIONS.forEach((q, idx) => {
-      const card = document.createElement("div");
-      card.className = "q-card";
-      card.dataset.qid = q.id;
-      const optsHtml = q.options.map((opt, oIdx) => `
-        <label class="opt" data-opt="${oIdx}">
-          <input type="radio" name="q_${idx}" value="${oIdx}" />
-          <span>${opt}</span>
-        </label>
-      `).join("");
-      card.innerHTML = `
-        <div class="q-title">${idx + 1}. ${q.question}</div>
-        <div class="opts">${optsHtml}</div>
-        <div class="feedback" id="fb_${idx}"></div>
-      `;
-      form.appendChild(card);
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function isTrueFalseQuestion(q) {
+      if (q.options.length !== 2) return false;
+      const norm = q.options.map((o) => String(o).trim().toLowerCase());
+      return (norm.includes("true") && norm.includes("false")) || (norm.includes("صح") && norm.includes("خطأ"));
+    }
+
+    function prepareQuestion(q, shuffleOptions = true) {
+      if (!shuffleOptions || isTrueFalseQuestion(q)) {
+        return { ...q, options: [...q.options] };
+      }
+      const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+      const shuffled = shuffleArray(indexed);
+      return {
+        ...q,
+        options: shuffled.map((item) => item.text),
+        answer: shuffled.findIndex((item) => item.isCorrect)
+      };
+    }
+
+    function buildSessionQuestions(sourceQuestions, { shuffleQuestions = false, shuffleOptions = true } = {}) {
+      const base = shuffleQuestions ? shuffleArray(sourceQuestions) : [...sourceQuestions];
+      return base.map((q) => prepareQuestion(q, shuffleOptions));
+    }
+
+    let activeQuestions = buildSessionQuestions(QUESTIONS, {
+      shuffleQuestions: IS_COMPREHENSIVE,
+      shuffleOptions: true
     });
+    let answers = Array(activeQuestions.length).fill(null);
+    let currentIndex = 0;
+    let isRetryMode = false;
+    let progressSaved = false;
 
-    function gradeQuiz() {
-      let correctCount = 0;
-      QUESTIONS.forEach((q, idx) => {
-        const card = form.querySelector(`[data-qid="${q.id}"]`);
-        const labels = card.querySelectorAll(".opt");
-        labels.forEach(l => l.classList.remove("correct", "wrong"));
-        const selected = form.querySelector(`input[name="q_${idx}"]:checked`);
-        const fb = document.getElementById(`fb_${idx}`);
-        fb.className = "feedback";
+    const stageEl = document.getElementById("questionStage");
+    const qCounterEl = document.getElementById("qCounter");
+    const modeBadgeEl = document.getElementById("modeBadge");
+    const scoreCounterEl = document.getElementById("scoreCounter");
+    const progressFillEl = document.getElementById("progressFill");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const navActionsEl = document.getElementById("navActions");
+    const statusBarEl = document.getElementById("statusBar");
+    const summaryBoxEl = document.getElementById("summaryBox");
+    const retryWrongBtn = document.getElementById("retryWrongBtn");
 
-        const chosen = selected ? Number(selected.value) : -1;
-        labels[q.answer].classList.add("correct");
+    function getScore() {
+      return answers.reduce((acc, val, idx) => acc + (val === activeQuestions[idx].answer ? 1 : 0), 0);
+    }
 
-        if (chosen === q.answer) {
-          correctCount++;
-          fb.textContent = "Correct! " + (q.explanation || "");
-          fb.classList.add("ok");
-        } else {
-          if (chosen >= 0) labels[chosen].classList.add("wrong");
-          fb.textContent = "Model Answer: " + q.options[q.answer] + (q.explanation ? " — " + q.explanation : "");
-          fb.classList.add("bad");
+    function getAnsweredCount() {
+      return answers.filter((v) => v !== null).length;
+    }
+
+    function getWrongQuestions() {
+      return activeQuestions.filter((q, idx) => answers[idx] !== q.answer);
+    }
+
+    function updateStatus() {
+      const score = getScore();
+      const answeredCount = getAnsweredCount();
+      qCounterEl.textContent = `Question ${currentIndex + 1} of ${activeQuestions.length}`;
+      modeBadgeEl.style.display = isRetryMode ? "inline-block" : "none";
+      scoreCounterEl.textContent = `Score: ${score} / ${activeQuestions.length}`;
+      progressFillEl.style.width = `${(answeredCount / activeQuestions.length) * 100}%`;
+      prevBtn.style.display = currentIndex === 0 ? "none" : "inline-block";
+      nextBtn.disabled = answers[currentIndex] === null;
+      nextBtn.textContent = currentIndex === activeQuestions.length - 1 ? "Finish & See Result" : "Next Question";
+    }
+
+    function renderQuestion() {
+      summaryBoxEl.style.display = "none";
+      statusBarEl.style.display = "block";
+      navActionsEl.style.display = "flex";
+
+      const q = activeQuestions[currentIndex];
+      const chosen = answers[currentIndex];
+      const answered = chosen !== null;
+
+      const optsHtml = q.options.map((opt, oIdx) => {
+        let cls = "opt";
+        if (answered) {
+          cls += " disabled";
+          if (oIdx === q.answer) cls += " correct";
+          else if (oIdx === chosen) cls += " wrong";
         }
-      });
+        const checkedAttr = chosen === oIdx ? "checked" : "";
+        return `
+          <label class="${cls}">
+            <input type="radio" name="current_q" value="${oIdx}" ${checkedAttr} ${answered ? "disabled" : ""} />
+            <span>${opt}</span>
+          </label>
+        `;
+      }).join("");
 
-      const pct = Math.round((correctCount / QUESTIONS.length) * 100);
-      const scoreBox = document.getElementById("scoreBox");
-      scoreBox.style.display = "block";
-      scoreBox.textContent = `Score: ${correctCount} / ${QUESTIONS.length} (${pct}%)`;
+      let fbHtml = `<div class="feedback" id="fbBox"></div>`;
+      if (answered) {
+        const isOk = chosen === q.answer;
+        const text = isOk
+          ? `Correct! ${q.explanation || ""}`
+          : `Model Answer: ${q.options[q.answer]}${q.explanation ? " — " + q.explanation : ""}`;
+        fbHtml = `<div class="feedback ${isOk ? "ok" : "bad"}" id="fbBox">${text}</div>`;
+      }
 
-      if (typeof window.saveQuizProgress === "function") {
-        window.saveQuizProgress(QUIZ_ID, correctCount, QUESTIONS.length);
+      stageEl.innerHTML = `
+        <div class="q-card">
+          <div class="q-title">${currentIndex + 1}. ${q.question}</div>
+          <div class="opts">${optsHtml}</div>
+          ${fbHtml}
+        </div>
+      `;
+
+      if (!answered) {
+        stageEl.querySelectorAll('input[name="current_q"]').forEach((input) => {
+          input.addEventListener("change", (e) => {
+            answers[currentIndex] = Number(e.target.value);
+            renderQuestion();
+          });
+        });
+      }
+
+      updateStatus();
+    }
+
+    function showSummary() {
+      const score = getScore();
+      const total = activeQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      const wrongQuestions = getWrongQuestions();
+
+      statusBarEl.style.display = "none";
+      stageEl.innerHTML = "";
+      navActionsEl.style.display = "none";
+      summaryBoxEl.style.display = "block";
+
+      document.getElementById("summaryScore").textContent = `Final Score: ${score} / ${total} (${pct}%)`;
+      if (wrongQuestions.length === 0) {
+        document.getElementById("summaryMsg").textContent = "Excellent! You answered every question correctly.";
+        retryWrongBtn.style.display = "none";
+      } else {
+        document.getElementById("summaryMsg").textContent =
+          `You missed ${wrongQuestions.length} question(s). Click "Retry Wrong Questions" to practice them again.`;
+        retryWrongBtn.textContent = `Retry Wrong Questions (${wrongQuestions.length})`;
+        retryWrongBtn.style.display = "inline-block";
+      }
+
+      if (!isRetryMode && !progressSaved && typeof window.saveQuizProgress === "function") {
+        window.saveQuizProgress(QUIZ_ID, score, total);
+        progressSaved = true;
       }
     }
 
-    document.getElementById("submitBtn").addEventListener("click", gradeQuiz);
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      form.reset();
-      document.querySelectorAll(".opt").forEach(l => l.classList.remove("correct", "wrong"));
-      document.querySelectorAll(".feedback").forEach(f => { f.className = "feedback"; f.textContent = ""; });
-      document.getElementById("scoreBox").style.display = "none";
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
     });
+
+    nextBtn.addEventListener("click", () => {
+      if (answers[currentIndex] === null) return;
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    retryWrongBtn.addEventListener("click", () => {
+      const wrongQuestions = getWrongQuestions();
+      if (!wrongQuestions.length) return;
+      activeQuestions = buildSessionQuestions(wrongQuestions, {
+        shuffleQuestions: false,
+        shuffleOptions: true
+      });
+      answers = Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+      isRetryMode = true;
+      renderQuestion();
+    });
+
+    function restartFullQuiz() {
+      activeQuestions = buildSessionQuestions(QUESTIONS, {
+        shuffleQuestions: IS_COMPREHENSIVE,
+        shuffleOptions: true
+      });
+      answers = Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+      isRetryMode = false;
+      progressSaved = false;
+      renderQuestion();
+    }
+
+    document.getElementById("restartBtn").addEventListener("click", restartFullQuiz);
+    document.getElementById("reviewBtn").addEventListener("click", () => {
+      currentIndex = 0;
+      renderQuestion();
+    });
+
+    renderQuestion();
   </script>
 </body>
 </html>
