@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>22-English-U4-L4 — Writing: First-Person Narrative | HeroQuizzes</title>
+  <link rel="stylesheet" href="../../assets/quiz-theme.css" />
+  <style>
+    :root {
+      --bg: #0b1320;
+      --card: #132033;
+      --card-2: #182942;
+      --text: #eef6ff;
+      --muted: #9fb3c8;
+      --accent: #14b8a6;
+      --accent-2: #0ea5e9;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --warn: #f59e0b;
+      --border: rgba(255,255,255,0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(20,184,166,0.14), transparent 45%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, var(--card), var(--card-2));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(20,184,166,0.16);
+      color: #5eead4;
+      border: 1px solid rgba(94,234,212,0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .mode-badge {
+      display: inline-block;
+      background: rgba(245,158,11,0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(252,211,77,0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .status-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .q-title { font-weight: 700; font-size: 18px; margin-bottom: 16px; line-height: 1.5; }
+    .opts { display: grid; gap: 10px; }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .opt:hover { border-color: var(--accent); }
+    .opt.disabled { cursor: default; pointer-events: none; }
+    .opt input { accent-color: var(--accent); }
+    .opt.correct { border-color: var(--ok); background: rgba(34,197,94,0.16); }
+    .opt.wrong { border-color: var(--bad); background: rgba(239,68,68,0.16); }
+    .feedback {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      padding: 12px 14px;
+      border-radius: 12px;
+      display: none;
+    }
+    .feedback.ok { display: block; color: #4ade80; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); }
+    .feedback.bad { display: block; color: #fca5a5; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35); }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .actions-left, .actions-right { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #052024; }
+    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-warn { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(252,211,77,0.4); }
+    .summary-box {
+      background: linear-gradient(135deg, rgba(20,184,166,0.18), rgba(14,165,233,0.14));
+      border: 1px solid rgba(94,234,212,0.35);
+      border-radius: 18px;
+      padding: 24px;
+      display: none;
+    }
+    .summary-score { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+    .summary-msg { color: var(--muted); font-size: 15px; margin-bottom: 18px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">Grade 5 • English • Unit 4: My Community</div>
+      <h1>Lesson 4: Egypt's New City & Narrative Writing</h1>
+      <div class="meta">New Administrative Capital & First-Person Structure Quiz</div>
+    </div>
+
+    <div class="status-bar" id="statusBar">
+      <div class="status-top">
+        <span><span id="qCounter">Question 1 of 3</span><span id="modeBadge" class="mode-badge" style="display:none;">Retry Mistakes</span></span>
+        <span id="scoreCounter">Score: 0 / 3</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div id="questionStage"></div>
+
+    <div class="actions" id="navActions">
+      <div class="actions-left">
+        <button type="button" class="btn-secondary" id="prevBtn" style="display:none;">Previous</button>
+      </div>
+      <div class="actions-right">
+        <button type="button" class="btn-primary" id="nextBtn" disabled>Next Question</button>
+      </div>
+    </div>
+
+    <div class="summary-box" id="summaryBox">
+      <div class="summary-score" id="summaryScore"></div>
+      <div class="summary-msg" id="summaryMsg"></div>
+      <div class="actions-left">
+        <button type="button" class="btn-warn" id="retryWrongBtn" style="display:none;">Retry Wrong Questions</button>
+        <button type="button" class="btn-primary" id="reviewBtn">Review Questions</button>
+        <button type="button" class="btn-secondary" id="restartBtn">Restart Full Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/quiz-progress.js"></script>
+  <script>
+    const QUIZ_ID = "g5-22-english-u4-l4";
+    const IS_COMPREHENSIVE = false;
+    const QUESTIONS = [
+      {
+            "id": "u4l4-1",
+            "question": "Where is the New Administrative Capital located?",
+            "options": [
+                  "45 km east of Cairo",
+                  "South of Aswan",
+                  "In Sinai desert",
+                  "West of Alexandria"
+            ],
+            "answer": 0,
+            "explanation": "The text states it is 45 km east of Cairo."
+      },
+      {
+            "id": "u4l4-2",
+            "question": "How tall is the Iconic Tower?",
+            "options": [
+                  "385 meters with 80 floors",
+                  "150 meters with 30 floors",
+                  "500 meters with 100 floors",
+                  "220 meters with 50 floors"
+            ],
+            "answer": 0,
+            "explanation": "The Iconic Tower is 385 meters high and has 80 floors."
+      },
+      {
+            "id": "u4l4-3",
+            "question": "Which pronouns are used in a first-person narrative?",
+            "options": [
+                  "I, me, my",
+                  "He, him, his",
+                  "They, them, their",
+                  "It, its"
+            ],
+            "answer": 0,
+            "explanation": "First-person narratives use I, me, and my."
+      }
+];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function isTrueFalseQuestion(q) {
+      if (q.options.length !== 2) return false;
+      const norm = q.options.map((o) => String(o).trim().toLowerCase());
+      return (norm.includes("true") && norm.includes("false")) || (norm.includes("صح") && norm.includes("خطأ"));
+    }
+
+    function prepareQuestion(q, shuffleOptions = true) {
+      if (!shuffleOptions || isTrueFalseQuestion(q)) {
+        return { ...q, options: [...q.options] };
+      }
+      const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+      const shuffled = shuffleArray(indexed);
+      return {
+        ...q,
+        options: shuffled.map((item) => item.text),
+        answer: shuffled.findIndex((item) => item.isCorrect)
+      };
+    }
+
+    function buildSessionQuestions(sourceQuestions, { shuffleQuestions = false, shuffleOptions = true } = {}) {
+      const base = shuffleQuestions ? shuffleArray(sourceQuestions) : [...sourceQuestions];
+      return base.map((q) => prepareQuestion(q, shuffleOptions));
+    }
+
+    let activeQuestions = buildSessionQuestions(QUESTIONS, {
+      shuffleQuestions: IS_COMPREHENSIVE,
+      shuffleOptions: true
+    });
+    let answers = Array(activeQuestions.length).fill(null);
+    let currentIndex = 0;
+    let isRetryMode = false;
+    let progressSaved = false;
+
+    const stageEl = document.getElementById("questionStage");
+    const qCounterEl = document.getElementById("qCounter");
+    const modeBadgeEl = document.getElementById("modeBadge");
+    const scoreCounterEl = document.getElementById("scoreCounter");
+    const progressFillEl = document.getElementById("progressFill");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const navActionsEl = document.getElementById("navActions");
+    const statusBarEl = document.getElementById("statusBar");
+    const summaryBoxEl = document.getElementById("summaryBox");
+    const retryWrongBtn = document.getElementById("retryWrongBtn");
+
+    function getScore() {
+      return answers.reduce((acc, val, idx) => acc + (val === activeQuestions[idx].answer ? 1 : 0), 0);
+    }
+
+    function getAnsweredCount() {
+      return answers.filter((v) => v !== null).length;
+    }
+
+    function getWrongQuestions() {
+      return activeQuestions.filter((q, idx) => answers[idx] !== q.answer);
+    }
+
+    function updateStatus() {
+      const score = getScore();
+      const answeredCount = getAnsweredCount();
+      qCounterEl.textContent = `Question ${currentIndex + 1} of ${activeQuestions.length}`;
+      modeBadgeEl.style.display = isRetryMode ? "inline-block" : "none";
+      scoreCounterEl.textContent = `Score: ${score} / ${activeQuestions.length}`;
+      progressFillEl.style.width = `${(answeredCount / activeQuestions.length) * 100}%`;
+      prevBtn.style.display = currentIndex === 0 ? "none" : "inline-block";
+      nextBtn.disabled = answers[currentIndex] === null;
+      nextBtn.textContent = currentIndex === activeQuestions.length - 1 ? "Finish & See Result" : "Next Question";
+    }
+
+    function renderQuestion() {
+      summaryBoxEl.style.display = "none";
+      statusBarEl.style.display = "block";
+      navActionsEl.style.display = "flex";
+
+      const q = activeQuestions[currentIndex];
+      const chosen = answers[currentIndex];
+      const answered = chosen !== null;
+
+      const optsHtml = q.options.map((opt, oIdx) => {
+        let cls = "opt";
+        if (answered) {
+          cls += " disabled";
+          if (oIdx === q.answer) cls += " correct";
+          else if (oIdx === chosen) cls += " wrong";
+        }
+        const checkedAttr = chosen === oIdx ? "checked" : "";
+        return `
+          <label class="${cls}">
+            <input type="radio" name="current_q" value="${oIdx}" ${checkedAttr} ${answered ? "disabled" : ""} />
+            <span>${opt}</span>
+          </label>
+        `;
+      }).join("");
+
+      let fbHtml = `<div class="feedback" id="fbBox"></div>`;
+      if (answered) {
+        const isOk = chosen === q.answer;
+        const text = isOk
+          ? `Correct! ${q.explanation || ""}`
+          : `Model Answer: ${q.options[q.answer]}${q.explanation ? " — " + q.explanation : ""}`;
+        fbHtml = `<div class="feedback ${isOk ? "ok" : "bad"}" id="fbBox">${text}</div>`;
+      }
+
+      stageEl.innerHTML = `
+        <div class="q-card">
+          <div class="q-title">${currentIndex + 1}. ${q.question}</div>
+          <div class="opts">${optsHtml}</div>
+          ${fbHtml}
+        </div>
+      `;
+
+      if (!answered) {
+        stageEl.querySelectorAll('input[name="current_q"]').forEach((input) => {
+          input.addEventListener("change", (e) => {
+            answers[currentIndex] = Number(e.target.value);
+            renderQuestion();
+          });
+        });
+      }
+
+      updateStatus();
+    }
+
+    function showSummary() {
+      const score = getScore();
+      const total = activeQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      const wrongQuestions = getWrongQuestions();
+
+      statusBarEl.style.display = "none";
+      stageEl.innerHTML = "";
+      navActionsEl.style.display = "none";
+      summaryBoxEl.style.display = "block";
+
+      document.getElementById("summaryScore").textContent = `Final Score: ${score} / ${total} (${pct}%)`;
+      if (wrongQuestions.length === 0) {
+        document.getElementById("summaryMsg").textContent = "Excellent! You answered every question correctly.";
+        retryWrongBtn.style.display = "none";
+      } else {
+        document.getElementById("summaryMsg").textContent =
+          `You missed ${wrongQuestions.length} question(s). Click "Retry Wrong Questions" to practice them again.`;
+        retryWrongBtn.textContent = `Retry Wrong Questions (${wrongQuestions.length})`;
+        retryWrongBtn.style.display = "inline-block";
+      }
+
+      if (!isRetryMode && !progressSaved && typeof window.saveQuizProgress === "function") {
+        window.saveQuizProgress(QUIZ_ID, score, total);
+        progressSaved = true;
+      }
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (answers[currentIndex] === null) return;
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    retryWrongBtn.addEventListener("click", () => {
+      const wrongQuestions = getWrongQuestions();
+      if (!wrongQuestions.length) return;
+      activeQuestions = buildSessionQuestions(wrongQuestions, {
+        shuffleQuestions: false,
+        shuffleOptions: true
+      });
+      answers = Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+      isRetryMode = true;
+      renderQuestion();
+    });
+
+    function restartFullQuiz() {
+      activeQuestions = buildSessionQuestions(QUESTIONS, {
+        shuffleQuestions: IS_COMPREHENSIVE,
+        shuffleOptions: true
+      });
+      answers = Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+      isRetryMode = false;
+      progressSaved = false;
+      renderQuestion();
+    }
+
+    document.getElementById("restartBtn").addEventListener("click", restartFullQuiz);
+    document.getElementById("reviewBtn").addEventListener("click", () => {
+      currentIndex = 0;
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
