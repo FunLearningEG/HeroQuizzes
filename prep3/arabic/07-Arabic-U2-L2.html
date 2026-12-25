@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>اختبار الدرس الثاني: أفضل النعم + صيغ المبالغة + الهمزة — HeroQuizzes</title>
-  <link rel="stylesheet" href="../../assets/quiz-theme.css" />
-  
-  <style>
+<style>
     :root {
       --bg: #0b1220;
       --card: #111b2e;
@@ -187,6 +185,7 @@
     .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
   </style>
 
+  <link rel="stylesheet" href="../../assets/quiz-theme.css" data-hq-theme="1" />
 </head>
 <body>
   <div class="container">
@@ -213,6 +212,7 @@
   </div>
   <script>window.QUIZ_DATA = {"id": "prep3-arabic-u2-l2", "items": [{"section": "أولًا: القراءة والمفردات", "passage": "«العقل من أعظم النعم التي منحها الله للإنسان؛ فهو النور الذي يهدي صاحبه في دروب الحياة، وبإعمال العقل يزن الإنسان الفكر قبل أن يقبلها أو يرفضها».", "type": "mcq", "q": "مرادف «دروب» في السياق:", "options": ["طرق", "أنوار", "مظاهر", "متطلبات"], "ans": "طرق"}, {"section": "أولًا: القراءة والمفردات", "type": "mcq", "q": "معنى «يبدد» في قوله «يبدد ظلمات الجهل»:", "options": ["يزيل ويمحو", "يجمع ويكثف", "يؤجل ويبطئ", "يخفي ويكتم"], "ans": "يزيل ويمحو"}, {"section": "أولًا: القراءة والمفردات", "type": "mcq", "q": "بين «يقبلها» و«يرفضها» علاقة:", "options": ["تضاد", "ترادف", "تجانس", "تكامل"], "ans": "تضاد"}, {"section": "أولًا: القراءة والمفردات", "type": "essay", "q": "فسّر قول زكي نجيب محمود: «العقل ليس وعاءً نملؤه... بل منارة نضيئها».", "model": "العقل أداة وعي وبصيرة لا مخزن للحفظ الآلي؛ فبالفكر المستقل يكتشف الإنسان طريقه ويملك زمام حياته."}, {"section": "ثانيًا: القواعد النحوية (صيغ المبالغة)", "type": "mcq", "q": "صيغة المبالغة في جملة «المؤمن شكور لنعم ربه» على وزن:", "options": ["فَعُول", "فَعَّال", "مِفْعَال", "فَعِل"], "ans": "فَعُول"}, {"section": "ثانيًا: القواعد النحوية (صيغ المبالغة)", "type": "mcq", "q": "صيغة المبالغة من الفعل «هدم» في جملة «الشائعات هدامة صرح الوطن»:", "options": ["هدّامة", "هادمة", "مهدومة", "هدم"], "ans": "هدّامة"}, {"section": "ثانيًا: القواعد النحوية (صيغ المبالغة)", "type": "essay", "q": "حوّل الفعل في الجملة إلى صيغة مبالغة: «تفتح الشائعات أبوابًا للفتنة».", "model": "«الشائعات فتّاحة لأبواب الفتنة» أو «الشائعات مِفتاحٌ للفتنة» (حسب السياق)."}, {"section": "ثالثًا: القواعد الإملائية (الهمزة)", "type": "mcq", "q": "الكتابة الإملائية الصحيحة لإكمال «لا تنشر خبرًا قبل ... من صدقه»:", "options": ["التأكد", "التؤكد", "التأكيدُ", "التؤكُد"], "ans": "التأكد"}, {"section": "ثالثًا: القواعد الإملائية (الهمزة)", "type": "essay", "q": "صوّب الخطأ الإملائي في: «من سار على درب التفكير السليم اهتدا إلى الصواب».", "model": "«اهتدى» تُرسم ألفها اللينة على صورة الياء (ى) لأنها فعل غير ثلاثي لم تُسبق بياء."}]};</script>
   
+  <script src="../../assets/quiz-theme.js" data-hq-theme-js="1"></script>
   <script src="../../assets/quiz-progress.js"></script>
   <script>
     const BASE_DATA = window.QUIZ_DATA;
@@ -469,6 +469,14 @@
       }
     }
     function finishQuiz() {
+      if (window.HeroQuizProgress) {
+        const _score = typeof score !== "undefined" ? Number(score) : undefined;
+        const _total = typeof activeQuestions !== "undefined" && Array.isArray(activeQuestions)
+          ? activeQuestions.length
+          : (typeof ALL_QUESTIONS !== "undefined" && Array.isArray(ALL_QUESTIONS) ? ALL_QUESTIONS.length : undefined);
+        window.HeroQuizProgress.markCompleted({ score: _score, total: _total });
+      }
+
       current = sessionItems.length;
       renderStage();
     }

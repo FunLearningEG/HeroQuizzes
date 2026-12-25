@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>اختبار الدرس الثاني: حرفتك بين يديك + اسم الزمان + الهمزة المتطرفة — HeroQuizzes</title>
-  <link rel="stylesheet" href="../../assets/quiz-theme.css" />
-  
-  <style>
+<style>
     :root {
       --bg: #0b1220;
       --card: #111b2e;
@@ -187,6 +185,7 @@
     .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
   </style>
 
+  <link rel="stylesheet" href="../../assets/quiz-theme.css" data-hq-theme="1" />
 </head>
 <body>
   <div class="container">
@@ -213,6 +212,7 @@
   </div>
   <script>window.QUIZ_DATA = {"id": "prep3-arabic-u3-l2", "items": [{"section": "أولًا: القراءة والمفردات", "passage": "«لم تكن نهضة الأمم يومًا وليدة الصدفة، بل كانت دائمًا ثمرة سواعد بارعة في مهاراتها، وعقول مدركة قيمة العمل الفني المتقن».", "type": "mcq", "q": "مرادف «رصين» في وصف نظام التعليم الفني:", "options": ["محكم", "سريع", "مختلف", "مؤقت"], "ans": "محكم"}, {"section": "أولًا: القراءة والمفردات", "type": "mcq", "q": "مضاد «الكامن»:", "options": ["الظاهر", "الكامل", "الشامل", "الراسخ"], "ans": "الظاهر"}, {"section": "أولًا: القراءة والمفردات", "type": "mcq", "q": "علاقة «وذلك إيمانًا بدوره الحيوي» بما قبلها:", "options": ["تعليل", "نتيجة", "تفصيل", "توكيد"], "ans": "تعليل"}, {"section": "أولًا: القراءة والمفردات", "type": "essay", "q": "كيف استدل النص على أن التطبيق العملي يتفوق أحيانًا على التلقين؟", "model": "بقصة توماس إديسون الذي دعمته والدته ونما لديه حب التجربة فحصل على أكثر من ألف براءة اختراع."}, {"section": "ثانيًا: القواعد النحوية (اسم الزمان)", "type": "mcq", "q": "اسم الزمان من الفعل «استزاد» هو:", "options": ["مُسْتَزَاد", "مُسْتَزِيد", "مُتَزَوَّد", "مُسْتَزَوَّد"], "ans": "مُسْتَزَاد"}, {"section": "ثانيًا: القواعد النحوية (اسم الزمان)", "type": "mcq", "q": "فعل «منزل» في جملة «رمضان منزل الفرج بعد الضيق»:", "options": ["نزل", "أنزل", "نازل", "استنزل"], "ans": "نزل"}, {"section": "ثانيًا: القواعد النحوية (اسم الزمان)", "type": "essay", "q": "أعد صياغة الجملة محولًا الفعل إلى اسم زمان: «تتفتح المواهب في الصبا».", "model": "«الصبا مُتَفَتَّحُ المواهب»."}, {"section": "ثالثًا: القواعد الإملائية (الهمزة المتطرفة)", "type": "mcq", "q": "الكتابة الصحيحة لإكمال «للتكنولوجيا نور بارز في تحقيق ...»:", "options": ["الرخاء", "الرخاي", "الرخاؤ", "الرخائ"], "ans": "الرخاء"}, {"section": "ثالثًا: القواعد الإملائية (الهمزة المتطرفة)", "type": "essay", "q": "صوّب الخطأ الإملائي في: «المعرفة بحر لا شاطيء له».", "model": "«شاطئ»؛ لأن الهمزة متطرفة وما قبلها مكسور فتُرسم على ياء (نبرة)."}]};</script>
   
+  <script src="../../assets/quiz-theme.js" data-hq-theme-js="1"></script>
   <script src="../../assets/quiz-progress.js"></script>
   <script>
     const BASE_DATA = window.QUIZ_DATA;
@@ -469,6 +469,14 @@
       }
     }
     function finishQuiz() {
+      if (window.HeroQuizProgress) {
+        const _score = typeof score !== "undefined" ? Number(score) : undefined;
+        const _total = typeof activeQuestions !== "undefined" && Array.isArray(activeQuestions)
+          ? activeQuestions.length
+          : (typeof ALL_QUESTIONS !== "undefined" && Array.isArray(ALL_QUESTIONS) ? ALL_QUESTIONS.length : undefined);
+        window.HeroQuizProgress.markCompleted({ score: _score, total: _total });
+      }
+
       current = sessionItems.length;
       renderStage();
     }

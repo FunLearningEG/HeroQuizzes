@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الاختبار الشامل على الوحدة الثانية: نحو تفكير سليم — HeroQuizzes</title>
-  <link rel="stylesheet" href="../../assets/quiz-theme.css" />
-  
-  <style>
+<style>
     :root {
       --bg: #0b1220;
       --card: #111b2e;
@@ -187,6 +185,7 @@
     .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
   </style>
 
+  <link rel="stylesheet" href="../../assets/quiz-theme.css" data-hq-theme="1" />
 </head>
 <body>
   <div class="container">
@@ -213,6 +212,7 @@
   </div>
   <script>window.QUIZ_DATA = {"id": "prep3-arabic-u2-comp_test", "items": [{"section": "أولًا: القراءة والنصوص", "type": "mcq", "q": "مرادف «الزيف» في سياق التمييز بين الحقيقة والزيف:", "options": ["الخداع والبطلان", "الوضوح واليقين", "التردد والشك", "الوفاء والإخلاص"], "ans": "الخداع والبطلان"}, {"section": "أولًا: القراءة والنصوص", "type": "mcq", "q": "مضاد «وعيًّا»:", "options": ["جهلًا وغفلة", "حكمةً وتدبرًا", "تنظيمًا وترتيبًا", "تعاونًا وتكاملًا"], "ans": "جهلًا وغفلة"}, {"section": "أولًا: القراءة والنصوص", "type": "mcq", "q": "علاقة «حتى ينشأ جيل قادر على التمييز» بما قبلها:", "options": ["تعليل", "نتيجة", "إجمال", "تضاد"], "ans": "تعليل"}, {"section": "ثانيًا: القواعد النحوية", "type": "mcq", "q": "«العلم مطلوب في كل مكان» — «مطلوب» اسم مفعول من الفعل:", "options": ["طُلِبَ", "طَلَبَ", "أُطْلِبَ", "تُطْلِبَ"], "ans": "طُلِبَ"}, {"section": "ثانيًا: القواعد النحوية", "type": "mcq", "q": "«الإنسان العلاّم مرفوع قدره» — «العلاّم» صيغة مبالغة على وزن:", "options": ["فَعَّال", "فَعُول", "مِفْعَال", "فَعِيل"], "ans": "فَعَّال"}, {"section": "ثانيًا: القواعد النحوية", "type": "essay", "q": "حوّل الفعل إلى اسم مكان مع تغيير ما يلزم: «تنطلق الرحلة من المدرسة».", "model": "«المدرسة مُنْطَلَقُ الرحلة»."}, {"section": "ثالثًا: القواعد الإملائية", "type": "essay", "q": "صنّف الكلمات وفق موضع الهمزة مع التعليل: «أخذ - سأل - إيمان - مسألة - أمة».", "model": "«أخذ، أمة» همزة قطع في الأول؛ «إيمان» همزة قطع مكسورة في الأول؛ «سأل، مسألة» همزة متوسطة على ألف لأنها مفتوحة بعد فتح/سكون."}, {"section": "رابعًا: التعبير الكتابي", "rows": 5, "q": "اكتب تقريرًا صحفيًا (120–150 كلمة) عن دور العقل والتفكير في تقدم المجتمع وبناء الشخصية.", "model": "التزم بالعناصر الأربعة: العنوان، المقدمة، جسم التقرير (مع حقائق وشواهد)، والخاتمة (خلاصة وتوصيات)."}]};</script>
   
+  <script src="../../assets/quiz-theme.js" data-hq-theme-js="1"></script>
   <script src="../../assets/quiz-progress.js"></script>
   <script>
     const BASE_DATA = window.QUIZ_DATA;
@@ -469,6 +469,14 @@
       }
     }
     function finishQuiz() {
+      if (window.HeroQuizProgress) {
+        const _score = typeof score !== "undefined" ? Number(score) : undefined;
+        const _total = typeof activeQuestions !== "undefined" && Array.isArray(activeQuestions)
+          ? activeQuestions.length
+          : (typeof ALL_QUESTIONS !== "undefined" && Array.isArray(ALL_QUESTIONS) ? ALL_QUESTIONS.length : undefined);
+        window.HeroQuizProgress.markCompleted({ score: _score, total: _total });
+      }
+
       current = sessionItems.length;
       renderStage();
     }

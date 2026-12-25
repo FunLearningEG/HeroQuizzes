@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>اختبار الدرس الأول: نص استماع (بناء المستقبل في عصر الآلة) — HeroQuizzes</title>
-  <link rel="stylesheet" href="../../assets/quiz-theme.css" />
-  
-  <style>
+<style>
     :root {
       --bg: #0b1220;
       --card: #111b2e;
@@ -187,6 +185,7 @@
     .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
   </style>
 
+  <link rel="stylesheet" href="../../assets/quiz-theme.css" data-hq-theme="1" />
 </head>
 <body>
   <div class="container">
@@ -213,6 +212,7 @@
   </div>
   <script>window.QUIZ_DATA = {"id": "prep3-arabic-u3-l1", "items": [{"section": "أولًا: الفهم والتحليل", "type": "mcq", "q": "ما الفكرة الرئيسة لنص الاستماع «بناء المستقبل في عصر الآلة»؟", "options": ["بناء المستقبل بين الاختيار والتقليد", "الاعتماد الكلي على الآلة", "إلغاء دور الخبرة البشرية", "حصر الذكاء في الحفظ"], "ans": "بناء المستقبل بين الاختيار والتقليد"}, {"section": "أولًا: الفهم والتحليل", "type": "mcq", "q": "يتميز العقل البشري عن الذكاء الاصطناعي بـ:", "options": ["المشاعر والتجارب والوجدان", "سرعة تخزين البيانات فقط", "تكرار العمليات الآلية", "انعدام الأخطاء تمامًا"], "ans": "المشاعر والتجارب والوجدان"}, {"section": "أولًا: الفهم والتحليل", "type": "mcq", "q": "الجملة التي تُعد «رأيًا» وليست «حقيقة»:", "options": ["الاكتفاء برأي الآلة دون تفكير أفضل طريق للنجاح", "الذكاء الاصطناعي يعتمد على البيانات", "العقول والمواهب تختلف بين الناس", "للذكاء مجالات متعددة"], "ans": "الاكتفاء برأي الآلة دون تفكير أفضل طريق للنجاح"}, {"section": "أولًا: الفهم والتحليل", "type": "essay", "q": "ماذا يعني قول المتحدث: «لا يُطلب منكم أن تكونوا مجرد متلقين»؟", "model": "أن يختار الطالب مساره بوعي، ويجمع بين إمكاناته وشغفه بالتعلم، ويستخدم الذكاء الاصطناعي مساعدًا لا بديلًا عن عقله."}, {"section": "أولًا: الفهم والتحليل", "type": "essay", "q": "اذكر أثرًا واحدًا لتوظيف نصائح الآباء وأصحاب الخبرات عند اتخاذ القرار المستقبلي.", "model": "جعل الاختيار أكثر اتزانًا وواقعية، وتجنب العشوائية في تحديد المسار الدراسي أو المهني."}]};</script>
   
+  <script src="../../assets/quiz-theme.js" data-hq-theme-js="1"></script>
   <script src="../../assets/quiz-progress.js"></script>
   <script>
     const BASE_DATA = window.QUIZ_DATA;
@@ -469,6 +469,14 @@
       }
     }
     function finishQuiz() {
+      if (window.HeroQuizProgress) {
+        const _score = typeof score !== "undefined" ? Number(score) : undefined;
+        const _total = typeof activeQuestions !== "undefined" && Array.isArray(activeQuestions)
+          ? activeQuestions.length
+          : (typeof ALL_QUESTIONS !== "undefined" && Array.isArray(ALL_QUESTIONS) ? ALL_QUESTIONS.length : undefined);
+        window.HeroQuizProgress.markCompleted({ score: _score, total: _total });
+      }
+
       current = sessionItems.length;
       renderStage();
     }

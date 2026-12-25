@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الاختبار الشامل على الوحدة الأولى: قيم تحمي شبابنا — HeroQuizzes</title>
-  <link rel="stylesheet" href="../../assets/quiz-theme.css" />
-  
-  <style>
+<style>
     :root {
       --bg: #0b1220;
       --card: #111b2e;
@@ -187,6 +185,7 @@
     .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
   </style>
 
+  <link rel="stylesheet" href="../../assets/quiz-theme.css" data-hq-theme="1" />
 </head>
 <body>
   <div class="container">
@@ -213,6 +212,7 @@
   </div>
   <script>window.QUIZ_DATA = {"id": "prep3-arabic-u1-comp_test", "items": [{"section": "أولًا: القراءة والنصوص", "type": "mcq", "q": "مرادف «ساحقة» في سياق انتصارات رشوان:", "options": ["كاسحة", "مثالية", "نزيهة", "متنوعة"], "ans": "كاسحة"}, {"section": "أولًا: القراءة والنصوص", "type": "mcq", "q": "مضاد «الإيثار»:", "options": ["التخاذل", "الأنانية", "الجحود", "الغدر"], "ans": "الأنانية"}, {"section": "أولًا: القراءة والنصوص", "type": "mcq", "q": "«بلدًا كأوطان النجوم مجيدًا» تعبير يدل على:", "options": ["عزلة الوطن", "سمو الوطن وعلو شأنه", "بعد المسافة", "كثرة السكان"], "ans": "سمو الوطن وعلو شأنه"}, {"section": "أولًا: القراءة والنصوص", "type": "essay", "q": "كيف أثبت موقف محمد رشوان أن الأخلاق أسمى من الفوز المادي؟", "model": "بتجنبه استغلال إصابة منافسه، فنال تقدير العالم وجائزة الروح الرياضية ووسام الشمس المشرقة."}, {"section": "أولًا: القراءة والنصوص", "type": "essay", "q": "ما قيمة الجمع بين «ودًا» و«بغضًا» في نص الصداقة؟", "model": "طباق يبرز التناقض بين المودة الصادقة والعداوة الخفية ويؤكد أثر الخداع."}, {"section": "ثانيًا: القواعد النحوية والإملائية", "type": "mcq", "q": "تصويب «أنت مدعي إلى حفل التكريم»:", "options": ["أنت مدعوٌّ إلى حفل التكريم", "أنت مدعٍ إلى حفل التكريم", "أنت مدعيًا إلى حفل التكريم", "أنت مدعاء إلى حفل التكريم"], "ans": "أنت مدعوٌّ إلى حفل التكريم"}, {"section": "ثانيًا: القواعد النحوية والإملائية", "type": "essay", "q": "حوّل اسم المفعول إلى اسم فاعل: «ذو المروءة مصونٌ حقّه».", "model": "«ذو المروءة صائنٌ حقّه»."}, {"section": "ثانيًا: القواعد النحوية والإملائية", "type": "essay", "q": "صنّف الكلمات وفق رسم الألف اللينة مع التعليل: «هدى - دعا - كندا - مصطفى - إلى».", "model": "«دعا، كندا» بألف قائمة (أصلها واو / اسم أعجمي)؛ «هدى، مصطفى، إلى» بألف على صورة الياء (ثلاثي أصله ياء / غير ثلاثي / حرف مستثنى)."}, {"section": "ثالثًا: التعبير الكتابي", "rows": 5, "q": "اكتب نصًا إقناعيًا (170–200 كلمة) حول أهمية العلم في تقدم المجتمع ودور الشباب في النهضة.", "model": "حدّد القضية بوضوح، وادعمها بأدلة وأمثلة واقعية مع أدوات ربط وخاتمة تؤكد الفكرة."}]};</script>
   
+  <script src="../../assets/quiz-theme.js" data-hq-theme-js="1"></script>
   <script src="../../assets/quiz-progress.js"></script>
   <script>
     const BASE_DATA = window.QUIZ_DATA;
@@ -469,6 +469,14 @@
       }
     }
     function finishQuiz() {
+      if (window.HeroQuizProgress) {
+        const _score = typeof score !== "undefined" ? Number(score) : undefined;
+        const _total = typeof activeQuestions !== "undefined" && Array.isArray(activeQuestions)
+          ? activeQuestions.length
+          : (typeof ALL_QUESTIONS !== "undefined" && Array.isArray(ALL_QUESTIONS) ? ALL_QUESTIONS.length : undefined);
+        window.HeroQuizProgress.markCompleted({ score: _score, total: _total });
+      }
+
       current = sessionItems.length;
       renderStage();
     }

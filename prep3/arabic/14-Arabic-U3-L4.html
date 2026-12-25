@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>اختبار الدرس الرابع: نص شعري (اصنع بيدك مجدك) — HeroQuizzes</title>
-  <link rel="stylesheet" href="../../assets/quiz-theme.css" />
-  
-  <style>
+<style>
     :root {
       --bg: #0b1220;
       --card: #111b2e;
@@ -187,6 +185,7 @@
     .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
   </style>
 
+  <link rel="stylesheet" href="../../assets/quiz-theme.css" data-hq-theme="1" />
 </head>
 <body>
   <div class="container">
@@ -213,6 +212,7 @@
   </div>
   <script>window.QUIZ_DATA = {"id": "prep3-arabic-u3-l4", "items": [{"section": "النص الشعري والجماليات", "passage": "أرى مستقبل الأيام أولى ... بمطمح من يحاول أن يسودا<br>فما بلغ المقاصد غير ساعٍ ... يردد في غد نظرًا سديدا<br>فوجه وجه عزمك نحو آتٍ ... ولا تلفت إلى الماضين جيدا", "type": "mcq", "q": "معنى «يسودا» في البيت الأول:", "options": ["يتفوق ويتصدر", "يسعد", "يتفاخر", "يغتني"], "ans": "يتفوق ويتصدر"}, {"section": "النص الشعري والجماليات", "type": "mcq", "q": "معنى «طريف» في قوله «وأسس في بنائك كل مجد طريف»:", "options": ["جديد مستحدث", "عظيم مشهور", "أصيل موروث", "بعيد مجهول"], "ans": "جديد مستحدث"}, {"section": "النص الشعري والجماليات", "type": "mcq", "q": "بين «طريف» و«تليدًا» علاقة:", "options": ["تضاد يوضح المعنى ويؤكده", "ترادف", "تكامل", "تجانس"], "ans": "تضاد يوضح المعنى ويؤكده"}, {"section": "النص الشعري والجماليات", "type": "essay", "q": "ما الجمال في قوله: «فوجه وجه عزمك نحو آتٍ»؟", "model": "أسلوب إنشائي (أمر) غرضه النصح والإرشاد، وتصوير للعزم بإنسان يوجه صاحبه نحو المستقبل."}, {"section": "النص الشعري والجماليات", "type": "essay", "q": "من خير الناس في نظر الشاعر في ختام الأبيات؟", "model": "من جمع بين عراقة الأصل وحداثة الإنجاز، وشهدت له مكارمه وأفعاله الكريمة."}]};</script>
   
+  <script src="../../assets/quiz-theme.js" data-hq-theme-js="1"></script>
   <script src="../../assets/quiz-progress.js"></script>
   <script>
     const BASE_DATA = window.QUIZ_DATA;
@@ -469,6 +469,14 @@
       }
     }
     function finishQuiz() {
+      if (window.HeroQuizProgress) {
+        const _score = typeof score !== "undefined" ? Number(score) : undefined;
+        const _total = typeof activeQuestions !== "undefined" && Array.isArray(activeQuestions)
+          ? activeQuestions.length
+          : (typeof ALL_QUESTIONS !== "undefined" && Array.isArray(ALL_QUESTIONS) ? ALL_QUESTIONS.length : undefined);
+        window.HeroQuizProgress.markCompleted({ score: _score, total: _total });
+      }
+
       current = sessionItems.length;
       renderStage();
     }
