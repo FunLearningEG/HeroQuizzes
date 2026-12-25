@@ -2,6 +2,16 @@ name: Update Quiz Progress Hooks
 
 on:
   workflow_dispatch:
+    inputs:
+      style_mode:
+        description: "التعامل مع <style> الداخلي في ملفات الدراسات الاجتماعية"
+        required: true
+        default: "comment"
+        type: choice
+        options:
+          - comment
+          - remove
+          - keep
 
 permissions:
   contents: write
@@ -14,14 +24,17 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Run quiz hook updater
+        env:
+          STYLE_MODE: ${{ inputs.style_mode || 'comment' }}
         run: |
           python3 - <<'EOF'
           import os
-          from pathlib import Path
           import re
+          from pathlib import Path
 
           ROOT = Path(".")
-          TARGET_FOLDERS = ["grade5", "prep3"]
+          TARGET_FOLDERS = ["prep3", "grade5"]
+          STYLE_MODE = os.environ.get("STYLE_MODE", "comment").lower()
 
           THEME_CSS_ASSET = Path("assets/quiz-theme.css")
           THEME_JS_ASSET = Path("assets/quiz-theme.js")
@@ -54,9 +67,18 @@ jobs:
               re.IGNORECASE,
           )
 
+          STYLE_BLOCK_PATTERN = re.compile(
+              r"<style\b[^>]*>.*?</style\s*>",
+              flags=re.IGNORECASE | re.DOTALL,
+          )
+
           def rel_asset(html_file: Path, asset_path: Path) -> str:
               rel = os.path.relpath(ROOT / asset_path, start=html_file.parent)
               return Path(rel).as_posix()
+
+          def is_social_quiz(html_file: Path) -> bool:
+              posix = html_file.as_posix().lower()
+              return "/social/" in posix or "الدراسات الاجتماعية" in html_file.as_posix()
 
           updated = []
           for folder in TARGET_FOLDERS:
@@ -77,6 +99,19 @@ jobs:
                   theme_link = f'  <link rel="stylesheet" href="{theme_css_href}" data-hq-theme="1" />'
                   theme_js_script = f'  <script src="{theme_js_src}" data-hq-theme-js="1"></script>'
                   progress_script = f'  <script src="{progress_src}" data-hq-progress="1"></script>'
+
+                  # 0) تعطيل أو إزالة <style> القديم في ملفات الدراسات الاجتماعية فقط
+                  if is_social_quiz(html_file) and STYLE_MODE != "keep":
+                      if STYLE_MODE == "remove":
+                          text = STYLE_BLOCK_PATTERN.sub("", text)
+                      else:
+                          def _comment_style(match: re.Match) -> str:
+                              block = match.group(0)
+                              if "data-hq-keep-style" in block:
+                                  return block
+                              safe_block = block.replace("--", "—")
+                              return f"<!-- old-style-disabled: {safe_block} -->"
+                          text = STYLE_BLOCK_PATTERN.sub(_comment_style, text)
 
                   # 1) توحيد مسارات الصوت (correct.mp3 / wrong.mp3)
                   def _replace_sound(match: re.Match) -> str:
@@ -169,7 +204,7 @@ jobs:
                       html_file.write_text(text, encoding="utf-8")
                       updated.append(str(html_file))
 
-          print(f"Updated {len(updated)} files:")
+          print(f"Updated {len(updated)} files (style_mode={STYLE_MODE}):")
           for f in updated:
               print(" -", f)
           EOF
@@ -182,6 +217,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "fix: unify quiz audio paths, inject quiz-theme.js, and keep progress hooks"
+            git commit -m "fix: sync theme assets, hooks, and social styles for prep3 and grade5"
             git push
           fi
