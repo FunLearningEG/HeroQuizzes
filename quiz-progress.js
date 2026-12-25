@@ -2,8 +2,18 @@
 // يتولى تسجيل إتمام الدرس وحفظ الدرجة وآخر درس مفتوح للطالب النشط
 
 (function () {
+  if (window.__hqProgressLoaded) return;
+  window.__hqProgressLoaded = true;
+
   const STORAGE_PROFILES_KEY = "heroquizzes_profiles_v1";
   const STORAGE_ACTIVE_KEY = "heroquizzes_active_student_v1";
+
+  function inferStageFromPath() {
+    const p = (window.location.pathname || "").toLowerCase();
+    if (p.includes("prep3")) return "prep3";
+    if (p.includes("grade5")) return "grade5";
+    return "primary";
+  }
 
   function loadProfiles() {
     try {
@@ -13,7 +23,7 @@
       }
     } catch (_) {}
     return {
-      "طالب افتراضي": { done: [], last: null, stage: "primary", scores: {} }
+      "طالب افتراضي": { done: [], last: null, stage: inferStageFromPath(), scores: {} }
     };
   }
 
@@ -33,7 +43,7 @@
     const chosen = fromQuery || fromStorage || Object.keys(profiles)[0] || "طالب افتراضي";
 
     if (!profiles[chosen]) {
-      profiles[chosen] = { done: [], last: null, stage: "primary", scores: {} };
+      profiles[chosen] = { done: [], last: null, stage: inferStageFromPath(), scores: {} };
     }
     if (!Array.isArray(profiles[chosen].done)) {
       profiles[chosen].done = [];
@@ -44,10 +54,14 @@
     return chosen;
   }
 
+  function normalizePath(p) {
+    return decodeURIComponent(p || "").replace(/\\/g, "/").replace(/\/+$/, "");
+  }
+
   function resolveLessonMeta(explicitId) {
     const params = new URLSearchParams(window.location.search);
     const queryId = (explicitId || params.get("lessonId") || "").trim();
-    const currentPath = decodeURIComponent(window.location.pathname || "").replace(/\\/g, "/");
+    const currentPath = normalizePath(window.location.pathname);
 
     let matched = null;
     if (Array.isArray(window.LESSONS)) {
@@ -56,8 +70,11 @@
       }
       if (!matched && currentPath) {
         matched =
-          window.LESSONS.find((item) => item.path && currentPath.endsWith("/" + item.path.replace(/^\/+/, ""))) ||
-          null;
+          window.LESSONS.find((item) => {
+            if (!item.path) return false;
+            const cleanItem = normalizePath(item.path).replace(/^\/+/, "");
+            return currentPath.endsWith("/" + cleanItem) || currentPath === "/" + cleanItem;
+          }) || null;
       }
     }
 
@@ -92,10 +109,17 @@
 
     if (typeof options.score === "number" && !Number.isNaN(options.score)) {
       const total = typeof options.total === "number" && !Number.isNaN(options.total) ? options.total : undefined;
+      const percent = total && total > 0 ? Math.round((options.score / total) * 100) : undefined;
+      const prev = profile.scores[meta.id];
+      const prevBest = prev && typeof prev.bestScore === "number" ? prev.bestScore : -Infinity;
+      const bestScore = Math.max(prevBest, options.score);
+
       profile.scores[meta.id] = {
         score: options.score,
+        bestScore,
         total,
-        percent: total && total > 0 ? Math.round((options.score / total) * 100) : undefined,
+        percent,
+        attempts: ((prev && prev.attempts) || 0) + 1,
         updatedAt: new Date().toISOString()
       };
     }
@@ -110,14 +134,23 @@
     const profile = profiles[studentName];
     const meta = resolveLessonMeta();
 
-    profile.last = {
+    const nextLast = {
       id: meta.id,
       title: meta.title,
       subjectLabel: meta.subjectLabel,
       path: meta.path
     };
 
-    saveProfiles(profiles, studentName);
+    const sameLast =
+      profile.last &&
+      profile.last.id === nextLast.id &&
+      profile.last.path === nextLast.path &&
+      profile.last.title === nextLast.title;
+
+    if (!sameLast) {
+      profile.last = nextLast;
+      saveProfiles(profiles, studentName);
+    }
   }
 
   window.addEventListener("DOMContentLoaded", recordOpened);
