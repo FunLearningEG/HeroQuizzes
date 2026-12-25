@@ -54,7 +54,8 @@ body {
 /* Container */
 .quiz-container,
 .container,
-.quiz-wrapper {
+.quiz-wrapper,
+main {
   max-width: 960px;
   margin: 28px auto;
   padding: 0 16px 48px;
@@ -73,7 +74,9 @@ body {
 
 .unit-badge,
 .meta-pill,
-.quiz-badge {
+.quiz-badge,
+.badge,
+.tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -139,7 +142,9 @@ h1 {
 
 /* Question Card */
 .question-card,
-.quiz-card {
+.quiz-card,
+.card,
+#quiz-card {
   background: linear-gradient(180deg, var(--bg-card-elevated) 0%, var(--bg-card) 100%);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
@@ -148,7 +153,8 @@ h1 {
 }
 
 .question-section,
-.question-type-tag {
+.question-type-tag,
+.question-type {
   color: var(--accent-text);
   font-size: 0.9rem;
   font-weight: 700;
@@ -157,7 +163,8 @@ h1 {
 }
 
 .question-text,
-.question-title {
+.question-title,
+#question-text {
   font-size: clamp(1.08rem, 1.8vw, 1.3rem);
   font-weight: 700;
   color: var(--text-primary);
@@ -165,18 +172,38 @@ h1 {
   line-height: 1.65;
 }
 
-/* Options Grid (Arabic style: clean border + subtle indicator) */
+/* Options List: vertical single-column by default so Arabic choices never crunch */
 .options-list,
-.options-grid {
+.options-grid,
+.options,
+.choices,
+.answers,
+#options,
+[class*="options-"],
+[class*="choices-"] {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
+  margin: 14px 0 20px;
+  width: 100%;
+}
+
+/* Optional 2-column mode only when explicitly requested */
+.options-grid.two-col,
+.options-list.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .option-btn,
 .option-item,
-.choice-btn {
+.choice-btn,
+.options-list > *,
+.options-grid > *,
+.options > *,
+.choices > *,
+#options > * {
   width: 100%;
+  max-width: 100%;
   text-align: right;
   display: flex;
   align-items: center;
@@ -189,18 +216,25 @@ h1 {
   font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 600;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
 }
 
 .option-btn:hover:not(:disabled),
-.option-item:hover:not(.disabled) {
+.option-item:hover:not(.disabled),
+.choice-btn:hover:not(:disabled),
+.options-list > :hover:not(:disabled),
+.options-grid > :hover:not(:disabled) {
   background: var(--bg-option-hover);
   border-color: var(--border-strong);
 }
 
 .option-btn::before,
-.option-item::before {
+.option-item::before,
+.choice-btn::before {
   content: "";
   width: 14px;
   height: 14px;
@@ -211,9 +245,20 @@ h1 {
   transition: all 0.2s ease;
 }
 
+.option-btn.selected,
+.option-item.selected,
+.choice-btn.selected,
+.option-btn.active,
+.option-item.active,
+[aria-checked="true"] {
+  border-color: var(--accent-hover);
+  background: var(--accent-soft);
+}
+
 /* States */
 .option-btn.correct,
 .option-item.correct,
+.choice-btn.correct,
 .is-correct {
   background: var(--correct-bg) !important;
   border-color: var(--correct-border) !important;
@@ -221,7 +266,8 @@ h1 {
 }
 
 .option-btn.correct::before,
-.option-item.correct::before {
+.option-item.correct::before,
+.choice-btn.correct::before {
   border-color: var(--correct-border);
   background: var(--correct-border);
 }
@@ -230,6 +276,7 @@ h1 {
 .option-btn.incorrect,
 .option-item.wrong,
 .option-item.incorrect,
+.choice-btn.wrong,
 .is-wrong {
   background: var(--wrong-bg) !important;
   border-color: var(--wrong-border) !important;
@@ -239,7 +286,8 @@ h1 {
 .option-btn.wrong::before,
 .option-btn.incorrect::before,
 .option-item.wrong::before,
-.option-item.incorrect::before {
+.option-item.incorrect::before,
+.choice-btn.wrong::before {
   border-color: var(--wrong-border);
   background: var(--wrong-border);
 }
@@ -247,8 +295,13 @@ h1 {
 /* Feedback Line */
 .feedback,
 .feedback-msg,
-.explanation {
+.explanation,
+#feedback {
   margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-option);
+  border: 1px solid var(--border-subtle);
+  background: rgba(11, 22, 26, 0.55);
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-secondary);
@@ -257,20 +310,24 @@ h1 {
 .feedback.wrong,
 .feedback-msg.wrong {
   color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.45);
 }
 
 .feedback.correct,
 .feedback-msg.correct {
   color: var(--accent-text);
+  border-color: rgba(34, 197, 155, 0.45);
 }
 
 /* Actions / Navigation */
 .quiz-actions,
 .nav-buttons,
-.controls-row {
+.controls-row,
+.controls {
   display: flex;
   justify-content: flex-end;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 22px;
 }
@@ -278,6 +335,7 @@ h1 {
 .btn,
 .btn-next,
 .next-btn,
+#next-btn,
 button.primary {
   appearance: none;
   border: none;
@@ -294,14 +352,16 @@ button.primary {
 
 .btn:hover:not(:disabled),
 .btn-next:hover:not(:disabled),
-.next-btn:hover:not(:disabled) {
+.next-btn:hover:not(:disabled),
+#next-btn:hover:not(:disabled) {
   filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
 .btn:disabled,
 .btn-next:disabled,
-.next-btn:disabled {
+.next-btn:disabled,
+#next-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -310,4 +370,25 @@ button.primary {
   background: transparent;
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 640px) {
+  .options-grid.two-col,
+  .options-list.two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quiz-actions,
+  .nav-buttons,
+  .controls-row,
+  .controls {
+    justify-content: stretch;
+  }
+
+  .btn,
+  .btn-next,
+  .next-btn,
+  #next-btn {
+    width: 100%;
+  }
 }
