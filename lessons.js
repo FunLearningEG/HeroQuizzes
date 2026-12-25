@@ -802,266 +802,6 @@ const LESSONS = [
     path: "grade5/social/15-First-Term-General-Review.html"
   },
   {
-    id: "prep3-science-u1-l1",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "science",
-    subjectLabel: "Science",
-    unit: "Unit 1: Chemical Reactions",
-    title: "Lesson 1: Types of Chemical Reactions",
-    path: "prep3/science/01-Science-U1-L1.html"
-  },
-  {
-    id: "prep3-science-u1-l2",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "science",
-    subjectLabel: "Science",
-    unit: "Unit 1: Chemical Reactions",
-    title: "Lesson 2: Combustion Reactions & Pollution",
-    path: "prep3/science/02-Science-U1-L2.html"
-  },
-  {
-    id: "prep3-science-u1-l3",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "science",
-    subjectLabel: "Science",
-    unit: "Unit 1: Chemical Reactions",
-    title: "Lesson 3: Smoking and Its Hazards",
-    path: "prep3/science/03-Science-U1-L3.html"
-  },
-  {
-    id: "prep3-science-u1-exam",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "science",
-    subjectLabel: "Science",
-    unit: "Unit 1: Chemical Reactions",
-    title: "Unit 1 Comprehensive Exam",
-    path: "prep3/science/04-Science-U1-comp_test.html"
-  },
-  {
-    id: "prep3-science-u2-l1",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "science",
-    subjectLabel: "Science",
-    unit: "Unit 2: Electricity and Magnetism",
-    title: "Lesson 1: Electric Current",
-    path: "prep3/science/05-Science-U2-L1.html"
-  },
-  {
-    id: "prep3-science-u2-l2",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "science",
-    subjectLabel: "Science",
-    unit: "Unit 2: Electricity and Magnetism",
-    title: "Lesson 2: Electric Circuits",
-    path: "prep3/science/06-Science-U2-L2.html"
-  },
-  {
-    id: "prep3-science-u2-l3",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "science",
-    subjectLabel: "Science",
-    unit: "Unit 2: Electricity and Magnetism",
-    title: "Lesson 3: Electric and Magnetic Forces",
-    path: "prep3/science/07-Science-U2-L3.html"
-  },
-  {
-    id: "prep3-science-u2-exam",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "science",
-    subjectLabel: "Science",
-    unit: "Unit 2: Electricity and Magnetism",
-    title: "Unit 2 Comprehensive Exam",
-    path: "prep3/science/08-Science-U2-comp_test.html"
-  },
-  {
-    id: "prep3-science-u3-l1",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "science",
-    subjectLabel: "Science",
-    unit: "Unit 3: Variation of Traits in Living Organisms",
-    title: "Lesson 1: Heredity and Variation of Traits",
-    path: "prep3/science/09-Science-U3-L1.html"
-  },
-  {
-    id: "prep3-science-u3-l2",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "science",
-    subjectLabel: "Science",
-    unit: "Unit 3: Variation of Traits in Living Organisms",
-    title: "Lesson 2: Natural Selection and Artificial Selection",
-    path: "prep3/science/10-Science-U3-L2.html"
-  },
-  {
-    id: "prep3-science-u3-exam",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "science",
-    subjectLabel: "Science",
-    unit: "Unit 3: Variation of Traits in Living Organisms",
-    title: "Unit 3 Comprehensive Exam",
-    path: "prep3/science/11-Science-U3-comp_test.html"
-  },
-  {
-    id: "prep3-arabic-u1-l1",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الأولى: قيم تحمي شبابنا",
-    title: "الدرس الأول: آداب التعامل مع الوالدين (نص استماع)",
-    path: "prep3/arabic/01-Arabic-U1-L1.html"
-  },
-  {
-    id: "prep3-arabic-u1-l2",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الأولى: قيم تحمي شبابنا",
-    title: "الدرس الثاني: أغلى من الذهب + اسم الفاعل",
-    path: "prep3/arabic/02-Arabic-U1-L2.html"
-  },
-  {
-    id: "prep3-arabic-u1-l3",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الأولى: قيم تحمي شبابنا",
-    title: "الدرس الثالث: الصداقة + اسم المفعول",
-    path: "prep3/arabic/03-Arabic-U1-L3.html"
-  },
-  {
-    id: "prep3-arabic-u1-l4",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الأولى: قيم تحمي شبابنا",
-    title: "الدرس الرابع: تحية للشباب (نص شعري)",
-    path: "prep3/arabic/04-Arabic-U1-L4.html"
-  },
-  {
-    id: "prep3-arabic-u1-exam",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الأولى: قيم تحمي شبابنا",
-    title: "اختبار شامل على الوحدة الأولى",
-    path: "prep3/arabic/05-Arabic-U1-comp_test.html"
-  },
-  {
-    id: "prep3-arabic-u2-l1",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثانية: نحو تفكير سليم",
-    title: "الدرس الأول - الوحدة الثانية",
-    path: "prep3/arabic/06-Arabic-U2-L1.html"
-  },
-  {
-    id: "prep3-arabic-u2-l2",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثانية: نحو تفكير سليم",
-    title: "الدرس الثاني - الوحدة الثانية",
-    path: "prep3/arabic/07-Arabic-U2-L2.html"
-  },
-  {
-    id: "prep3-arabic-u2-l3",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثانية: نحو تفكير سليم",
-    title: "الدرس الثالث - الوحدة الثانية",
-    path: "prep3/arabic/08-Arabic-U2-L3.html"
-  },
-  {
-    id: "prep3-arabic-u2-l4",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثانية: نحو تفكير سليم",
-    title: "الدرس الرابع - الوحدة الثانية",
-    path: "prep3/arabic/09-Arabic-U2-L4.html"
-  },
-  {
-    id: "prep3-arabic-u2-exam",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثانية: نحو تفكير سليم",
-    title: "اختبار شامل على الوحدة الثانية",
-    path: "prep3/arabic/10-Arabic-U2-comp_test.html"
-  },
-  {
-    id: "prep3-arabic-u3-l1",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة: أنا والمستقبل",
-    title: "الدرس الأول: بناء المستقبل في عصر الآلة",
-    path: "prep3/arabic/11-Arabic-U3-L1.html"
-  },
-  {
-    id: "prep3-arabic-u3-l2",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة: أنا والمستقبل",
-    title: "الدرس الثاني: حرفتك بين يديك",
-    path: "prep3/arabic/12-Arabic-U3-L2.html"
-  },
-  {
-    id: "prep3-arabic-u3-l3",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة: أنا والمستقبل",
-    title: "الدرس الثالث: مستقبل مصر في الزراعة",
-    path: "prep3/arabic/13-Arabic-U3-L3.html"
-  },
-  {
-    id: "prep3-arabic-u3-l4",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة: أنا والمستقبل",
-    title: "الدرس الرابع: اصنع بيدك مجدك",
-    path: "prep3/arabic/14-Arabic-U3-L4.html"
-  },
-  {
-    id: "prep3-arabic-u3-exam",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة: أنا والمستقبل",
-    title: "اختبار شامل على الوحدة الثالثة",
-    path: "prep3/arabic/15-Arabic-U3-comp_test.html"
-  },
-  {
     id: "g5-01-islamic-u1-l1-test",
     stage: "grade5",
     stageLabel: "الصف الخامس الابتدائي",
@@ -1620,6 +1360,266 @@ const LESSONS = [
     unit: "Unit 6 & Review 2",
     title: "Unit 6 & Review 2 Comprehensive Exam",
     path: "grade5/english/34-English-U6-comp_test.html"
+  },
+  {
+    id: "prep3-science-u1-l1",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 1: Chemical Reactions",
+    title: "Lesson 1: Types of Chemical Reactions",
+    path: "prep3/science/01-Science-U1-L1.html"
+  },
+  {
+    id: "prep3-science-u1-l2",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 1: Chemical Reactions",
+    title: "Lesson 2: Combustion Reactions & Pollution",
+    path: "prep3/science/02-Science-U1-L2.html"
+  },
+  {
+    id: "prep3-science-u1-l3",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 1: Chemical Reactions",
+    title: "Lesson 3: Smoking and Its Hazards",
+    path: "prep3/science/03-Science-U1-L3.html"
+  },
+  {
+    id: "prep3-science-u1-exam",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 1: Chemical Reactions",
+    title: "Unit 1 Comprehensive Exam",
+    path: "prep3/science/04-Science-U1-comp_test.html"
+  },
+  {
+    id: "prep3-science-u2-l1",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 2: Electricity and Magnetism",
+    title: "Lesson 1: Electric Current",
+    path: "prep3/science/05-Science-U2-L1.html"
+  },
+  {
+    id: "prep3-science-u2-l2",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 2: Electricity and Magnetism",
+    title: "Lesson 2: Electric Circuits",
+    path: "prep3/science/06-Science-U2-L2.html"
+  },
+  {
+    id: "prep3-science-u2-l3",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 2: Electricity and Magnetism",
+    title: "Lesson 3: Electric and Magnetic Forces",
+    path: "prep3/science/07-Science-U2-L3.html"
+  },
+  {
+    id: "prep3-science-u2-exam",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 2: Electricity and Magnetism",
+    title: "Unit 2 Comprehensive Exam",
+    path: "prep3/science/08-Science-U2-comp_test.html"
+  },
+  {
+    id: "prep3-science-u3-l1",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 3: Variation of Traits in Living Organisms",
+    title: "Lesson 1: Heredity and Variation of Traits",
+    path: "prep3/science/09-Science-U3-L1.html"
+  },
+  {
+    id: "prep3-science-u3-l2",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 3: Variation of Traits in Living Organisms",
+    title: "Lesson 2: Natural Selection and Artificial Selection",
+    path: "prep3/science/10-Science-U3-L2.html"
+  },
+  {
+    id: "prep3-science-u3-exam",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "science",
+    subjectLabel: "Science",
+    unit: "Unit 3: Variation of Traits in Living Organisms",
+    title: "Unit 3 Comprehensive Exam",
+    path: "prep3/science/11-Science-U3-comp_test.html"
+  },
+  {
+    id: "prep3-arabic-u1-l1",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
+    title: "الدرس الأول: آداب التعامل مع الوالدين (نص استماع)",
+    path: "prep3/arabic/01-Arabic-U1-L1.html"
+  },
+  {
+    id: "prep3-arabic-u1-l2",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
+    title: "الدرس الثاني: أغلى من الذهب + اسم الفاعل",
+    path: "prep3/arabic/02-Arabic-U1-L2.html"
+  },
+  {
+    id: "prep3-arabic-u1-l3",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
+    title: "الدرس الثالث: الصداقة + اسم المفعول",
+    path: "prep3/arabic/03-Arabic-U1-L3.html"
+  },
+  {
+    id: "prep3-arabic-u1-l4",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
+    title: "الدرس الرابع: تحية للشباب (نص شعري)",
+    path: "prep3/arabic/04-Arabic-U1-L4.html"
+  },
+  {
+    id: "prep3-arabic-u1-exam",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الأولى: قيم تحمي شبابنا",
+    title: "اختبار شامل على الوحدة الأولى",
+    path: "prep3/arabic/05-Arabic-U1-comp_test.html"
+  },
+  {
+    id: "prep3-arabic-u2-l1",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الثانية: نحو تفكير سليم",
+    title: "الدرس الأول - الوحدة الثانية",
+    path: "prep3/arabic/06-Arabic-U2-L1.html"
+  },
+  {
+    id: "prep3-arabic-u2-l2",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الثانية: نحو تفكير سليم",
+    title: "الدرس الثاني - الوحدة الثانية",
+    path: "prep3/arabic/07-Arabic-U2-L2.html"
+  },
+  {
+    id: "prep3-arabic-u2-l3",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الثانية: نحو تفكير سليم",
+    title: "الدرس الثالث - الوحدة الثانية",
+    path: "prep3/arabic/08-Arabic-U2-L3.html"
+  },
+  {
+    id: "prep3-arabic-u2-l4",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الثانية: نحو تفكير سليم",
+    title: "الدرس الرابع - الوحدة الثانية",
+    path: "prep3/arabic/09-Arabic-U2-L4.html"
+  },
+  {
+    id: "prep3-arabic-u2-exam",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الثانية: نحو تفكير سليم",
+    title: "اختبار شامل على الوحدة الثانية",
+    path: "prep3/arabic/10-Arabic-U2-comp_test.html"
+  },
+  {
+    id: "prep3-arabic-u3-l1",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الثالثة: أنا والمستقبل",
+    title: "الدرس الأول: بناء المستقبل في عصر الآلة",
+    path: "prep3/arabic/11-Arabic-U3-L1.html"
+  },
+  {
+    id: "prep3-arabic-u3-l2",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الثالثة: أنا والمستقبل",
+    title: "الدرس الثاني: حرفتك بين يديك",
+    path: "prep3/arabic/12-Arabic-U3-L2.html"
+  },
+  {
+    id: "prep3-arabic-u3-l3",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الثالثة: أنا والمستقبل",
+    title: "الدرس الثالث: مستقبل مصر في الزراعة",
+    path: "prep3/arabic/13-Arabic-U3-L3.html"
+  },
+  {
+    id: "prep3-arabic-u3-l4",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الثالثة: أنا والمستقبل",
+    title: "الدرس الرابع: اصنع بيدك مجدك",
+    path: "prep3/arabic/14-Arabic-U3-L4.html"
+  },
+  {
+    id: "prep3-arabic-u3-exam",
+    stage: "prep3",
+    stageLabel: "الصف الثالث الإعدادي",
+    subject: "arabic",
+    subjectLabel: "اللغة العربية",
+    unit: "الوحدة الثالثة: أنا والمستقبل",
+    title: "اختبار شامل على الوحدة الثالثة",
+    path: "prep3/arabic/15-Arabic-U3-comp_test.html"
   },
   {
     id: "prep3-english-u1-l1",
