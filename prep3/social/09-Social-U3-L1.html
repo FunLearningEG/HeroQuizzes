@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار الدرس الأول: نظم الغابات والحشائش في قارات العالم الجديد</title>
+  <style>
+    :root {
+      --bg: #0b1320;
+      --card: #121d30;
+      --card-2: #17253d;
+      --text: #eef4fb;
+      --muted: #9fb2c8;
+      --accent: #14b8a6;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: rgba(255,255,255,0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #13233b 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .subtitle { color: var(--accent); font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    h1 { margin: 0 0 14px; font-size: 1.35rem; line-height: 1.5; }
+    .progress-wrap { background: rgba(255,255,255,0.08); border-radius: 999px; height: 10px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #38bdf8); transition: width 0.35s ease; }
+    .meta { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
+    .quiz-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+    .badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+    .question { font-size: 1.12rem; line-height: 1.7; margin-bottom: 16px; font-weight: 600; }
+    .options { display: grid; gap: 10px; }
+    .option {
+      width: 100%;
+      text-align: right;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .option:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+    .option.correct { background: rgba(34, 197, 94, 0.18); border-color: var(--ok); color: #bbf7d0; }
+    .option.wrong { background: rgba(239, 68, 68, 0.18); border-color: var(--bad); color: #fecaca; }
+    .option:disabled { cursor: default; }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      display: none;
+    }
+    .actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; }
+    .btn {
+      background: var(--accent);
+      color: #062020;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .result-box { text-align: center; padding: 12px 4px; }
+    .score { font-size: 2.2rem; font-weight: 800; color: #5eead4; margin: 8px 0; }
+    .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="subtitle">الدراسات الاجتماعية — الصف الثالث الإعدادي — الوحدة الثالثة</div>
+      <h1>اختبار الدرس الأول: نظم الغابات والحشائش في قارات العالم الجديد</h1>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="meta">
+        <span id="qCounter">السؤال 1</span>
+        <span id="answeredCounter">تمت الإجابة: 0</span>
+      </div>
+    </div>
+    <div class="quiz-card" id="quizCard"></div>
+  </div>
+
+  <script>
+    const ORIGINAL_QUESTIONS = [
+  {
+    "q": "تُعد غابات الأمازون أكبر غابة مطيرة في العالم، وتُعرف بـ «رئة العالم» لأنها:",
+    "options": [
+      "تُسهم في إنتاج الأكسجين وامتصاص ثاني أكسيد الكربون",
+      "تقع بالكامل في قارة أستراليا",
+      "تخلو من الأشجار الضخمة والمتشابكة",
+      "تنتمي إلى نظام الغابات الصنوبرية"
+    ],
+    "answer": "تُسهم في إنتاج الأكسجين وامتصاص ثاني أكسيد الكربون",
+    "explain": "تضم أمريكا الجنوبية نحو نصف مساحة الغابات المدارية المطيرة في العالم، وتعد الأمازون الموطن الأصلي لأشجار المطاط."
+  },
+  {
+    "q": "تتميز أشجار الغابات المدارية المطيرة في قارة أمريكا الشمالية مقارنة بغابات الأمازون بأنها:",
+    "options": [
+      "أقل كثافة وضخامة وتشابكًا",
+      "أكثر كثافة وتغطي نصف غابات العالم",
+      "تنمو في المناطق القطبية فقط",
+      "تتساقط أوراقها في الشتاء الجاف"
+    ],
+    "answer": "أقل كثافة وضخامة وتشابكًا",
+    "explain": "ينتشر النظام المداري المطير في أمريكا الشمالية في أقصى جنوبها ومعظم جزر البحر الكاريبي وهو أقل كثافة من الأمازون."
+  },
+  {
+    "q": "يوجد نظام غابات البحر المتوسط في قارة أمريكا الشمالية في:",
+    "options": [
+      "غرب ولاية كاليفورنيا",
+      "شمال كندا وألاسكا",
+      "جزر البحر الكاريبي",
+      "حوض نهر الأمازون"
+    ],
+    "answer": "غرب ولاية كاليفورنيا",
+    "explain": "يمتد نظام غابات البحر المتوسط في أمريكا الشمالية غرب كاليفورنيا، وفي أمريكا الجنوبية وسط شيلي، وفي أستراليا جنوبًا وجنوب غرب."
+  },
+  {
+    "q": "يتميز نظام الغابات الموسمية في العروض المدارية بـ:",
+    "options": [
+      "أمطار صيفية غزيرة وفصل جفاف من 4 إلى 6 أشهر",
+      "أمطار شتوية دائمة طوال العام",
+      "تجمد دائم يمنع نمو الأشجار",
+      "انعدام الحرائق خلال الجفاف"
+    ],
+    "answer": "أمطار صيفية غزيرة وفصل جفاف من 4 إلى 6 أشهر",
+    "explain": "تتعرض بعض أشجار الغابات الموسمية للحرائق خلال موسم الجفاف، وتظهر في شرق البرازيل وشمال أستراليا ونيو غينيا."
+  },
+  {
+    "q": "تستحوذ قارة أمريكا الشمالية على نحو 25% من إجمالي مساحة الغابات النفضية في نطاق يمتد شرقًا في:",
+    "options": [
+      "الولايات المتحدة وكندا",
+      "البرازيل والأرجنتين",
+      "جزيرة نيو غينيا",
+      "جرينلاند"
+    ],
+    "answer": "الولايات المتحدة وكندا",
+    "explain": "تقلصت مساحة الغابات النفضية بسبب الزراعة والرعي، وتظهر في أمريكا الجنوبية جنوب شيلي وفي أستراليا جنوب شرق."
+  },
+  {
+    "q": "يكاد يختفي نظام الغابات الصنوبرية (المخروطية) من قارة أستراليا، بينما يمتد في أمريكا الجنوبية فوق منحدرات:",
+    "options": [
+      "جبال الإنديز",
+      "جبال روكي",
+      "الحاجز المرجاني العظيم",
+      "هضبة البرازيل"
+    ],
+    "answer": "جبال الإنديز",
+    "explain": "تُعد الغابات الصنوبرية مصدرًا مهمًا للأخشاب المستخدمة في البناء والصناعات الخشبية، وتواجه نحو ثلث أشجارها خطر التدهور."
+  },
+  {
+    "q": "من أشهر حيوانات نظام السافانا في الأمريكتين وفي أستراليا على الترتيب:",
+    "options": [
+      "النمر الأمريكي وتمساح المياه المالحة",
+      "ثور المسك ونسر الإنديز",
+      "السلحفاة الصحراوية والبطريق",
+      "السلمون والسمك الأبيض"
+    ],
+    "answer": "النمر الأمريكي وتمساح المياه المالحة",
+    "explain": "تمثل السافانا منطقة انتقالية بين الغابات المدارية المطيرة والصحاري الحارة وتشغل مساحات واسعة في شمال أستراليا."
+  },
+  {
+    "q": "تتميز حشائش البراري مقارنة بحشائش الإستبس بأنها:",
+    "options": [
+      "أكثر كثافة وطولًا مع انتشار الأشجار",
+      "أقصر وأكثر جفافًا وتخلو من الأشجار",
+      "تنمو في المناطق الجليدية فقط",
+      "تقتصر على قارة أستراليا"
+    ],
+    "answer": "أكثر كثافة وطولًا مع انتشار الأشجار",
+    "explain": "يظهر النوعان (البراري والإستبس) في أمريكا الشمالية في نطاقين طوليين متجاورين بالسهول الوسطى."
+  },
+  {
+    "q": "يُعد مثالًا واضحًا على التدخل البشري الواسع في نظام الحشائش المعتدلة منطقة البمباس في دولتي:",
+    "options": [
+      "الأرجنتين وأوروجواي",
+      "كندا والولايات المتحدة",
+      "بيرو وبوليفيا",
+      "نيوزيلندا وتسمانيا"
+    ],
+    "answer": "الأرجنتين وأوروجواي",
+    "explain": "استُبدلت بالحشائش الطبيعية مراعٍ للماشية وزراعة الحبوب، بينما ظل أثر الإنسان محدودًا في التندرا لقسوة المناخ."
+  }
+];
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let roundQuestions = [];
+    let currentIndex = 0;
+    let selections = {};
+    let wrongPool = [];
+    let isRetryRound = false;
+
+    function buildRound(sourceQuestions, retryMode = false) {
+      isRetryRound = retryMode;
+      roundQuestions = shuffle(sourceQuestions).map((item, idx) => ({
+        ...item,
+        uid: item.uid || (idx + 1),
+        shuffledOptions: shuffle(item.options)
+      }));
+      currentIndex = 0;
+      selections = {};
+      wrongPool = [];
+      updateProgress();
+      renderQuestion();
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(selections).length;
+      const pct = answeredCount === 0 ? 0 : Math.round((answeredCount / roundQuestions.length) * 100);
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("answeredCounter").textContent = "تمت الإجابة: " + answeredCount + " / " + roundQuestions.length;
+    }
+
+    function renderQuestion() {
+      const item = roundQuestions[currentIndex];
+      const chosen = selections[currentIndex];
+      const isLast = currentIndex === roundQuestions.length - 1;
+
+      document.getElementById("qCounter").textContent =
+        (isRetryRound ? "إعادة الأخطاء — " : "") +
+        "السؤال " + (currentIndex + 1) + " من " + roundQuestions.length;
+
+      const optionsHtml = item.shuffledOptions.map((opt) => {
+        let cls = "option";
+        if (chosen !== undefined) {
+          if (opt === item.answer) cls += " correct";
+          else if (opt === chosen) cls += " wrong";
+        }
+        const disabledAttr = chosen !== undefined ? "disabled" : "";
+        return `<button class="${cls}" ${disabledAttr} onclick="chooseOption(this, decodeURIComponent('${encodeURIComponent(opt)}'))">${opt}</button>`;
+      }).join("");
+
+      const prevBtnHtml = currentIndex > 0
+        ? `<button class="btn secondary" onclick="prevQuestion()">السابق</button>`
+        : `<span></span>`;
+
+      const nextLabel = isLast ? "إنهاء الاختبار" : "التالي";
+      const nextDisabled = chosen === undefined ? "disabled" : "";
+
+      const card = document.getElementById("quizCard");
+      card.innerHTML = `
+        <div class="badge">${isRetryRound ? "تصحيح الأخطاء السابقة" : "اختيار من متعدد"}</div>
+        <div class="question">${item.q}</div>
+        <div class="options">${optionsHtml}</div>
+        <div class="feedback" id="feedbackBox"></div>
+        <div class="actions">
+          ${prevBtnHtml}
+          <button class="btn" id="nextBtn" ${nextDisabled} onclick="nextQuestion()">${nextLabel}</button>
+        </div>
+      `;
+
+      if (chosen !== undefined) {
+        showFeedback(chosen === item.answer, item.explain);
+      }
+    }
+
+    function chooseOption(btn, opt) {
+      if (selections[currentIndex] !== undefined) return;
+      const item = roundQuestions[currentIndex];
+      selections[currentIndex] = opt;
+      updateProgress();
+
+      const allBtns = document.querySelectorAll(".option");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+        const txt = b.textContent;
+        if (txt === item.answer) b.classList.add("correct");
+        else if (txt === opt) b.classList.add("wrong");
+      });
+
+      showFeedback(opt === item.answer, item.explain);
+      document.getElementById("nextBtn").disabled = false;
+    }
+
+    function showFeedback(isCorrect, explain) {
+      const fb = document.getElementById("feedbackBox");
+      fb.style.display = "block";
+      fb.innerHTML = (isCorrect ? "✅ إجابة صحيحة — " : "❌ إجابة غير صحيحة — ") + explain;
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < roundQuestions.length - 1) { currentIndex++; renderQuestion(); }
+      else { finishQuiz(); }
+    }
+
+    function finishQuiz() {
+      let correct = 0;
+      wrongPool = [];
+      roundQuestions.forEach((item, idx) => {
+        if (selections[idx] === item.answer) correct++;
+        else wrongPool.push(item);
+      });
+
+      const card = document.getElementById("quizCard");
+      const retryWrongBtn = wrongPool.length > 0
+        ? `<button class="btn" onclick="buildRound(wrongPool, true)">إعادة الأسئلة التي أخطأت فيها (${wrongPool.length})</button>`
+        : `<div style="color:#86efac;font-weight:600;">ممتاز! أجبت عن جميع الأسئلة بشكل صحيح.</div>`;
+
+      card.innerHTML = `
+        <div class="result-box">
+          <div class="badge">نتيجة الجولة</div>
+          <div class="score">${correct} / ${roundQuestions.length}</div>
+          <p style="color:var(--muted);margin:6px 0 14px;">
+            ${wrongPool.length === 0 ? "تم إتمام الاختبار بنجاح دون أخطاء." : "يمكنك الآن إعادة الأسئلة التي أخطأت فيها بترتيب واختيارات مبدّلة."}
+          </p>
+          <div class="result-actions">${retryWrongBtn}</div>
+        </div>
+      `;
+    }
+
+    buildRound(ORIGINAL_QUESTIONS, false);
+  </script>
+</body>
+</html>

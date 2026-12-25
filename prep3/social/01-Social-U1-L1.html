@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار الدرس الأول: موقع ومظاهر سطح قارات العالم الجديد</title>
+  <style>
+    :root {
+      --bg: #0b1320;
+      --card: #121d30;
+      --card-2: #17253d;
+      --text: #eef4fb;
+      --muted: #9fb2c8;
+      --accent: #14b8a6;
+      --accent-2: #0d9488;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: rgba(255,255,255,0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #13233b 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .subtitle {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      line-height: 1.5;
+    }
+    .progress-wrap {
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      transition: width 0.35s ease;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+    .question {
+      font-size: 1.12rem;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+    .option {
+      width: 100%;
+      text-align: right;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .option:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .option.correct {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: var(--ok);
+      color: #bbf7d0;
+    }
+    .option.wrong {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: var(--bad);
+      color: #fecaca;
+    }
+    .option:disabled { cursor: default; }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      display: none;
+    }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #062020;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .result-box {
+      text-align: center;
+      padding: 12px 4px;
+    }
+    .score {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #5eead4;
+      margin: 8px 0;
+    }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="subtitle">الدراسات الاجتماعية — الصف الثالث الإعدادي — الوحدة الأولى</div>
+      <h1>اختبار الدرس الأول: موقع ومظاهر سطح قارات العالم الجديد</h1>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="meta">
+        <span id="qCounter">السؤال 1</span>
+        <span id="answeredCounter">تمت الإجابة: 0</span>
+      </div>
+    </div>
+
+    <div class="quiz-card" id="quizCard"></div>
+  </div>
+
+  <script>
+    const ORIGINAL_QUESTIONS = [
+  {
+    "q": "أيٌّ من قارات العالم الجديد تُعد ثالث قارات العالم مساحةً بعد آسيا وإفريقيا؟",
+    "options": [
+      "أمريكا الشمالية",
+      "أمريكا الجنوبية",
+      "أستراليا",
+      "القارة القطبية الجنوبية"
+    ],
+    "answer": "أمريكا الشمالية",
+    "explain": "تُعد قارة أمريكا الشمالية ثالث قارات العالم مساحة بعد آسيا وإفريقيا (24.2 مليون كم²)."
+  },
+  {
+    "q": "أصغر قارات العالم مساحةً وتظهر على شكل جزيرة كبيرة تحيط بها المياه من جميع الجهات هي:",
+    "options": [
+      "أستراليا",
+      "أمريكا الجنوبية",
+      "أنتاركتيكا",
+      "أمريكا الشمالية"
+    ],
+    "answer": "أستراليا",
+    "explain": "قارة أستراليا أصغر قارات العالم مساحة (7.8 مليون كم²)."
+  },
+  {
+    "q": "يربط ممر قناة بنما المائي بين المحيطين:",
+    "options": [
+      "الأطلنطي والهادي",
+      "الهندي والهادي",
+      "الأطلنطي والهندي",
+      "القطبي الشمالي والهادي"
+    ],
+    "answer": "الأطلنطي والهادي",
+    "explain": "تقع قناة بنما في جنوب أمريكا الشمالية وتربط بين المحيطين الأطلنطي والهادي."
+  },
+  {
+    "q": "تمتد سلاسل جبال روكي في أي جهة من قارة أمريكا الشمالية؟",
+    "options": [
+      "الغرب",
+      "الشرق",
+      "الشمال الشرقي",
+      "الجنوب"
+    ],
+    "answer": "الغرب",
+    "explain": "تمتد جبال روكي في غرب أمريكا الشمالية، بينما تقع جبال الأبلاش في شرقها."
+  },
+  {
+    "q": "تُستخدم الأنهار الصغيرة كثيرة الشلالات في هضبة لبرادور في:",
+    "options": [
+      "توليد الطاقة الكهرومائية",
+      "استخراج الفحم الحجري",
+      "صيد الأسماك البحرية",
+      "زراعة قصب السكر"
+    ],
+    "answer": "توليد الطاقة الكهرومائية",
+    "explain": "تجري بهضبة لبرادور أنهار صغيرة كثيرة الشلالات تُستغل في توليد الطاقة الكهرومائية."
+  },
+  {
+    "q": "يجري نهر المسيسبي في السهول الوسطى بأمريكا الشمالية ويصب في:",
+    "options": [
+      "خليج المكسيك",
+      "المحيط الهادي",
+      "البحر الكاريبي",
+      "خليج هدسون"
+    ],
+    "answer": "خليج المكسيك",
+    "explain": "نهر المسيسبي من أطول أنهار أمريكا الشمالية ويصب في خليج المكسيك."
+  },
+  {
+    "q": "أكبر الجزر مساحةً في قارة أمريكا الشمالية هي جزيرة:",
+    "options": [
+      "جرينلاند",
+      "تسمانيا",
+      "فوكلاند",
+      "نيوزيلندا"
+    ],
+    "answer": "جرينلاند",
+    "explain": "جزيرة جرينلاند هي أكبر جزر قارة أمريكا الشمالية مساحة."
+  },
+  {
+    "q": "تُعد سلاسل جبال الإنديز في غرب أمريكا الجنوبية مخزنًا عالميًا لمعدني:",
+    "options": [
+      "النحاس والقصدير",
+      "الذهب والماس",
+      "اليورانيوم والفوسفات",
+      "الكبريت والمنجنيز"
+    ],
+    "answer": "النحاس والقصدير",
+    "explain": "جبال الإنديز أطول سلسلة جبلية في العالم وتُعد مخزنًا عالميًا للنحاس والقصدير."
+  },
+  {
+    "q": "ينبع نهر الأمازون من جبال الإنديز غربًا ويصب في:",
+    "options": [
+      "المحيط الأطلنطي شرقًا",
+      "المحيط الهادي غربًا",
+      "البحر الكاريبي شمالًا",
+      "الخليج الأسترالي الكبير"
+    ],
+    "answer": "المحيط الأطلنطي شرقًا",
+    "explain": "تُعد سهول الأمازون من أوسع السهول الفيضية في العالم ويصب نهرها في المحيط الأطلنطي."
+  },
+  {
+    "q": "يغلب الطابع الصحراوي على هضبة غرب أستراليا وتشغل نحو:",
+    "options": [
+      "ثلثي مساحة القارة",
+      "نصف مساحة القارة",
+      "ربع مساحة القارة",
+      "خُمس مساحة القارة"
+    ],
+    "answer": "ثلثي مساحة القارة",
+    "explain": "تشغل هضبة غرب أستراليا نحو ثلثي مساحة القارة ويغلب عليها الطابع الصحراوي."
+  },
+  {
+    "q": "يصب نهرا مري ودارلنج في قارة أستراليا معًا في:",
+    "options": [
+      "الخليج الأسترالي الكبير",
+      "بحر تيمور",
+      "بحر المرجان",
+      "المحيط القطبي الجنوبي"
+    ],
+    "answer": "الخليج الأسترالي الكبير",
+    "explain": "نهرا مري ودارلنج أهم أنهار أستراليا ويصبان في الخليج الأسترالي الكبير."
+  },
+  {
+    "q": "يرجع ضيق السهول الساحلية المطلة على المحيط الهادي في الأمريكتين إلى:",
+    "options": [
+      "اقتراب الجبال من الساحل",
+      "كثرة المستنقعات الساحلية",
+      "اتساع الهضاب الداخلية",
+      "قلة الأنهار الموسمية"
+    ],
+    "answer": "اقتراب الجبال من الساحل",
+    "explain": "يؤدي اقتراب جبال روكي والإنديز من سواحل المحيط الهادي إلى ضيق السهول الساحلية."
+  }
+];
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let roundQuestions = [];
+    let currentIndex = 0;
+    let selections = {}; // index -> chosenOption
+    let wrongPool = [];
+    let isRetryRound = false;
+
+    function buildRound(sourceQuestions, retryMode = false) {
+      isRetryRound = retryMode;
+      roundQuestions = shuffle(sourceQuestions).map((item, idx) => ({
+        ...item,
+        uid: item.uid || (idx + 1),
+        shuffledOptions: shuffle(item.options)
+      }));
+      currentIndex = 0;
+      selections = {};
+      wrongPool = [];
+      updateProgress();
+      renderQuestion();
+    }
+
+    // Rule 1: Progress bar stays 0% until at least one question is answered
+    function updateProgress() {
+      const answeredCount = Object.keys(selections).length;
+      const pct = answeredCount === 0 ? 0 : Math.round((answeredCount / roundQuestions.length) * 100);
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("answeredCounter").textContent = "تمت الإجابة: " + answeredCount + " / " + roundQuestions.length;
+    }
+
+    function renderQuestion() {
+      const item = roundQuestions[currentIndex];
+      const chosen = selections[currentIndex];
+      const isLast = currentIndex === roundQuestions.length - 1;
+
+      document.getElementById("qCounter").textContent =
+        (isRetryRound ? "إعادة الأخطاء — " : "") +
+        "السؤال " + (currentIndex + 1) + " من " + roundQuestions.length;
+
+      const optionsHtml = item.shuffledOptions.map((opt) => {
+        let cls = "option";
+        if (chosen !== undefined) {
+          if (opt === item.answer) cls += " correct";
+          else if (opt === chosen) cls += " wrong";
+        }
+        const disabledAttr = chosen !== undefined ? "disabled" : "";
+        return `<button class="${cls}" ${disabledAttr} onclick="chooseOption(this, decodeURIComponent('${encodeURIComponent(opt)}'))">${opt}</button>`;
+      }).join("");
+
+      // Rule 2: No "Previous" button on question 1 (currentIndex === 0)
+      const prevBtnHtml = currentIndex > 0
+        ? `<button class="btn secondary" onclick="prevQuestion()">السابق</button>`
+        : `<span></span>`;
+
+      const nextLabel = isLast ? "إنهاء الاختبار" : "التالي";
+      const nextDisabled = chosen === undefined ? "disabled" : "";
+
+      const card = document.getElementById("quizCard");
+      card.innerHTML = `
+        <div class="badge">${isRetryRound ? "تصحيح الأخطاء السابقة" : "اختيار من متعدد"}</div>
+        <div class="question">${item.q}</div>
+        <div class="options">${optionsHtml}</div>
+        <div class="feedback" id="feedbackBox"></div>
+        <div class="actions">
+          ${prevBtnHtml}
+          <button class="btn" id="nextBtn" ${nextDisabled} onclick="nextQuestion()">${nextLabel}</button>
+        </div>
+      `;
+
+      if (chosen !== undefined) {
+        showFeedback(chosen === item.answer, item.explain);
+      }
+    }
+
+    function chooseOption(btn, opt) {
+      if (selections[currentIndex] !== undefined) return;
+      const item = roundQuestions[currentIndex];
+      selections[currentIndex] = opt;
+      updateProgress();
+
+      const allBtns = document.querySelectorAll(".option");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+        const txt = b.textContent;
+        if (txt === item.answer) b.classList.add("correct");
+        else if (txt === opt) b.classList.add("wrong");
+      });
+
+      showFeedback(opt === item.answer, item.explain);
+      document.getElementById("nextBtn").disabled = false;
+    }
+
+    function showFeedback(isCorrect, explain) {
+      const fb = document.getElementById("feedbackBox");
+      fb.style.display = "block";
+      fb.innerHTML = (isCorrect ? "✅ إجابة صحيحة — " : "❌ إجابة غير صحيحة — ") + explain;
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < roundQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // Rule 3: No "Retry Quiz" button
+    // Rule 4: Re-present missed questions after finishing
+    // Rule 5: Shuffle option positions whenever a round runs
+    function finishQuiz() {
+      let correct = 0;
+      wrongPool = [];
+      roundQuestions.forEach((item, idx) => {
+        if (selections[idx] === item.answer) correct++;
+        else wrongPool.push(item);
+      });
+
+      const card = document.getElementById("quizCard");
+      const retryWrongBtn = wrongPool.length > 0
+        ? `<button class="btn" onclick="buildRound(wrongPool, true)">إعادة الأسئلة التي أخطأت فيها (${wrongPool.length})</button>`
+        : `<div style="color:#86efac;font-weight:600;">ممتاز! أجبت عن جميع الأسئلة بشكل صحيح.</div>`;
+
+      card.innerHTML = `
+        <div class="result-box">
+          <div class="badge">نتيجة الجولة</div>
+          <div class="score">${correct} / ${roundQuestions.length}</div>
+          <p style="color:var(--muted);margin:6px 0 14px;">
+            ${wrongPool.length === 0 ? "تم إتمام الاختبار بنجاح دون أخطاء." : "يمكنك الآن إعادة الأسئلة التي أخطأت فيها بترتيب واختيارات مبدّلة."}
+          </p>
+          <div class="result-actions">
+            ${retryWrongBtn}
+          </div>
+        </div>
+      `;
+    }
+
+    buildRound(ORIGINAL_QUESTIONS, false);
+  </script>
+</body>
+</html>

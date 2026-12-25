@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار الدرس الثالث: التغير المناخي وتأثيره على النظم البيئية</title>
+  <style>
+    :root {
+      --bg: #0b1320;
+      --card: #121d30;
+      --card-2: #17253d;
+      --text: #eef4fb;
+      --muted: #9fb2c8;
+      --accent: #14b8a6;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: rgba(255,255,255,0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #13233b 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .subtitle { color: var(--accent); font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    h1 { margin: 0 0 14px; font-size: 1.35rem; line-height: 1.5; }
+    .progress-wrap { background: rgba(255,255,255,0.08); border-radius: 999px; height: 10px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #38bdf8); transition: width 0.35s ease; }
+    .meta { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
+    .quiz-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+    .badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+    .question { font-size: 1.12rem; line-height: 1.7; margin-bottom: 16px; font-weight: 600; }
+    .options { display: grid; gap: 10px; }
+    .option {
+      width: 100%;
+      text-align: right;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .option:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+    .option.correct { background: rgba(34, 197, 94, 0.18); border-color: var(--ok); color: #bbf7d0; }
+    .option.wrong { background: rgba(239, 68, 68, 0.18); border-color: var(--bad); color: #fecaca; }
+    .option:disabled { cursor: default; }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      display: none;
+    }
+    .actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; }
+    .btn {
+      background: var(--accent);
+      color: #062020;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .result-box { text-align: center; padding: 12px 4px; }
+    .score { font-size: 2.2rem; font-weight: 800; color: #5eead4; margin: 8px 0; }
+    .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="subtitle">الدراسات الاجتماعية — الصف الثالث الإعدادي — الوحدة الثالثة</div>
+      <h1>اختبار الدرس الثالث: التغير المناخي وتأثيره على النظم البيئية</h1>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="meta">
+        <span id="qCounter">السؤال 1</span>
+        <span id="answeredCounter">تمت الإجابة: 0</span>
+      </div>
+    </div>
+    <div class="quiz-card" id="quizCard"></div>
+  </div>
+
+  <script>
+    const ORIGINAL_QUESTIONS = [
+  {
+    "q": "يُقصد بالتغير المناخي:",
+    "options": [
+      "اختلال شامل وطويل الأمد في مناخ الأرض خاصة الحرارة والأمطار",
+      "تغير مؤقت في الطقس خلال يوم واحد",
+      "ثبات نسب الغازات الدفيئة منذ العصور القديمة",
+      "توقف حركة التيارات البحرية نهائيًا"
+    ],
+    "answer": "اختلال شامل وطويل الأمد في مناخ الأرض خاصة الحرارة والأمطار",
+    "explain": "ينتج عن تغير في تركيب الغلاف الجوي لأسباب طبيعية وبشرية، ويُعد الاحتباس الحراري محركه الأساسي."
+  },
+  {
+    "q": "وفقًا للرسم البياني في الدرس، أعلى غاز دفيء من حيث نسبة التأثير في إحداث الاحتباس الحراري هو:",
+    "options": [
+      "ثاني أكسيد الكربون (64%)",
+      "الميثان (19%)",
+      "كلوروفلوركربون (8%)",
+      "أكسيد النيتروز (6%)"
+    ],
+    "answer": "ثاني أكسيد الكربون (64%)",
+    "explain": "يمثل ثاني أكسيد الكربون 64% والميثان 19%، بإجمالي 83% معًا."
+  },
+  {
+    "q": "من العوامل الطبيعية للتغير المناخي التي تؤدي إلى تحلل المواد العضوية وإطلاق الميثان وثاني أكسيد الكربون:",
+    "options": [
+      "ذوبان الجليد في القطبين",
+      "تطوير وسائل النقل",
+      "بناء الطرق الأسفلتية",
+      "تكرير النفط"
+    ],
+    "answer": "ذوبان الجليد في القطبين",
+    "explain": "تشمل العوامل الطبيعية أيضًا الحرائق الطبيعية للغابات والنشاط البركاني وتحلل الحيوان والنبات."
+  },
+  {
+    "q": "يؤدي ارتفاع درجة حرارة مياه سطح المحيطات بسبب التغير المناخي إلى:",
+    "options": [
+      "هجرة بعض الكائنات البحرية وتضرر الصيد والسياحة",
+      "زيادة مخزون المياه العذبة في الأنهار",
+      "اختفاء العواصف البحرية تمامًا",
+      "توسع مساحة الغابات النفضية"
+    ],
+    "answer": "هجرة بعض الكائنات البحرية وتضرر الصيد والسياحة",
+    "explain": "تؤثر موجات الحر والجفاف على المياه العذبة، كما تتضرر الزراعة والبنية التحتية للنقل والطاقة."
+  },
+  {
+    "q": "من الآثار الاجتماعية للتغير المناخي:",
+    "options": [
+      "انتشار الأمراض التنفسية والنزوح وتهديد التراث الثقافي",
+      "زيادة إنتاجية المحاصيل الزراعية",
+      "انخفاض معدلات الوفيات الحرارية",
+      "استقرار المدن الساحلية المنخفضة"
+    ],
+    "answer": "انتشار الأمراض التنفسية والنزوح وتهديد التراث الثقافي",
+    "explain": "يتعرض التراث الثقافي لخطر الفيضانات وارتفاع مستوى سطح البحر والعواصف."
+  },
+  {
+    "q": "الاتفاقية الدولية التي عُقدت عام 1992م وتهدف إلى تثبيت تركيزات غازات الاحتباس الحراري هي:",
+    "options": [
+      "اتفاقية الأمم المتحدة الإطارية بشأن تغير المناخ",
+      "معاهدة لندن الدولية",
+      "صلح أميان",
+      "اتفاقية المياه الوطنية الجديدة"
+    ],
+    "answer": "اتفاقية الأمم المتحدة الإطارية بشأن تغير المناخ",
+    "explain": "تُعقد سنويًا مؤتمرات COP لمتابعة تنفيذ الاتفاقيات الدولية للحد من التغير المناخي."
+  },
+  {
+    "q": "تهدف مبادرة التحالف الدولي للطاقة الشمسية «شمس واحدة، عالم واحد، شبكة واحدة» إلى:",
+    "options": [
+      "ربط شبكات الكهرباء عبر القارات وتقليل الاعتماد على الوقود الأحفوري",
+      "زيادة حرق الفحم لتوليد الكهرباء",
+      "إلغاء مؤتمرات المناخ السنوية",
+      "تجفيف الأراضي الرطبة"
+    ],
+    "answer": "ربط شبكات الكهرباء عبر القارات وتقليل الاعتماد على الوقود الأحفوري",
+    "explain": "تتخذ المبادرة شعار «الشمس لا تغيب أبدًا» لضمان نقل الطاقة الشمسية بين المناطق."
+  },
+  {
+    "q": "اهتم مؤتمر شرم الشيخ للمناخ (COP27) بقضية:",
+    "options": [
+      "الخسائر والأضرار التي تلحق بالدول المتضررة من التغيرات المناخية",
+      "تقسيم قارات العالم الجديد",
+      "إلغاء نظام الاحتكار الاقتصادي",
+      "بناء السدود على نهر المسيسبي"
+    ],
+    "answer": "الخسائر والأضرار التي تلحق بالدول المتضررة من التغيرات المناخية",
+    "explain": "شهد المؤتمر إطلاق مبادرات للطاقة المتجددة وخفض انبعاثات الميثان والتكيف في المدن الجديدة."
+  },
+  {
+    "q": "وفقًا لجدول IPCC (2022) لنسب انبعاثات 2019م، أعلى قطاع اقتصادي إسهامًا هو الطاقة (32%) وأدناها هو:",
+    "options": [
+      "المباني والمنشآت (6%)",
+      "الصناعة (24%)",
+      "الزراعة والغابات (22%)",
+      "النقل والمواصلات (15%)"
+    ],
+    "answer": "المباني والمنشآت (6%)",
+    "explain": "تتوزع النسب بين الطاقة 32%، الصناعة 24%، الزراعة والغابات 22%، النقل 15%، والمباني 6%."
+  }
+];
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let roundQuestions = [];
+    let currentIndex = 0;
+    let selections = {};
+    let wrongPool = [];
+    let isRetryRound = false;
+
+    function buildRound(sourceQuestions, retryMode = false) {
+      isRetryRound = retryMode;
+      roundQuestions = shuffle(sourceQuestions).map((item, idx) => ({
+        ...item,
+        uid: item.uid || (idx + 1),
+        shuffledOptions: shuffle(item.options)
+      }));
+      currentIndex = 0;
+      selections = {};
+      wrongPool = [];
+      updateProgress();
+      renderQuestion();
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(selections).length;
+      const pct = answeredCount === 0 ? 0 : Math.round((answeredCount / roundQuestions.length) * 100);
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("answeredCounter").textContent = "تمت الإجابة: " + answeredCount + " / " + roundQuestions.length;
+    }
+
+    function renderQuestion() {
+      const item = roundQuestions[currentIndex];
+      const chosen = selections[currentIndex];
+      const isLast = currentIndex === roundQuestions.length - 1;
+
+      document.getElementById("qCounter").textContent =
+        (isRetryRound ? "إعادة الأخطاء — " : "") +
+        "السؤال " + (currentIndex + 1) + " من " + roundQuestions.length;
+
+      const optionsHtml = item.shuffledOptions.map((opt) => {
+        let cls = "option";
+        if (chosen !== undefined) {
+          if (opt === item.answer) cls += " correct";
+          else if (opt === chosen) cls += " wrong";
+        }
+        const disabledAttr = chosen !== undefined ? "disabled" : "";
+        return `<button class="${cls}" ${disabledAttr} onclick="chooseOption(this, decodeURIComponent('${encodeURIComponent(opt)}'))">${opt}</button>`;
+      }).join("");
+
+      const prevBtnHtml = currentIndex > 0
+        ? `<button class="btn secondary" onclick="prevQuestion()">السابق</button>`
+        : `<span></span>`;
+
+      const nextLabel = isLast ? "إنهاء الاختبار" : "التالي";
+      const nextDisabled = chosen === undefined ? "disabled" : "";
+
+      const card = document.getElementById("quizCard");
+      card.innerHTML = `
+        <div class="badge">${isRetryRound ? "تصحيح الأخطاء السابقة" : "اختيار من متعدد"}</div>
+        <div class="question">${item.q}</div>
+        <div class="options">${optionsHtml}</div>
+        <div class="feedback" id="feedbackBox"></div>
+        <div class="actions">
+          ${prevBtnHtml}
+          <button class="btn" id="nextBtn" ${nextDisabled} onclick="nextQuestion()">${nextLabel}</button>
+        </div>
+      `;
+
+      if (chosen !== undefined) {
+        showFeedback(chosen === item.answer, item.explain);
+      }
+    }
+
+    function chooseOption(btn, opt) {
+      if (selections[currentIndex] !== undefined) return;
+      const item = roundQuestions[currentIndex];
+      selections[currentIndex] = opt;
+      updateProgress();
+
+      const allBtns = document.querySelectorAll(".option");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+        const txt = b.textContent;
+        if (txt === item.answer) b.classList.add("correct");
+        else if (txt === opt) b.classList.add("wrong");
+      });
+
+      showFeedback(opt === item.answer, item.explain);
+      document.getElementById("nextBtn").disabled = false;
+    }
+
+    function showFeedback(isCorrect, explain) {
+      const fb = document.getElementById("feedbackBox");
+      fb.style.display = "block";
+      fb.innerHTML = (isCorrect ? "✅ إجابة صحيحة — " : "❌ إجابة غير صحيحة — ") + explain;
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < roundQuestions.length - 1) { currentIndex++; renderQuestion(); }
+      else { finishQuiz(); }
+    }
+
+    function finishQuiz() {
+      let correct = 0;
+      wrongPool = [];
+      roundQuestions.forEach((item, idx) => {
+        if (selections[idx] === item.answer) correct++;
+        else wrongPool.push(item);
+      });
+
+      const card = document.getElementById("quizCard");
+      const retryWrongBtn = wrongPool.length > 0
+        ? `<button class="btn" onclick="buildRound(wrongPool, true)">إعادة الأسئلة التي أخطأت فيها (${wrongPool.length})</button>`
+        : `<div style="color:#86efac;font-weight:600;">ممتاز! أجبت عن جميع الأسئلة بشكل صحيح.</div>`;
+
+      card.innerHTML = `
+        <div class="result-box">
+          <div class="badge">نتيجة الجولة</div>
+          <div class="score">${correct} / ${roundQuestions.length}</div>
+          <p style="color:var(--muted);margin:6px 0 14px;">
+            ${wrongPool.length === 0 ? "تم إتمام الاختبار بنجاح دون أخطاء." : "يمكنك الآن إعادة الأسئلة التي أخطأت فيها بترتيب واختيارات مبدّلة."}
+          </p>
+          <div class="result-actions">${retryWrongBtn}</div>
+        </div>
+      `;
+    }
+
+    buildRound(ORIGINAL_QUESTIONS, false);
+  </script>
+</body>
+</html>
