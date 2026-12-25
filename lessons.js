@@ -922,16 +922,6 @@ const LESSONS = [
     path: "prep3/arabic/01-Arabic-U1-L1.html"
   },
   {
-    id: "prep3-arabic-u1-l1-test",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الأولى: قيم تحمي شبابنا",
-    title: "اختبار الدرس الأول: آداب التعامل مع الوالدين",
-    path: "prep3/arabic/02-Arabic-U1-L1-test.html"
-  },
-  {
     id: "prep3-arabic-u1-l2",
     stage: "prep3",
     stageLabel: "الصف الثالث الإعدادي",
@@ -939,17 +929,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الأولى: قيم تحمي شبابنا",
     title: "الدرس الثاني: أغلى من الذهب + اسم الفاعل",
-    path: "prep3/arabic/03-Arabic-U1-L2.html"
-  },
-  {
-    id: "prep3-arabic-u1-l2-test",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الأولى: قيم تحمي شبابنا",
-    title: "اختبار الدرس الثاني: أغلى من الذهب واسم الفاعل",
-    path: "prep3/arabic/04-Arabic-U1-L2-test.html"
+    path: "prep3/arabic/02-Arabic-U1-L2.html"
   },
   {
     id: "prep3-arabic-u1-l3",
@@ -959,17 +939,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الأولى: قيم تحمي شبابنا",
     title: "الدرس الثالث: الصداقة + اسم المفعول",
-    path: "prep3/arabic/05-Arabic-U1-L3.html"
-  },
-  {
-    id: "prep3-arabic-u1-l3-test",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الأولى: قيم تحمي شبابنا",
-    title: "اختبار الدرس الثالث: الصداقة واسم المفعول",
-    path: "prep3/arabic/06-Arabic-U1-L3-test.html"
+    path: "prep3/arabic/03-Arabic-U1-L3.html"
   },
   {
     id: "prep3-arabic-u1-l4",
@@ -979,17 +949,7 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الأولى: قيم تحمي شبابنا",
     title: "الدرس الرابع: تحية للشباب (نص شعري)",
-    path: "prep3/arabic/07-Arabic-U1-L4.html"
-  },
-  {
-    id: "prep3-arabic-u1-l4-test",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الأولى: قيم تحمي شبابنا",
-    title: "اختبار الدرس الرابع: تحية للشباب",
-    path: "prep3/arabic/08-Arabic-U1-L4-test.html"
+    path: "prep3/arabic/04-Arabic-U1-L4.html"
   },
   {
     id: "prep3-arabic-u1-exam",
@@ -999,17 +959,17 @@ const LESSONS = [
     subjectLabel: "اللغة العربية",
     unit: "الوحدة الأولى: قيم تحمي شبابنا",
     title: "اختبار شامل على الوحدة الأولى",
-    path: "prep3/arabic/09-Arabic-U1-comp_test.html"
+    path: "prep3/arabic/05-Arabic-U1-comp_test.html"
   },
   {
-    id: "prep3-arabic-u2-l1-test",
+    id: "prep3-arabic-u2-l1",
     stage: "prep3",
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثانية",
-    title: "اختبار الدرس الأول - الوحدة الثانية",
-    path: "prep3/arabic/11-Arabic-U2-L1-test.html"
+    unit: "الوحدة الثانية: نحو تفكير سليم",
+    title: "الدرس الأول - الوحدة الثانية",
+    path: "prep3/arabic/06-Arabic-U2-L1.html"
   },
   {
     id: "prep3-arabic-u2-l2",
@@ -1017,19 +977,9 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثانية",
+    unit: "الوحدة الثانية: نحو تفكير سليم",
     title: "الدرس الثاني - الوحدة الثانية",
-    path: "prep3/arabic/12-Arabic-U2-L2.html"
-  },
-  {
-    id: "prep3-arabic-u2-l2-test",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثانية",
-    title: "اختبار الدرس الثاني - الوحدة الثانية",
-    path: "prep3/arabic/13-Arabic-U2-L2-test.html"
+    path: "prep3/arabic/07-Arabic-U2-L2.html"
   },
   {
     id: "prep3-arabic-u2-l3",
@@ -1037,19 +987,9 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثانية",
+    unit: "الوحدة الثانية: نحو تفكير سليم",
     title: "الدرس الثالث - الوحدة الثانية",
-    path: "prep3/arabic/14-Arabic-U2-L3.html"
-  },
-  {
-    id: "prep3-arabic-u2-l3-test",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثانية",
-    title: "اختبار الدرس الثالث - الوحدة الثانية",
-    path: "prep3/arabic/15-Arabic-U2-L3-test.html"
+    path: "prep3/arabic/08-Arabic-U2-L3.html"
   },
   {
     id: "prep3-arabic-u2-l4",
@@ -1057,19 +997,9 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثانية",
+    unit: "الوحدة الثانية: نحو تفكير سليم",
     title: "الدرس الرابع - الوحدة الثانية",
-    path: "prep3/arabic/16-Arabic-U2-L4.html"
-  },
-  {
-    id: "prep3-arabic-u2-l4-test",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثانية",
-    title: "اختبار الدرس الرابع - الوحدة الثانية",
-    path: "prep3/arabic/17-Arabic-U2-L4-test.html"
+    path: "prep3/arabic/09-Arabic-U2-L4.html"
   },
   {
     id: "prep3-arabic-u2-exam",
@@ -1077,9 +1007,9 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثانية",
+    unit: "الوحدة الثانية: نحو تفكير سليم",
     title: "اختبار شامل على الوحدة الثانية",
-    path: "prep3/arabic/18-Arabic-U2-comp_test.html"
+    path: "prep3/arabic/10-Arabic-U2-comp_test.html"
   },
   {
     id: "prep3-arabic-u3-l1",
@@ -1087,19 +1017,9 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة",
-    title: "الدرس الأول - الوحدة الثالثة",
-    path: "prep3/arabic/19-Arabic-U3-L1.html"
-  },
-  {
-    id: "prep3-arabic-u3-l1-test",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة",
-    title: "اختبار الدرس الأول - الوحدة الثالثة",
-    path: "prep3/arabic/20-Arabic-U3-L1-test.html"
+    unit: "الوحدة الثالثة: أنا والمستقبل",
+    title: "الدرس الأول: بناء المستقبل في عصر الآلة",
+    path: "prep3/arabic/11-Arabic-U3-L1.html"
   },
   {
     id: "prep3-arabic-u3-l2",
@@ -1107,19 +1027,9 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة",
-    title: "الدرس الثاني - الوحدة الثالثة",
-    path: "prep3/arabic/21-Arabic-U3-L2.html"
-  },
-  {
-    id: "prep3-arabic-u3-l2-test",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة",
-    title: "اختبار الدرس الثاني - الوحدة الثالثة",
-    path: "prep3/arabic/22-Arabic-U3-L2-test.html"
+    unit: "الوحدة الثالثة: أنا والمستقبل",
+    title: "الدرس الثاني: حرفتك بين يديك",
+    path: "prep3/arabic/12-Arabic-U3-L2.html"
   },
   {
     id: "prep3-arabic-u3-l3",
@@ -1127,19 +1037,9 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة",
-    title: "الدرس الثالث - الوحدة الثالثة",
-    path: "prep3/arabic/23-Arabic-U3-L3.html"
-  },
-  {
-    id: "prep3-arabic-u3-l3-test",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة",
-    title: "اختبار الدرس الثالث - الوحدة الثالثة",
-    path: "prep3/arabic/24-Arabic-U3-L3-test.html"
+    unit: "الوحدة الثالثة: أنا والمستقبل",
+    title: "الدرس الثالث: مستقبل مصر في الزراعة",
+    path: "prep3/arabic/13-Arabic-U3-L3.html"
   },
   {
     id: "prep3-arabic-u3-l4",
@@ -1147,19 +1047,9 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة",
-    title: "الدرس الرابع - الوحدة الثالثة",
-    path: "prep3/arabic/25-Arabic-U3-L4.html"
-  },
-  {
-    id: "prep3-arabic-u3-l4-test",
-    stage: "prep3",
-    stageLabel: "الصف الثالث الإعدادي",
-    subject: "arabic",
-    subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة",
-    title: "اختبار الدرس الرابع - الوحدة الثالثة",
-    path: "prep3/arabic/26-Arabic-U3-L4-test.html"
+    unit: "الوحدة الثالثة: أنا والمستقبل",
+    title: "الدرس الرابع: اصنع بيدك مجدك",
+    path: "prep3/arabic/14-Arabic-U3-L4.html"
   },
   {
     id: "prep3-arabic-u3-exam",
@@ -1167,9 +1057,9 @@ const LESSONS = [
     stageLabel: "الصف الثالث الإعدادي",
     subject: "arabic",
     subjectLabel: "اللغة العربية",
-    unit: "الوحدة الثالثة",
+    unit: "الوحدة الثالثة: أنا والمستقبل",
     title: "اختبار شامل على الوحدة الثالثة",
-    path: "prep3/arabic/27-Arabic-U3-comp_test.html"
+    path: "prep3/arabic/15-Arabic-U3-comp_test.html"
   },
   {
     id: "g5-01-islamic-u1-l1-test",
