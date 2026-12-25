@@ -26,6 +26,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-quizzes-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   update-quizzes:
     runs-on: ubuntu-latest
@@ -59,16 +63,17 @@ jobs:
           targets = [t.strip() for t in os.environ.get("TARGETS", "prep3 grade5").split() if t.strip()]
 
           style_block_re = re.compile(r"<style\b[^>]*>.*?</style>", flags=re.S | re.I)
-          broken_arrow_line_re = re.compile(r"^\s*(?:<--\s*)+.*$", flags=re.M)
-          stray_arrow_seq_re = re.compile(r"(?:<--\s*){2,}")
+          # Remove only stray "<-- ..." tokens/sequences without wiping an entire valid line
+          stray_arrow_re = re.compile(r"(?:<--\s*)+")
           link_re = re.compile(r'<link[^>]+data-hq-theme=["\']1["\'][^>]*>\s*', flags=re.I)
           script_re = re.compile(r'<script[^>]+data-hq-theme=["\']1["\'][^>]*>\s*</script>\s*', flags=re.I)
-          progress_hook_re = re.compile(r'<script[^>]+data-hq-progress=["\']1["\'][^>]*>\s*</script>\s*', flags=re.I)
+          any_progress_re = re.compile(r'<script[^>]+assets/quiz-progress\.js[^>]*>\s*</script>\s*', flags=re.I)
+
+          SOCIAL_KEYWORDS = ("social", "دراسات", "history", "geography", "civics")
 
           def is_social_quiz(path: Path) -> bool:
-              parts = {p.lower() for p in path.parts}
-              name = path.name.lower()
-              return "social" in parts or "social" in name or "دراسات" in name
+              haystack = "/".join(p.lower() for p in path.parts)
+              return any(k in haystack for k in SOCIAL_KEYWORDS)
 
           def rel_asset_path(html_path: Path, asset_rel: str) -> str:
               rel = os.path.relpath(repo_root / asset_rel, start=html_path.parent)
@@ -86,6 +91,7 @@ jobs:
 
           changed_files = []
           removed_arrows_count = 0
+          has_progress_js = (repo_root / "assets/quiz-progress.js").exists()
 
           for target in targets:
               target_dir = repo_root / target
@@ -96,12 +102,11 @@ jobs:
                   original = html_path.read_text(encoding="utf-8", errors="replace")
                   updated = original
 
-                  # 1) Clean broken <-- artifacts leaked from earlier comment-based disabling
-                  updated, n1 = broken_arrow_line_re.subn("", updated)
-                  updated, n2 = stray_arrow_seq_re.subn("", updated)
-                  removed_arrows_count += n1 + n2
+                  # 1) Clean stray <-- artifacts anywhere in HTML
+                  updated, n_arrows = stray_arrow_re.subn("", updated)
+                  removed_arrows_count += n_arrows
 
-                  # 2) Handle legacy <style> blocks (default: remove for Social Studies to keep HTML clean)
+                  # 2) Handle legacy <style> blocks for Social Studies
                   if is_social_quiz(html_path):
                       if style_mode == "remove":
                           updated = style_block_re.sub("", updated)
@@ -118,11 +123,12 @@ jobs:
 
                   updated = link_re.sub("", updated)
                   updated = script_re.sub("", updated)
+                  updated = any_progress_re.sub("", updated)
 
                   css_tag = f'  <link rel="stylesheet" href="{css_href}" data-hq-theme="1" />'
                   updated = inject_in_head(updated, css_tag)
 
-                  if (repo_root / "assets/quiz-progress.js").exists() and not progress_hook_re.search(updated):
+                  if has_progress_js:
                       prog_tag = f'  <script src="{progress_href}" data-hq-progress="1" defer></script>'
                       updated = inject_before_body_end(updated, prog_tag)
 
@@ -155,7 +161,7 @@ jobs:
           summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
           if summary_path:
               with open(summary_path, "a", encoding="utf-8") as s:
-                  s.write(f"### Quiz Theme Update Summary\n")
+                  s.write("### Quiz Theme Update Summary\n")
                   s.write(f"- **Style mode:** `{style_mode}`\n")
                   s.write(f"- **Updated files:** `{len(changed_files)}`\n")
                   s.write(f"- **Cleaned `<--` artifacts:** `{removed_arrows_count}`\n")
