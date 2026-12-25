@@ -65,7 +65,7 @@ main {
   padding: 0 16px;
 }
 
-/* Header Card (matches Arabic reference) */
+/* Header Card */
 .quiz-header,
 .header-card {
   background: linear-gradient(180deg, var(--bg-card-elevated) 0%, var(--bg-card) 100%);
@@ -251,16 +251,17 @@ h1 {
   transform: translateY(-1px);
 }
 
-/* Radio-like indicator matching Arabic layout */
+/* Radio-like indicator */
 .option-btn::before,
 .option-item::before,
-.choice-btn::before {
+.choice-btn::before,
+.hq-option::before {
   content: "";
   width: 14px;
   height: 14px;
   min-width: 14px;
   border-radius: 50%;
-  border: 2px solid rgba(155, 184, 190, 0.65);
+  border: 2px solid rgba(155, 184, 190, 0.7);
   background: rgba(7, 19, 24, 0.55);
   transition: all 0.18s ease;
 }
@@ -279,7 +280,9 @@ h1 {
 .option-item.selected::before,
 .choice-btn.selected::before,
 .option-btn.active::before,
-.option-item.active::before {
+.option-item.active::before,
+.hq-option.selected::before,
+.hq-option.active::before {
   border-color: var(--accent-hover);
   background: var(--accent-hover);
 }
@@ -296,7 +299,8 @@ h1 {
 
 .option-btn.correct::before,
 .option-item.correct::before,
-.choice-btn.correct::before {
+.choice-btn.correct::before,
+.is-correct::before {
   border-color: var(--correct-border);
   background: var(--correct-border);
 }
@@ -316,17 +320,22 @@ h1 {
 .option-btn.incorrect::before,
 .option-item.wrong::before,
 .option-item.incorrect::before,
-.choice-btn.wrong::before {
+.choice-btn.wrong::before,
+.is-wrong::before {
   border-color: var(--wrong-border);
   background: var(--wrong-border);
 }
 
-/* Feedback Line — hidden when empty to avoid stray dark bar */
+/* Feedback Line — hidden when empty */
 .feedback:empty,
 .feedback-msg:empty,
 .explanation:empty,
-#feedback:empty {
-  display: none;
+#feedback:empty,
+.feedback.is-empty,
+.feedback-msg.is-empty,
+.explanation.is-empty,
+#feedback.is-empty {
+  display: none !important;
 }
 
 .feedback,
