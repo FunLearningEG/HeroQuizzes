@@ -256,7 +256,12 @@ h1 {
 .hq-opt::before,
 .option-btn::before,
 .option-item::before,
-.choice-btn::before {
+.choice-btn::before,
+.options-list > *::before,
+.options-grid > *::before,
+.options > *::before,
+.choices > *::before,
+#options > *::before {
   content: "";
   width: 15px;
   height: 15px;
@@ -267,16 +272,45 @@ h1 {
   transition: all 0.16s ease;
 }
 
-.hq-opt:hover:not(:disabled),
-.option-btn:hover:not(:disabled),
-.option-item:hover:not(.disabled),
-.choice-btn:hover:not(:disabled),
-.options-list > :hover:not(:disabled),
-.options-grid > :hover:not(:disabled) {
+.hq-opt:hover:not(:disabled):not([aria-disabled="true"]):not(.disabled),
+.option-btn:hover:not(:disabled):not([aria-disabled="true"]):not(.disabled),
+.option-item:hover:not(:disabled):not([aria-disabled="true"]):not(.disabled),
+.choice-btn:hover:not(:disabled):not([aria-disabled="true"]):not(.disabled),
+.options-list > :hover:not(:disabled):not([aria-disabled="true"]):not(.disabled),
+.options-grid > :hover:not(:disabled):not([aria-disabled="true"]):not(.disabled),
+.options > :hover:not(:disabled):not([aria-disabled="true"]):not(.disabled),
+.choices > :hover:not(:disabled):not([aria-disabled="true"]):not(.disabled),
+#options > :hover:not(:disabled):not([aria-disabled="true"]):not(.disabled) {
   background: var(--bg-option-hover);
   border-color: var(--border-focus);
   transform: translateY(-1px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+/* Lock hover lift on selected or graded options */
+.hq-opt.selected:hover,
+.hq-opt.correct:hover,
+.hq-opt.wrong:hover,
+.hq-opt.incorrect:hover,
+.option-btn.selected:hover,
+.option-btn.correct:hover,
+.option-btn.wrong:hover,
+.option-btn.incorrect:hover,
+.option-item.selected:hover,
+.option-item.correct:hover,
+.option-item.wrong:hover,
+.option-item.incorrect:hover,
+.choice-btn.selected:hover,
+.choice-btn.correct:hover,
+.choice-btn.wrong:hover,
+.choice-btn.incorrect:hover,
+.options-list > .selected:hover,
+.options-list > .correct:hover,
+.options-list > .wrong:hover,
+.options-grid > .selected:hover,
+.options-grid > .correct:hover,
+.options-grid > .wrong:hover {
+  transform: none;
 }
 
 .hq-opt:focus-visible,
