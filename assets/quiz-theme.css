@@ -1,35 +1,36 @@
-/* quiz-theme.css — Unified HeroQuizzes Dark Turquoise Theme (Arabic-style layout) */
+/* quiz-theme.css — Unified HeroQuizzes Dark Turquoise Theme */
 
 :root {
-  --bg-page: #0b161a;
-  --bg-card: #122329;
-  --bg-card-elevated: #172d35;
-  --bg-option: rgba(18, 39, 47, 0.92);
-  --bg-option-hover: rgba(24, 54, 64, 0.95);
-  --border-subtle: rgba(94, 234, 212, 0.24);
-  --border-strong: rgba(45, 212, 191, 0.65);
+  --bg-page: #071318;
+  --bg-card: #0c1d24;
+  --bg-card-elevated: #112730;
+  --bg-option: #0d2129;
+  --bg-option-hover: #14323e;
 
-  --text-primary: #eef6f7;
-  --text-secondary: #9fb7bc;
-  --text-muted: #769096;
+  --border-subtle: rgba(45, 212, 191, 0.24);
+  --border-strong: rgba(45, 212, 191, 0.58);
 
-  --accent: #22a68d;
-  --accent-hover: #2bc2a5;
-  --accent-soft: rgba(34, 166, 141, 0.16);
-  --accent-text: #6ee7cf;
+  --text-primary: #eef7f8;
+  --text-secondary: #9bb8be;
+  --text-muted: #6f8f96;
+
+  --accent: #14b8a6;
+  --accent-hover: #2dd4bf;
+  --accent-soft: rgba(20, 184, 166, 0.16);
+  --accent-text: #5eead4;
 
   --correct-bg: rgba(16, 108, 86, 0.45);
-  --correct-border: rgba(52, 211, 153, 0.85);
+  --correct-border: rgba(52, 211, 153, 0.88);
   --correct-text: #d1fae5;
 
-  --wrong-bg: rgba(127, 29, 45, 0.42);
-  --wrong-border: rgba(248, 113, 113, 0.78);
+  --wrong-bg: rgba(127, 29, 45, 0.45);
+  --wrong-border: rgba(248, 113, 113, 0.85);
   --wrong-text: #fecaca;
 
-  --radius-card: 16px;
+  --radius-card: 18px;
   --radius-pill: 999px;
   --radius-option: 12px;
-  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.36);
   --font-sans: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
 }
 
@@ -43,25 +44,28 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: radial-gradient(circle at 50% 0%, #112830 0%, var(--bg-page) 65%);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
   direction: rtl;
   min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background:
+    radial-gradient(900px 460px at 85% -6%, rgba(20, 184, 166, 0.14), transparent 60%),
+    radial-gradient(700px 420px at 12% 8%, rgba(45, 212, 191, 0.08), transparent 55%),
+    var(--bg-page);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Container */
+/* Containers */
 .quiz-container,
 .container,
 .quiz-wrapper,
 main {
-  max-width: 960px;
-  margin: 28px auto;
-  padding: 0 16px 48px;
+  max-width: 980px;
+  margin: 26px auto 52px;
+  padding: 0 16px;
 }
 
-/* Header Card */
+/* Header Card (matches Arabic reference) */
 .quiz-header,
 .header-card {
   background: linear-gradient(180deg, var(--bg-card-elevated) 0%, var(--bg-card) 100%);
@@ -69,7 +73,7 @@ main {
   border-radius: var(--radius-card);
   padding: 22px 26px;
   box-shadow: var(--shadow-card);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .unit-badge,
@@ -83,17 +87,17 @@ main {
   padding: 5px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
-  background: rgba(16, 46, 52, 0.78);
+  background: rgba(13, 46, 50, 0.85);
   color: var(--accent-text);
   font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
 }
 
 .quiz-title,
 h1 {
   margin: 0 0 6px;
-  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
   font-weight: 800;
   color: var(--text-primary);
   line-height: 1.35;
@@ -106,21 +110,29 @@ h1 {
   font-size: 0.95rem;
 }
 
-/* Progress Bar */
+/* Progress Card / Bar */
 .progress-row,
-.progress-bar-wrap {
+.progress-bar-wrap,
+.progress-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin: 18px 0 14px;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 16px 22px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, var(--bg-card-elevated) 0%, var(--bg-card) 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
 }
 
 .progress-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+  gap: 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent-text);
 }
 
 .progress-track,
@@ -148,7 +160,7 @@ h1 {
   background: linear-gradient(180deg, var(--bg-card-elevated) 0%, var(--bg-card) 100%);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
-  padding: 28px 30px;
+  padding: 26px 28px;
   box-shadow: var(--shadow-card);
 }
 
@@ -156,23 +168,28 @@ h1 {
 .question-type-tag,
 .question-type {
   color: var(--accent-text);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  margin-bottom: 8px;
-  display: block;
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-subtle);
 }
 
 .question-text,
 .question-title,
 #question-text {
-  font-size: clamp(1.08rem, 1.8vw, 1.3rem);
+  font-size: clamp(1.08rem, 1.8vw, 1.32rem);
   font-weight: 700;
   color: var(--text-primary);
-  margin: 0 0 20px;
+  margin: 4px 0 20px;
   line-height: 1.65;
 }
 
-/* Options List: vertical single-column by default so Arabic choices never crunch */
+/* Options List */
 .options-list,
 .options-grid,
 .options,
@@ -184,11 +201,10 @@ h1 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  margin: 14px 0 20px;
+  margin: 14px 0 18px;
   width: 100%;
 }
 
-/* Optional 2-column mode only when explicitly requested */
 .options-grid.two-col,
 .options-list.two-col {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -222,7 +238,7 @@ h1 {
   white-space: normal;
   overflow-wrap: anywhere;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
 }
 
 .option-btn:hover:not(:disabled),
@@ -232,8 +248,10 @@ h1 {
 .options-grid > :hover:not(:disabled) {
   background: var(--bg-option-hover);
   border-color: var(--border-strong);
+  transform: translateY(-1px);
 }
 
+/* Radio-like indicator matching Arabic layout */
 .option-btn::before,
 .option-item::before,
 .choice-btn::before {
@@ -242,9 +260,9 @@ h1 {
   height: 14px;
   min-width: 14px;
   border-radius: 50%;
-  border: 2px solid rgba(159, 183, 188, 0.55);
-  background: rgba(11, 22, 26, 0.5);
-  transition: all 0.2s ease;
+  border: 2px solid rgba(155, 184, 190, 0.65);
+  background: rgba(7, 19, 24, 0.55);
+  transition: all 0.18s ease;
 }
 
 .option-btn.selected,
@@ -303,7 +321,14 @@ h1 {
   background: var(--wrong-border);
 }
 
-/* Feedback Line */
+/* Feedback Line — hidden when empty to avoid stray dark bar */
+.feedback:empty,
+.feedback-msg:empty,
+.explanation:empty,
+#feedback:empty {
+  display: none;
+}
+
 .feedback,
 .feedback-msg,
 .explanation,
@@ -311,7 +336,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 16px;
+  margin-top: 14px;
   padding: 12px 16px;
   border-radius: var(--radius-option);
   border: 1px solid rgba(248, 113, 113, 0.45);
@@ -324,7 +349,7 @@ h1 {
 .feedback.correct,
 .feedback-msg.correct {
   background: rgba(16, 108, 86, 0.26);
-  border-color: rgba(52, 211, 153, 0.5);
+  border-color: rgba(52, 211, 153, 0.52);
   color: #a7f3d0;
 }
 
@@ -338,7 +363,7 @@ h1 {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 22px;
+  margin-top: 18px;
 }
 
 .btn,
@@ -354,8 +379,9 @@ button.primary {
   font-size: 0.98rem;
   font-weight: 700;
   cursor: pointer;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
-  color: #06201b;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%) !important;
+  color: #041d19 !important;
+  box-shadow: 0 8px 20px rgba(20, 184, 166, 0.25);
   transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
 }
 
@@ -371,14 +397,16 @@ button.primary {
 .btn-next:disabled,
 .next-btn:disabled,
 #next-btn:disabled {
-  opacity: 0.45;
+  opacity: 0.55;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .btn-secondary {
-  background: transparent;
-  color: var(--text-primary);
+  background: transparent !important;
+  color: var(--text-primary) !important;
   border: 1px solid var(--border-subtle);
+  box-shadow: none;
 }
 
 @media (max-width: 640px) {
@@ -387,8 +415,11 @@ button.primary {
   .card,
   #quiz-card,
   .quiz-header,
-  .header-card {
-    padding: 20px 18px;
+  .header-card,
+  .progress-row,
+  .progress-bar-wrap,
+  .progress-card {
+    padding: 18px 16px;
   }
 
   .options-grid.two-col,
