@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HeroQuizzes — Professional Dark Turquoise Quiz Theme (RTL)
+   HeroQuizzes — Final Unified Dark Turquoise Theme (RTL)
    File: assets/quiz-theme.css
    ========================================================================== */
 
@@ -7,12 +7,12 @@
   --bg-page: #061116;
   --bg-surface: #0b1c23;
   --bg-surface-2: #102731;
-  --bg-option: rgba(15, 37, 46, 0.82);
-  --bg-option-hover: rgba(21, 53, 66, 0.96);
+  --bg-option: #0f252e;
+  --bg-option-hover: #163643;
 
-  --border-hairline: rgba(94, 234, 212, 0.16);
   --border-card: rgba(94, 234, 212, 0.24);
-  --border-focus: rgba(45, 212, 191, 0.68);
+  --border-option: rgba(148, 210, 218, 0.28);
+  --border-focus: rgba(45, 212, 191, 0.72);
 
   --text-primary: #f1f8f9;
   --text-secondary: #9cb8be;
@@ -20,23 +20,23 @@
 
   --accent: #14b8a6;
   --accent-bright: #2dd4bf;
-  --accent-soft: rgba(20, 184, 166, 0.14);
+  --accent-soft: rgba(20, 184, 166, 0.16);
   --accent-ink: #041d19;
 
-  --success-bg: rgba(16, 185, 129, 0.16);
-  --success-border: rgba(52, 211, 153, 0.85);
-  --success-text: #a7f3d0;
+  --ok-bg: rgba(16, 185, 129, 0.18);
+  --ok-border: rgba(52, 211, 153, 0.88);
+  --ok-text: #a7f3d0;
 
-  --danger-bg: rgba(239, 68, 68, 0.16);
-  --danger-border: rgba(248, 113, 113, 0.85);
-  --danger-text: #fecaca;
+  --err-bg: rgba(239, 68, 68, 0.18);
+  --err-border: rgba(248, 113, 113, 0.88);
+  --err-text: #fecaca;
 
   --radius-xl: 20px;
   --radius-lg: 14px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.34);
-  --shadow-glow: 0 10px 24px rgba(20, 184, 166, 0.22);
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 10px 24px rgba(20, 184, 166, 0.24);
 
   --font-sans: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
 }
@@ -55,7 +55,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 28px 16px 56px;
+  padding: 26px 16px 52px;
   font-family: var(--font-sans);
   color: var(--text-primary);
   background:
@@ -66,7 +66,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Layout Container */
+/* Containers */
 .quiz-container,
 .container,
 .quiz-wrapper,
@@ -79,21 +79,52 @@ main {
   gap: 16px;
 }
 
-/* Header Card */
+/* Cards */
 .quiz-header,
-.header-card {
+.header-card,
+.progress-card,
+.question-card,
+.quiz-card,
+.card,
+#quiz-card {
   background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-xl);
-  padding: 24px 28px;
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-card);
 }
 
+.quiz-header,
+.header-card {
+  padding: 22px 26px;
+}
+
+.progress-row,
+.progress-bar-wrap,
+.progress-card {
+  padding: 14px 22px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.question-card,
+.quiz-card,
+.card,
+#quiz-card {
+  position: relative;
+  padding: 26px 28px;
+}
+
+/* Badges & Tags */
 .unit-badge,
 .meta-pill,
 .quiz-badge,
 .badge,
-.tag {
+.tag,
+.question-section,
+.question-type-tag,
+.question-type {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -102,15 +133,16 @@ main {
   border: 1px solid rgba(45, 212, 191, 0.42);
   background: var(--accent-soft);
   color: var(--accent-bright);
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 700;
   margin-bottom: 12px;
 }
 
+/* Headings & Progress */
 .quiz-title,
 h1 {
   margin: 0 0 6px;
-  font-size: clamp(1.38rem, 2.5vw, 2rem);
+  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1.35;
@@ -122,20 +154,6 @@ h1 {
   margin: 0;
   font-size: 0.96rem;
   color: var(--text-secondary);
-}
-
-/* Progress Card */
-.progress-row,
-.progress-bar-wrap,
-.progress-card {
-  background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
-  padding: 14px 22px;
-  box-shadow: var(--shadow-soft);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 
 .progress-meta {
@@ -166,46 +184,18 @@ h1 {
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Question Card */
-.question-card,
-.quiz-card,
-.card,
-#quiz-card {
-  position: relative;
-  background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-xl);
-  padding: 28px 30px;
-  box-shadow: var(--shadow-soft);
-}
-
-.question-section,
-.question-type-tag,
-.question-type {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 14px;
-  border-radius: var(--radius-pill);
-  background: rgba(20, 184, 166, 0.12);
-  border: 1px solid rgba(45, 212, 191, 0.34);
-  color: var(--accent-bright);
-  font-size: 0.85rem;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-
+/* Question Text */
 .question-text,
 .question-title,
 #question-text {
-  margin: 0 0 22px;
-  font-size: clamp(1.1rem, 1.85vw, 1.34rem);
+  margin: 0 0 20px;
+  font-size: clamp(1.08rem, 1.8vw, 1.32rem);
   font-weight: 700;
   line-height: 1.7;
   color: var(--text-primary);
 }
 
-/* Options Stack */
+/* Options Stack (vertical single-column by default) */
 .options-list,
 .options-grid,
 .options,
@@ -217,10 +207,16 @@ h1 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  margin: 0 0 22px;
+  margin: 0 0 20px;
   width: 100%;
 }
 
+.options-grid.two-col,
+.options-list.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hq-opt,
 .option-btn,
 .option-item,
 .choice-btn,
@@ -232,10 +228,10 @@ h1 {
   position: relative;
   width: 100%;
   max-width: 100%;
-  min-height: 56px;
+  min-height: 54px;
   padding: 14px 18px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(148, 210, 218, 0.22);
+  border: 1px solid var(--border-option);
   background: var(--bg-option);
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -251,26 +247,27 @@ h1 {
   overflow-wrap: anywhere;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   transition:
-    background-color 0.18s ease,
-    border-color 0.18s ease,
-    transform 0.14s ease,
-    box-shadow 0.18s ease;
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.12s ease,
+    box-shadow 0.16s ease;
 }
 
+.hq-opt::before,
 .option-btn::before,
 .option-item::before,
-.choice-btn::before,
-.hq-option::before {
+.choice-btn::before {
   content: "";
-  width: 16px;
-  height: 16px;
-  min-width: 16px;
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
   border-radius: 50%;
-  border: 2px solid rgba(156, 184, 190, 0.65);
+  border: 2px solid rgba(156, 184, 190, 0.72);
   background: rgba(6, 17, 22, 0.65);
-  transition: all 0.18s ease;
+  transition: all 0.16s ease;
 }
 
+.hq-opt:hover:not(:disabled),
 .option-btn:hover:not(:disabled),
 .option-item:hover:not(.disabled),
 .choice-btn:hover:not(:disabled),
@@ -282,6 +279,7 @@ h1 {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
 }
 
+.hq-opt:focus-visible,
 .option-btn:focus-visible,
 .option-item:focus-visible,
 .choice-btn:focus-visible,
@@ -293,77 +291,57 @@ h1 {
   outline-offset: 2px;
 }
 
-/* Selected State */
-.option-btn.selected,
-.option-item.selected,
-.choice-btn.selected,
-.option-btn.active,
-.option-item.active,
+/* Selection & Evaluation States */
+.selected,
+.active,
 [aria-checked="true"] {
-  border-color: var(--accent-bright);
-  background: rgba(20, 184, 166, 0.16);
+  border-color: var(--accent-bright) !important;
+  background: var(--accent-soft) !important;
 }
 
-.option-btn.selected::before,
-.option-item.selected::before,
-.choice-btn.selected::before,
-.option-btn.active::before,
-.option-item.active::before,
-.hq-option.selected::before,
-.hq-option.active::before {
+.selected::before,
+.active::before,
+[aria-checked="true"]::before {
   border-color: var(--accent-bright);
   background: var(--accent-bright);
   box-shadow: inset 0 0 0 3px var(--bg-surface);
 }
 
-/* Correct / Wrong States */
-.option-btn.correct,
-.option-item.correct,
-.choice-btn.correct,
+.correct,
 .is-correct {
-  background: var(--success-bg) !important;
-  border-color: var(--success-border) !important;
-  color: var(--success-text) !important;
+  background: var(--ok-bg) !important;
+  border-color: var(--ok-border) !important;
+  color: var(--ok-text) !important;
 }
 
-.option-btn.correct::before,
-.option-item.correct::before,
-.choice-btn.correct::before,
+.correct::before,
 .is-correct::before {
-  border-color: var(--success-border);
-  background: var(--success-border);
+  border-color: var(--ok-border);
+  background: var(--ok-border);
 }
 
-.option-btn.wrong,
-.option-btn.incorrect,
-.option-item.wrong,
-.option-item.incorrect,
-.choice-btn.wrong,
+.wrong,
+.incorrect,
 .is-wrong {
-  background: var(--danger-bg) !important;
-  border-color: var(--danger-border) !important;
-  color: var(--danger-text) !important;
+  background: var(--err-bg) !important;
+  border-color: var(--err-border) !important;
+  color: var(--err-text) !important;
 }
 
-.option-btn.wrong::before,
-.option-btn.incorrect::before,
-.option-item.wrong::before,
-.option-item.incorrect::before,
-.choice-btn.wrong::before,
+.wrong::before,
+.incorrect::before,
 .is-wrong::before {
-  border-color: var(--danger-border);
-  background: var(--danger-border);
+  border-color: var(--err-border);
+  background: var(--err-border);
 }
 
-/* Feedback Box */
+/* Feedback Box (hidden when empty) */
+.is-empty,
+[hidden],
 .feedback:empty,
 .feedback-msg:empty,
 .explanation:empty,
-#feedback:empty,
-.feedback.is-empty,
-.feedback-msg.is-empty,
-.explanation.is-empty,
-#feedback.is-empty {
+#feedback:empty {
   display: none !important;
 }
 
@@ -377,18 +355,18 @@ h1 {
   margin: 0 0 18px;
   padding: 13px 18px;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--danger-border);
-  background: var(--danger-bg);
-  color: var(--danger-text);
+  border: 1px solid var(--err-border);
+  background: var(--err-bg);
+  color: var(--err-text);
   font-size: 0.95rem;
   font-weight: 600;
 }
 
 .feedback.correct,
 .feedback-msg.correct {
-  border-color: var(--success-border);
-  background: var(--success-bg);
-  color: var(--success-text);
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-text);
 }
 
 /* Actions / Navigation */
@@ -467,6 +445,11 @@ button.primary {
   .progress-bar-wrap,
   .progress-card {
     padding: 12px 16px;
+  }
+
+  .options-grid.two-col,
+  .options-list.two-col {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .quiz-actions,
