@@ -1,17 +1,27 @@
-name: Update Quiz Progress Hooks
+name: Update Quizzes Theme & Hooks
 
 on:
   workflow_dispatch:
     inputs:
       style_mode:
-        description: "التعامل مع <style> الداخلي في ملفات الدراسات الاجتماعية"
-        required: true
-        default: "comment"
+        description: "Legacy <style> handling for Social Studies quizzes (remove | comment | keep)"
+        required: false
+        default: "remove"
         type: choice
         options:
-          - comment
           - remove
+          - comment
           - keep
+      targets:
+        description: "Space-separated target folders"
+        required: false
+        default: "prep3 grade5"
+        type: string
+      dry_run:
+        description: "Preview changes without committing"
+        required: false
+        default: "false"
+        type: boolean
 
 permissions:
   contents: write
@@ -21,202 +31,145 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
-      - name: Run quiz hook updater
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Update quiz HTML files
+        id: update_quiz
         env:
-          STYLE_MODE: ${{ inputs.style_mode || 'comment' }}
+          STYLE_MODE: ${{ inputs.style_mode || 'remove' }}
+          TARGETS: ${{ inputs.targets || 'prep3 grade5' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
         run: |
-          python3 - <<'EOF'
+          python - <<'PY'
           import os
           import re
           from pathlib import Path
 
-          ROOT = Path(".")
-          TARGET_FOLDERS = ["prep3", "grade5"]
-          STYLE_MODE = os.environ.get("STYLE_MODE", "comment").lower()
+          repo_root = Path(".").resolve()
+          style_mode = os.environ.get("STYLE_MODE", "remove").strip().lower()
+          if style_mode not in {"remove", "comment", "keep"}:
+              style_mode = "remove"
 
-          THEME_CSS_ASSET = Path("assets/quiz-theme.css")
-          THEME_JS_ASSET = Path("assets/quiz-theme.js")
-          CORRECT_MP3_ASSET = Path("assets/correct.mp3")
-          WRONG_MP3_ASSET = Path("assets/wrong.mp3")
-          PROGRESS_ASSET = (
-              Path("assets/quiz-progress.js")
-              if (ROOT / "assets/quiz-progress.js").exists()
-              else Path("quiz-progress.js")
-          )
+          dry_run = os.environ.get("DRY_RUN", "false").strip().lower() == "true"
+          targets = [t.strip() for t in os.environ.get("TARGETS", "prep3 grade5").split() if t.strip()]
 
-          HOOK_CALL = (
-              '      if (window.HeroQuizProgress) {\n'
-              '        const _score = typeof score !== "undefined" ? Number(score) : undefined;\n'
-              '        const _total = typeof activeQuestions !== "undefined" && Array.isArray(activeQuestions)\n'
-              '          ? activeQuestions.length\n'
-              '          : (typeof ALL_QUESTIONS !== "undefined" && Array.isArray(ALL_QUESTIONS) ? ALL_QUESTIONS.length : undefined);\n'
-              '        window.HeroQuizProgress.markCompleted({ score: _score, total: _total });\n'
-              '      }\n'
-          )
+          style_block_re = re.compile(r"<style\b[^>]*>.*?</style>", flags=re.S | re.I)
+          broken_arrow_line_re = re.compile(r"^\s*(?:<--\s*)+.*$", flags=re.M)
+          stray_arrow_seq_re = re.compile(r"(?:<--\s*){2,}")
+          link_re = re.compile(r'<link[^>]+data-hq-theme=["\']1["\'][^>]*>\s*', flags=re.I)
+          script_re = re.compile(r'<script[^>]+data-hq-theme=["\']1["\'][^>]*>\s*</script>\s*', flags=re.I)
+          progress_hook_re = re.compile(r'<script[^>]+data-hq-progress=["\']1["\'][^>]*>\s*</script>\s*', flags=re.I)
 
-          RESULT_FUNC_PATTERNS = [
-              r"(function\s+showResult\s*\([^)]*\)\s*\{)",
-              r"(function\s+finishQuiz\s*\([^)]*\)\s*\{)",
-              r"(function\s+renderResult\s*\([^)]*\)\s*\{)",
-          ]
+          def is_social_quiz(path: Path) -> bool:
+              parts = {p.lower() for p in path.parts}
+              name = path.name.lower()
+              return "social" in parts or "social" in name or "دراسات" in name
 
-          SOUND_PATH_PATTERN = re.compile(
-              r'(["\'])(?:(?:\./|\.\./)+|(?:assets/)?)?(correct|wrong)\.mp3(?:\?[^"\']*)?\1',
-              re.IGNORECASE,
-          )
+          def rel_asset_path(html_path: Path, asset_rel: str) -> str:
+              rel = os.path.relpath(repo_root / asset_rel, start=html_path.parent)
+              return rel.replace(os.sep, "/")
 
-          STYLE_BLOCK_PATTERN = re.compile(
-              r"<style\b[^>]*>.*?</style\s*>",
-              flags=re.IGNORECASE | re.DOTALL,
-          )
+          def inject_in_head(html: str, snippet: str) -> str:
+              if re.search(r"</head>", html, flags=re.I):
+                  return re.sub(r"</head>", f"{snippet}\n</head>", html, count=1, flags=re.I)
+              return f"{snippet}\n{html}"
 
-          def rel_asset(html_file: Path, asset_path: Path) -> str:
-              rel = os.path.relpath(ROOT / asset_path, start=html_file.parent)
-              return Path(rel).as_posix()
+          def inject_before_body_end(html: str, snippet: str) -> str:
+              if re.search(r"</body>", html, flags=re.I):
+                  return re.sub(r"</body>", f"{snippet}\n</body>", html, count=1, flags=re.I)
+              return f"{html}\n{snippet}"
 
-          def is_social_quiz(html_file: Path) -> bool:
-              posix = html_file.as_posix().lower()
-              return "/social/" in posix or "الدراسات الاجتماعية" in html_file.as_posix()
+          changed_files = []
+          removed_arrows_count = 0
 
-          updated = []
-          for folder in TARGET_FOLDERS:
-              base = ROOT / folder
-              if not base.exists():
+          for target in targets:
+              target_dir = repo_root / target
+              if not target_dir.exists():
                   continue
 
-              for html_file in sorted(base.rglob("*.html")):
-                  text = html_file.read_text(encoding="utf-8", errors="ignore")
-                  before = text
+              for html_path in sorted(target_dir.rglob("*.html")):
+                  original = html_path.read_text(encoding="utf-8", errors="replace")
+                  updated = original
 
-                  theme_css_href = rel_asset(html_file, THEME_CSS_ASSET)
-                  theme_js_src = rel_asset(html_file, THEME_JS_ASSET)
-                  correct_href = rel_asset(html_file, CORRECT_MP3_ASSET)
-                  wrong_href = rel_asset(html_file, WRONG_MP3_ASSET)
-                  progress_src = rel_asset(html_file, PROGRESS_ASSET)
+                  # 1) Clean broken <-- artifacts leaked from earlier comment-based disabling
+                  updated, n1 = broken_arrow_line_re.subn("", updated)
+                  updated, n2 = stray_arrow_seq_re.subn("", updated)
+                  removed_arrows_count += n1 + n2
 
-                  theme_link = f'  <link rel="stylesheet" href="{theme_css_href}" data-hq-theme="1" />'
-                  theme_js_script = f'  <script src="{theme_js_src}" data-hq-theme-js="1"></script>'
-                  progress_script = f'  <script src="{progress_src}" data-hq-progress="1"></script>'
+                  # 2) Handle legacy <style> blocks (default: remove for Social Studies to keep HTML clean)
+                  if is_social_quiz(html_path):
+                      if style_mode == "remove":
+                          updated = style_block_re.sub("", updated)
+                      elif style_mode == "comment":
+                          def _comment_style(m):
+                              inner = m.group(0).replace("<!--", "<! - -").replace("-->", "- - >")
+                              return f"<!-- hq-legacy-style: {inner} -->"
+                          updated = style_block_re.sub(_comment_style, updated)
 
-                  # 0) تعطيل أو إزالة <style> القديم في ملفات الدراسات الاجتماعية فقط
-                  if is_social_quiz(html_file) and STYLE_MODE != "keep":
-                      if STYLE_MODE == "remove":
-                          text = STYLE_BLOCK_PATTERN.sub("", text)
-                      else:
-                          def _comment_style(match: re.Match) -> str:
-                              block = match.group(0)
-                              if "data-hq-keep-style" in block:
-                                  return block
-                              safe_block = block.replace("--", "—")
-                              return f"<!-- old-style-disabled: {safe_block} -->"
-                          text = STYLE_BLOCK_PATTERN.sub(_comment_style, text)
+                  # 3) Normalize theme <link>, progress hook, and theme <script>
+                  css_href = rel_asset_path(html_path, "assets/quiz-theme.css")
+                  js_href = rel_asset_path(html_path, "assets/quiz-theme.js")
+                  progress_href = rel_asset_path(html_path, "assets/quiz-progress.js")
 
-                  # 1) توحيد مسارات الصوت (correct.mp3 / wrong.mp3)
-                  def _replace_sound(match: re.Match) -> str:
-                      quote = match.group(1)
-                      kind = match.group(2).lower()
-                      target = correct_href if kind == "correct" else wrong_href
-                      return f"{quote}{target}{quote}"
+                  updated = link_re.sub("", updated)
+                  updated = script_re.sub("", updated)
 
-                  text = SOUND_PATH_PATTERN.sub(_replace_sound, text)
+                  css_tag = f'  <link rel="stylesheet" href="{css_href}" data-hq-theme="1" />'
+                  updated = inject_in_head(updated, css_tag)
 
-                  # 2) إزالة أي روابط قديمة أو مكررة لـ quiz-theme.css
-                  text = re.sub(
-                      r'[ \t]*<link[^>]*quiz-theme\.css[^>]*>\s*\n?',
-                      "",
-                      text,
-                      flags=re.IGNORECASE,
+                  if (repo_root / "assets/quiz-progress.js").exists() and not progress_hook_re.search(updated):
+                      prog_tag = f'  <script src="{progress_href}" data-hq-progress="1" defer></script>'
+                      updated = inject_before_body_end(updated, prog_tag)
+
+                  js_tag = f'  <script src="{js_href}" data-hq-theme="1" defer></script>'
+                  updated = inject_before_body_end(updated, js_tag)
+
+                  # 4) Fix common relative audio paths if present
+                  updated = re.sub(
+                      r'(src=["\'])(?:\.\./)+assets/audio/',
+                      lambda m: m.group(1) + rel_asset_path(html_path, "assets/audio").rstrip("/") + "/",
+                      updated,
+                      flags=re.I,
                   )
 
-                  # 3) إدراج الرابط الموحد لـ CSS في نهاية <head>
-                  if re.search(r"</head>", text, flags=re.IGNORECASE):
-                      text = re.sub(
-                          r"</head>",
-                          f"{theme_link}\n</head>",
-                          text,
-                          count=1,
-                          flags=re.IGNORECASE,
-                      )
-                  elif re.search(r"<body[^>]*>", text, flags=re.IGNORECASE):
-                      text = re.sub(
-                          r"(<body[^>]*>)",
-                          rf"\1\n{theme_link}",
-                          text,
-                          count=1,
-                          flags=re.IGNORECASE,
-                      )
+                  # Collapse excessive blank lines left by removals
+                  updated = re.sub(r"\n{3,}", "\n\n", updated)
 
-                  # 4) حقن/تحديث quiz-theme.js قبل quiz-progress.js أو قبل </body>
-                  if 'data-hq-theme-js="1"' in text:
-                      text = re.sub(
-                          r'[ \t]*<script[^>]*data-hq-theme-js="1"[^>]*>\s*</script>',
-                          theme_js_script,
-                          text,
-                          count=1,
-                          flags=re.IGNORECASE,
-                      )
-                  elif "quiz-theme.js" not in text:
-                      if re.search(r'<script[^>]*quiz-progress\.js[^>]*>\s*</script>', text, flags=re.IGNORECASE):
-                          text = re.sub(
-                              r'([ \t]*<script[^>]*quiz-progress\.js[^>]*>\s*</script>)',
-                              theme_js_script + r"\n\1",
-                              text,
-                              count=1,
-                              flags=re.IGNORECASE,
-                          )
-                      elif re.search(r"</body>", text, flags=re.IGNORECASE):
-                          text = re.sub(
-                              r"</body>",
-                              f"{theme_js_script}\n</body>",
-                              text,
-                              count=1,
-                              flags=re.IGNORECASE,
-                          )
+                  if updated != original:
+                      changed_files.append(str(html_path.relative_to(repo_root)))
+                      if not dry_run:
+                          html_path.write_text(updated, encoding="utf-8")
 
-                  # 5) تحديث/إضافة سكريبت التقدم قبل </body>
-                  if 'data-hq-progress="1"' in text:
-                      text = re.sub(
-                          r'[ \t]*<script[^>]*data-hq-progress="1"[^>]*>\s*</script>',
-                          progress_script,
-                          text,
-                          count=1,
-                          flags=re.IGNORECASE,
-                      )
-                  elif "quiz-progress.js" not in text and re.search(r"</body>", text, flags=re.IGNORECASE):
-                      text = re.sub(
-                          r"</body>",
-                          f"{progress_script}\n</body>",
-                          text,
-                          count=1,
-                          flags=re.IGNORECASE,
-                      )
+          print(f"Style mode: {style_mode}")
+          print(f"Dry run: {dry_run}")
+          print(f"Changed files ({len(changed_files)}):")
+          for f in changed_files:
+              print(f" - {f}")
+          print(f"Cleaned <-- artifacts: {removed_arrows_count}")
 
-                  # 6) حقن hook إكمال الاختبار مرة واحدة
-                  if "HeroQuizProgress.markCompleted" not in text:
-                      for pat in RESULT_FUNC_PATTERNS:
-                          if re.search(pat, text):
-                              text = re.sub(pat, r"\1\n" + HOOK_CALL, text, count=1)
-                              break
-
-                  if text != before:
-                      html_file.write_text(text, encoding="utf-8")
-                      updated.append(str(html_file))
-
-          print(f"Updated {len(updated)} files (style_mode={STYLE_MODE}):")
-          for f in updated:
-              print(" -", f)
-          EOF
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as s:
+                  s.write(f"### Quiz Theme Update Summary\n")
+                  s.write(f"- **Style mode:** `{style_mode}`\n")
+                  s.write(f"- **Updated files:** `{len(changed_files)}`\n")
+                  s.write(f"- **Cleaned `<--` artifacts:** `{removed_arrows_count}`\n")
+          PY
 
       - name: Commit and push changes
+        if: ${{ inputs.dry_run != 'true' }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --staged --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "fix: sync theme assets, hooks, and social styles for prep3 and grade5"
-            git push
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(quizzes): unify theme, remove legacy styles, and clean artifacts"
+          git push
