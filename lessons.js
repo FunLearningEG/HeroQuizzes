@@ -1411,6 +1411,16 @@ const LESSONS = [
     "path": "grade5/english/35-English-Final-Review.html"
   },
   {
+    "id": "g5-connect-plus-final-review",
+    "stage": "grade5",
+    "stageLabel": "الصف الخامس الابتدائي",
+    "subject": "connect-plus",
+    "subjectLabel": "Connect Plus",
+    "unit": "Final Review",
+    "title": "Term 1 Final Review Quiz (Connect Plus)",
+    "path": "grade5/english - connect plus/English-Connect-Plus-Final-Review.html"
+  },
+  {
     "id": "prep3-science-u1-l1",
     "stage": "prep3",
     "stageLabel": "الصف الثالث الإعدادي",
