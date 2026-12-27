@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 5 English — Term 1 Final Review</title>
+  <link rel="stylesheet" href="../assets/quiz-theme.css" data-hq-theme="1" />
+  <style>
+    /* Full self-contained Dark Turquoise HeroQuizzes Theme (LTR for English) */
+    :root {
+      --bg-page: #061116;
+      --bg-surface: #0b1c23;
+      --bg-surface-2: #102731;
+      --bg-option: #0f252e;
+      --bg-option-hover: #163643;
+      --border-card: rgba(94, 234, 212, 0.24);
+      --border-option: rgba(148, 210, 218, 0.28);
+      --border-focus: rgba(45, 212, 191, 0.72);
+      --text-primary: #f1f8f9;
+      --text-secondary: #9cb8be;
+      --accent: #14b8a6;
+      --accent-bright: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.16);
+      --accent-ink: #041d19;
+      --ok-bg: rgba(16, 185, 129, 0.18);
+      --ok-border: rgba(52, 211, 153, 0.88);
+      --ok-text: #a7f3d0;
+      --err-bg: rgba(239, 68, 68, 0.18);
+      --err-border: rgba(248, 113, 113, 0.88);
+      --err-text: #fecaca;
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.35);
+      --shadow-glow: 0 10px 24px rgba(20, 184, 166, 0.24);
+      --font-sans: "Segoe UI", Tahoma, "Cairo", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      direction: ltr;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 26px 16px 52px;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background:
+        radial-gradient(950px 440px at 80% -8%, rgba(45, 212, 191, 0.14), transparent 62%),
+        radial-gradient(680px 380px at 15% 6%, rgba(20, 184, 166, 0.08), transparent 58%),
+        var(--bg-page);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .quiz-container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quiz-header,
+    .progress-card,
+    .question-card {
+      background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+    }
+
+    .quiz-header {
+      padding: 22px 26px;
+    }
+
+    .progress-card {
+      padding: 16px 22px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .question-card {
+      padding: 26px 28px;
+    }
+
+    .unit-badge,
+    .question-type-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(45, 212, 191, 0.42);
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .quiz-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .quiz-subtitle {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: 1px solid rgba(94, 234, 212, 0.28);
+      background: rgba(15, 37, 46, 0.85);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-tab:hover {
+      border-color: var(--border-focus);
+      color: var(--text-primary);
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%);
+      color: var(--accent-ink);
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(20, 184, 166, 0.25);
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: var(--accent-bright);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 100%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .passage-box {
+      background: rgba(6, 17, 22, 0.55);
+      border: 1px solid rgba(94, 234, 212, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      line-height: 1.75;
+      color: #d8ecee;
+      font-size: 0.98rem;
+    }
+
+    .passage-title {
+      font-weight: 800;
+      color: var(--accent-bright);
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .word-chip {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #e6fffa;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .question-text {
+      margin: 0 0 20px;
+      font-size: clamp(1.08rem, 1.8vw, 1.28rem);
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin: 0 0 18px;
+      width: 100%;
+    }
+
+    .options-list.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hq-opt {
+      appearance: none;
+      position: relative;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-option);
+      background: var(--bg-option);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .hq-opt::before {
+      content: "";
+      width: 15px;
+      height: 15px;
+      min-width: 15px;
+      border-radius: 50%;
+      border: 2px solid rgba(156, 184, 190, 0.72);
+      background: rgba(6, 17, 22, 0.65);
+      transition: all 0.16s ease;
+    }
+
+    .hq-opt:hover:not(:disabled) {
+      background: var(--bg-option-hover);
+      border-color: var(--border-focus);
+      transform: translateY(-1px);
+    }
+
+    .hq-opt.correct {
+      background: var(--ok-bg) !important;
+      border-color: var(--ok-border) !important;
+      color: var(--ok-text) !important;
+    }
+
+    .hq-opt.correct::before {
+      border-color: var(--ok-border);
+      background: var(--ok-border);
+    }
+
+    .hq-opt.wrong {
+      background: var(--err-bg) !important;
+      border-color: var(--err-border) !important;
+      color: var(--err-text) !important;
+    }
+
+    .hq-opt.wrong::before {
+      border-color: var(--err-border);
+      background: var(--err-border);
+    }
+
+    .input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .text-answer {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 210, 218, 0.32);
+      background: rgba(6, 17, 22, 0.72);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .text-answer:focus {
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.25);
+    }
+
+    [hidden],
+    .is-empty {
+      display: none !important;
+    }
+
+    .feedback {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      padding: 13px 18px;
+      border-radius: var(--radius-lg);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .feedback.correct {
+      border: 1px solid var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .feedback.wrong {
+      border: 1px solid var(--err-border);
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .inline-nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 11px 28px;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%);
+      color: var(--accent-ink);
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid rgba(94, 234, 212, 0.32);
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .result-card {
+      text-align: center;
+      padding: 36px 24px;
+    }
+
+    .result-score {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--accent-bright);
+      margin: 8px 0;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 12px 40px;
+      }
+      .quiz-header,
+      .question-card {
+        padding: 20px 18px;
+      }
+      .options-list.two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .quiz-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+      .inline-nav {
+        width: 100%;
+      }
+      .inline-nav .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <!-- Header Card -->
+    <header class="quiz-header">
+      <span class="unit-badge">Grade 5 • Term 1 • Final Review</span>
+      <h1 class="quiz-title">English Final Review Quiz — Term 1</h1>
+      <p class="quiz-subtitle">Interactive question bank covering Multiple Choice (1–60), Reading Comprehension, Read &amp; Complete, Put in Order, and Models (1–6) with instant feedback.</p>
+    </header>
+
+    <!-- Progress & Section Card -->
+    <section class="progress-card">
+      <div class="mode-bar">
+        <div class="mode-tabs" id="mode-tabs">
+          <button type="button" class="mode-tab active" data-section="all">All</button>
+          <button type="button" class="mode-tab" data-section="mcq">Choose (1–60)</button>
+          <button type="button" class="mode-tab" data-section="reading">Reading</button>
+          <button type="button" class="mode-tab" data-section="complete">Read &amp; Complete</button>
+          <button type="button" class="mode-tab" data-section="order">Put in Order</button>
+          <button type="button" class="mode-tab" data-section="models">Models (1–6)</button>
+        </div>
+        <span class="score-pill" id="live-score">Score: 0 / 0</span>
+      </div>
+
+      <div class="progress-meta">
+        <span id="progress-label">Question 1 of 1</span>
+        <span>Instant Feedback • Single Question Mode</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 1%;"></div>
+      </div>
+    </section>
+
+    <!-- Question Card -->
+    <main class="question-card" id="quiz-card">
+      <span class="question-type-tag" id="question-section">Choose the correct answer</span>
+
+      <div class="passage-box" id="passage-box" hidden>
+        <div class="passage-title" id="passage-title"></div>
+        <div class="word-bank" id="word-bank" hidden></div>
+        <div id="passage-body"></div>
+      </div>
+
+      <div class="question-text" id="question-text"></div>
+
+      <div class="options-list" id="options-list"></div>
+
+      <div class="input-wrap" id="input-wrap" hidden>
+        <input type="text" class="text-answer" id="text-answer" placeholder="Type your answer here..." />
+        <button type="button" class="btn" id="check-text-btn" style="align-self:flex-start;">Check Answer</button>
+      </div>
+
+      <div class="feedback is-empty" id="feedback" hidden></div>
+
+      <div class="quiz-actions">
+        <button type="button" class="btn btn-ghost" id="prev-btn">Previous</button>
+        <div class="inline-nav">
+          <button type="button" class="btn" id="next-btn" disabled>Next</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Result Card -->
+    <section class="question-card result-card" id="result-card" hidden>
+      <span class="unit-badge">Quiz Complete</span>
+      <h2 class="quiz-title">Your Final Score</h2>
+      <div class="result-score" id="final-score">0 / 0</div>
+      <p class="quiz-subtitle" id="final-message"></p>
+      <div class="result-actions">
+        <button type="button" class="btn" id="retry-wrong-btn" hidden>Retry Wrong Questions</button>
+        <button type="button" class="btn btn-ghost" id="review-wrong-btn" hidden>Review Wrong Answers</button>
+        <button type="button" class="btn btn-ghost" id="retry-btn">Try Again</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="../assets/quiz-progress.js" data-hq-progress="1" defer></script>
+  <script src="../assets/quiz-theme.js" data-hq-theme="1" defer></script>
+  <script>
+    const QUESTIONS = [
+      // === MCQ 1 - 60 ===
+      { section: "mcq", tag: "Choose • 1", q: "1. Small fish eat _____ in the Nile River.", opts: ["birds", "water weeds", "crocodiles", "big fish"], ans: 1 },
+      { section: "mcq", tag: "Choose • 2", q: "2. _____ is called the king of the Nile.", opts: ["Birds", "Fish", "Insects", "Crocodile"], ans: 3 },
+      { section: "mcq", tag: "Choose • 3", q: "3. The small fish in the Nile River are _____.", opts: ["scary", "colorful", "very large", "hunting crocodiles"], ans: 1 },
+      { section: "mcq", tag: "Choose • 4", q: "4. Birds eat small fish, _____ and even plants near the river.", opts: ["insects", "crocodiles", "water weeds", "animals"], ans: 0 },
+      { section: "mcq", tag: "Choose • 5", q: "5. Which of these animals is NOT living in or near the Nile River in Lesson 1?", opts: ["Crocodiles", "Birds", "Hippos", "Small fish"], ans: 2 },
+      { section: "mcq", tag: "Choose • 6", q: "6. Lizards eat _____ to get energy in the desert.", opts: ["plants", "rats", "insects", "camels"], ans: 2 },
+      { section: "mcq", tag: "Choose • 7", q: "7. Owls usually come out _____ in the desert.", opts: ["during the day", "at night", "when it's hot", "when it rains"], ans: 1 },
+      { section: "mcq", tag: "Choose • 8", q: "8. Tom made crowns from _____ when he was young.", opts: ["tree branches", "tree leaves", "tree apples", "tree trunk"], ans: 1 },
+      { section: "mcq", tag: "Choose • 9", q: "9. In the word \"branches,\" what is the consonant cluster?", opts: ["-es", "br-", "-an", "-ch"], ans: 1 },
+      { section: "mcq", tag: "Choose • 10", q: "10. Which word has the consonant cluster 'cr-'?", opts: ["Black", "Plant", "Crops", "Drink"], ans: 2 },
+      { section: "mcq", tag: "Choose • 11", q: "11. _____ helps make our bodies strong.", opts: ["Swimming", "Traveling", "Reading", "Cooking"], ans: 0 },
+      { section: "mcq", tag: "Choose • 12", q: "12. The _____ help us breathe in oxygen.", opts: ["arms", "legs", "lungs", "eyes"], ans: 2 },
+      { section: "mcq", tag: "Choose • 13", q: "13. Taking time to relax and sleep well is good for your _____.", opts: ["lunch box", "bicycle", "washing machine", "mental health"], ans: 3 },
+      { section: "mcq", tag: "Choose • 14", q: "14. The _____ beats to send blood around the body.", opts: ["lungs", "muscles", "heart", "stomach"], ans: 2 },
+      { section: "mcq", tag: "Choose • 15", q: "15. Deep breathing and playing outside can reduce _____.", opts: ["fun", "price", "stress", "water"], ans: 2 },
+      { section: "mcq", tag: "Choose • 16", q: "16. Do you have _____ questions?", opts: ["any", "an", "some", "a"], ans: 0 },
+      { section: "mcq", tag: "Choose • 17", q: "17. Blood carries _____ and nutrients to every body cell.", opts: ["stress", "nerves", "oxygen", "teeth"], ans: 2 },
+      { section: "mcq", tag: "Choose • 18", q: "18. _____ are tubes that carry blood through the body.", opts: ["Blood vessels", "Lungs", "Bones", "Stomach"], ans: 0 },
+      { section: "mcq", tag: "Choose • 19", q: "19. Blood carries _____ products like carbon dioxide.", opts: ["plastic", "glasses", "food", "waste"], ans: 3 },
+      { section: "mcq", tag: "Choose • 20", q: "20. The heart is a strong _____ that keeps us alive.", opts: ["tool", "muscle", "machine", "tongue"], ans: 1 },
+      { section: "mcq", tag: "Choose • 21", q: "21. Take care of your heart by eating _____ food.", opts: ["salty", "fatty", "good", "hot"], ans: 2 },
+      { section: "mcq", tag: "Choose • 22", q: "22. Playing sports is beneficial for _____.", opts: ["gaining weight quickly", "feeling tired all day", "reducing anxiety", "watching TV"], ans: 2 },
+      { section: "mcq", tag: "Choose • 23", q: "23. Sports have a mental benefit for _____.", opts: ["boosting mood", "gaining weight", "sleeping more", "watching TV"], ans: 0 },
+      { section: "mcq", tag: "Choose • 24", q: "24. Sports help improve _____.", opts: ["physical strength and confidence", "laziness and fear", "anger and stress", "cooking and cleaning"], ans: 0 },
+      { section: "mcq", tag: "Choose • 25", q: "25. To stay healthy, you should wash your _____ before and after eating.", opts: ["eyes", "legs", "hands", "ears"], ans: 2 },
+      { section: "mcq", tag: "Choose • 26", q: "26. _____ helps you lose weight and makes your bones stronger.", opts: ["Drink water", "Brush teeth", "Sleep early", "Exercise regularly"], ans: 3 },
+      { section: "mcq", tag: "Choose • 27", q: "27. Brush your teeth daily with _____ to stay healthy.", opts: ["water", "soap", "toothbrush", "salt"], ans: 2 },
+      { section: "mcq", tag: "Choose • 28", q: "28. Eating _____ and vegetables gives you important vitamins.", opts: ["cakes", "biscuits", "rice", "fruits"], ans: 3 },
+      { section: "mcq", tag: "Choose • 29", q: "29. Children should _____ to stay healthy and active.", opts: ["eat late", "sleep early", "wake up late", "drink soda"], ans: 1 },
+      { section: "mcq", tag: "Choose • 30", q: "30. _____ is a large amount of water covering dry land.", opts: ["Drought", "Flood", "Wildfire", "Sandstorm"], ans: 1 },
+      { section: "mcq", tag: "Choose • 31", q: "31. A long time without rain is called a _____.", opts: ["thunderstorm", "flood", "wildfire", "drought"], ans: 3 },
+      { section: "mcq", tag: "Choose • 32", q: "32. A _____ burns through forests and homes.", opts: ["flood", "drought", "wildfire", "sandstorm"], ans: 2 },
+      { section: "mcq", tag: "Choose • 33", q: "33. In a thunderstorm, children might be afraid of _____.", opts: ["the wind", "the lightning", "the heat", "the sand"], ans: 1 },
+      { section: "mcq", tag: "Choose • 34", q: "34. What is it called when a lot of water covers dry land?", opts: ["Sandstorm", "Heatwave", "Flood", "Drought"], ans: 2 },
+      { section: "mcq", tag: "Choose • 35", q: "35. Which extreme weather event involves dangerously high temperatures for many days?", opts: ["Flood", "Sandstorm", "Heatwave", "Drought"], ans: 2 },
+      { section: "mcq", tag: "Choose • 36", q: "36. The \"beginning\" in a fiction story is usually about:", opts: ["Solving the problem", "Introducing characters and setting", "The most exciting part", "The problem or challenge"], ans: 1 },
+      { section: "mcq", tag: "Choose • 37", q: "37. The \"climax\" of a story is:", opts: ["When the problem is solved", "The introduction of characters", "The most exciting part", "The end of the story"], ans: 2 },
+      { section: "mcq", tag: "Choose • 38", q: "38. A \"drought\" is:", opts: ["A period of heavy rain", "A long period of no rain", "A sudden flood", "A strong wind"], ans: 1 },
+      { section: "mcq", tag: "Choose • 39", q: "39. Which of these is NOT a type of extreme weather discussed in Unit 3?", opts: ["Blizzard", "Drought", "Wildfire", "Heatwave"], ans: 0 },
+      { section: "mcq", tag: "Choose • 40", q: "40. The thick part of a tree is called the _____.", opts: ["branch", "trunk", "leaf", "root"], ans: 1 },
+      { section: "mcq", tag: "Choose • 41", q: "41. A _____ person only thinks about himself.", opts: ["kind", "selfish", "helpful", "friendly"], ans: 1 },
+      { section: "mcq", tag: "Choose • 42", q: "42. We use our _____ to lift heavy things.", opts: ["bones", "muscles", "skin", "hair"], ans: 1 },
+      { section: "mcq", tag: "Choose • 43", q: "43. Sleeping well and relaxing is good for your _____.", opts: ["mental health", "shoes size", "homework", "lunch box"], ans: 0 },
+      { section: "mcq", tag: "Choose • 44", q: "44. Swimming makes your _____ strong.", opts: ["muscles", "bones", "lungs", "heart"], ans: 0 },
+      { section: "mcq", tag: "Choose • 45", q: "45. You can buy fresh bread and cakes from the _____.", opts: ["restaurant", "coffee shop", "theme park", "bakery"], ans: 3 },
+      { section: "mcq", tag: "Choose • 46", q: "46. He trains three times a week at the fitness _____.", opts: ["theme park", "coffee shop", "club", "bakery"], ans: 2 },
+      { section: "mcq", tag: "Choose • 47", q: "47. Our family had dinner together at a nice Italian _____.", opts: ["restaurant", "supermarket", "coffee shop", "bakery"], ans: 0 },
+      { section: "mcq", tag: "Choose • 48", q: "48. The kids had fun on the water rides at the _____.", opts: ["restaurant", "coffee shop", "theme park", "bakery"], ans: 2 },
+      { section: "mcq", tag: "Choose • 49", q: "49. You can go to the _____ to buy groceries.", opts: ["supermarket", "theme park", "club", "bakery"], ans: 0 },
+      { section: "mcq", tag: "Choose • 50", q: "50. Hany was born _____ April.", opts: ["in", "on", "at", "for"], ans: 0 },
+      { section: "mcq", tag: "Choose • 51", q: "51. The shop closes _____ midnight.", opts: ["in", "on", "at", "for"], ans: 2 },
+      { section: "mcq", tag: "Choose • 52", q: "52. We have a picnic _____ Sundays.", opts: ["in", "on", "at", "for"], ans: 1 },
+      { section: "mcq", tag: "Choose • 53", q: "53. I learned to swim _____ the summer.", opts: ["in", "on", "at", "for"], ans: 0 },
+      { section: "mcq", tag: "Choose • 54", q: "54. The bell rings _____ 7:30 a.m.", opts: ["in", "on", "at", "for"], ans: 2 },
+      { section: "mcq", tag: "Choose • 55", q: "55. The New Administrative Capital will help _____ in Cairo by moving many services outside the city.", opts: ["reduce crowding", "increase traffic", "cause flooding", "block roads"], ans: 0 },
+      { section: "mcq", tag: "Choose • 56", q: "56. The city is designed as a _____ place with advanced technology and modern systems.", opts: ["very smart", "very old", "poorly planned", "unsafe"], ans: 0 },
+      { section: "mcq", tag: "Choose • 57", q: "57. Many ministries and _____ will be relocated to the New Administrative Capital.", opts: ["government offices", "football stadiums", "beaches", "farms"], ans: 0 },
+      { section: "mcq", tag: "Choose • 58", q: "58. The tallest building in Africa, the _____, will be a landmark in the New Administrative Capital.", opts: ["Icon Tower", "Eiffel Tower", "Clock Tower", "Leaning Tower"], ans: 0 },
+      { section: "mcq", tag: "Choose • 59", q: "59. The new city's bridges and skyscrapers are built with strong _____ to ensure safety and durability.", opts: ["steel", "glass", "clay", "wood"], ans: 0 },
+      { section: "mcq", tag: "Choose • 60", q: "60. Precious mineral resources like gold and copper are found _____.", opts: ["on trees", "in rivers", "under the earth", "in the sky"], ans: 2 },
+
+      // === Reading Comprehension (5 passages, 10 questions) ===
+      {
+        section: "reading",
+        tag: "Reading 1 • Animals in the Hot Desert",
+        passageTitle: "Animals in the Hot Desert",
+        passage: "Even though the desert is hot and dry, many animals do well there. Snakes often eat small animals like rats or lizards to survive. Camels are well-adapted to the desert and eat plants to stay strong. Lizards get their energy by eating insects. Some desert animals, like owls, come out at night when it's cooler, while others hide under rocks during the day to stay cool.",
+        q: "1. Lizards eat _____ to get energy in the desert.",
+        opts: ["plants", "rats", "insects", "camels"],
+        ans: 2
+      },
+      {
+        section: "reading",
+        tag: "Reading 1 • Animals in the Hot Desert",
+        passageTitle: "Animals in the Hot Desert",
+        passage: "Even though the desert is hot and dry, many animals do well there. Snakes often eat small animals like rats or lizards to survive. Camels are well-adapted to the desert and eat plants to stay strong. Lizards get their energy by eating insects. Some desert animals, like owls, come out at night when it's cooler, while others hide under rocks during the day to stay cool.",
+        q: "2. Owls usually come out _____.",
+        opts: ["during the day", "at night", "when it's hot", "when it rains"],
+        ans: 1
+      },
+      {
+        section: "reading",
+        tag: "Reading 2 • Sports and Health",
+        passageTitle: "Sports and Health",
+        passage: "Sports play an important role in maintaining good health. Regular physical activity strengthens muscles, improves heart function, and boosts mental health. Playing sports also helps people manage weight, reduce stress, and build social skills. Whether it's football, swimming, or running, staying active through sports benefits both body and mind.",
+        q: "3. Playing sports helps in _____.",
+        opts: ["eating more food", "watching TV", "improving health", "sleeping all day"],
+        ans: 2
+      },
+      {
+        section: "reading",
+        tag: "Reading 2 • Sports and Health",
+        passageTitle: "Sports and Health",
+        passage: "Sports play an important role in maintaining good health. Regular physical activity strengthens muscles, improves heart function, and boosts mental health. Playing sports also helps people manage weight, reduce stress, and build social skills. Whether it's football, swimming, or running, staying active through sports benefits both body and mind.",
+        q: "4. _____ is NOT a type of sport.",
+        opts: ["football", "swimming", "cooking", "running"],
+        ans: 2
+      },
+      {
+        section: "reading",
+        tag: "Reading 3 • Extreme Weather Events",
+        passageTitle: "Extreme Weather Events",
+        passage: "Nature can sometimes change in powerful ways, leading to extreme weather. A sandstorm carries strong winds and dust, making it hard to see. During a heatwave, temperatures become dangerously high for many days. A flood happens when too much water covers dry land, often causing damage. When there's no rain for a long time, it's called a drought.",
+        q: "5. What is it called when a lot of water covers dry land?",
+        opts: ["Sandstorm", "Heatwave", "Flood", "Drought"],
+        ans: 2
+      },
+      {
+        section: "reading",
+        tag: "Reading 3 • Extreme Weather Events",
+        passageTitle: "Extreme Weather Events",
+        passage: "Nature can sometimes change in powerful ways, leading to extreme weather. A sandstorm carries strong winds and dust, making it hard to see. During a heatwave, temperatures become dangerously high for many days. A flood happens when too much water covers dry land, often causing damage. When there's no rain for a long time, it's called a drought.",
+        q: "6. Which extreme weather event involves dangerously high temperatures for many days?",
+        opts: ["Flood", "Sandstorm", "Heatwave", "Drought"],
+        ans: 2
+      },
+      {
+        section: "reading",
+        tag: "Reading 4 • The Administrative New Capital",
+        passageTitle: "The Administrative New Capital",
+        passage: "The Administrative New Capital in Egypt is a modern city designed to reduce crowding in Cairo. It has wide streets, green spaces, and smart buildings. Government offices, business centers, and schools are located there. Iconic landmarks like the Iconic Tower attract visitors.",
+        q: "7. The Administrative New Capital was built to _____.",
+        opts: ["replace Alexandria", "reduce crowding in Cairo", "increase tourism", "build more farms"],
+        ans: 1
+      },
+      {
+        section: "reading",
+        tag: "Reading 4 • The Administrative New Capital",
+        passageTitle: "The Administrative New Capital",
+        passage: "The Administrative New Capital in Egypt is a modern city designed to reduce crowding in Cairo. It has wide streets, green spaces, and smart buildings. Government offices, business centers, and schools are located there. Iconic landmarks like the Iconic Tower attract visitors.",
+        q: "8. The Iconic Tower is _____.",
+        opts: ["a school", "a landmark", "a park", "a shopping mall"],
+        ans: 1
+      },
+      {
+        section: "reading",
+        tag: "Reading 5 • Egypt's Natural Resources",
+        passageTitle: "Egypt's Natural Resources",
+        passage: "Egypt is rich in natural resources that help us live. The Nile River is our most important water resource, providing water for drinking and farming. We also have oil and natural gas, which are used to make fuel and electricity. Our fertile land along the Nile helps us grow crops like cotton and wheat.",
+        q: "9. The _____ is the most important water resource in Egypt.",
+        opts: ["Red Sea", "Lake Nasser", "Nile River", "Mediterranean Sea"],
+        ans: 2
+      },
+      {
+        section: "reading",
+        tag: "Reading 5 • Egypt's Natural Resources",
+        passageTitle: "Egypt's Natural Resources",
+        passage: "Egypt is rich in natural resources that help us live. The Nile River is our most important water resource, providing water for drinking and farming. We also have oil and natural gas, which are used to make fuel and electricity. Our fertile land along the Nile helps us grow crops like cotton and wheat.",
+        q: "10. Oil and natural gas are used to make _____.",
+        opts: ["food and clothes", "jewelry and buildings", "fuel and electricity", "water and soil"],
+        ans: 2
+      },
+
+      // === Read and Complete (with word box) ===
+      {
+        section: "complete",
+        tag: "Read & Complete • 1",
+        passageTitle: "Choose the correct word for the blank:",
+        wordBank: ["recipe", "ingredients", "selfish", "flyer", "delicious"],
+        passage: "My mom taught me a new _____ for Egyptian Koshari. It's a delicious meal with many ingredients.",
+        q: "Choose the missing word:",
+        opts: ["recipe", "selfish", "flyer", "ingredients"],
+        ans: 0
+      },
+      {
+        section: "complete",
+        tag: "Read & Complete • 2",
+        passageTitle: "Choose the correct word for the blank:",
+        wordBank: ["fist", "pump", "vessels", "carbon", "organ"],
+        passage: "The heart is a strong _____ in the human body. It is about the size of a fist.",
+        q: "Choose the missing word:",
+        opts: ["vessels", "organ", "carbon", "pump"],
+        ans: 1
+      },
+      {
+        section: "complete",
+        tag: "Read & Complete • 3",
+        passageTitle: "Choose the correct word for the blank:",
+        wordBank: ["Pharmacists", "Paramedics", "Hospital", "Diagnose"],
+        passage: "_____ are people who give medicine to patients and explain how to use them safely.",
+        q: "Choose the missing word:",
+        opts: ["Paramedics", "Hospital", "Pharmacists", "Diagnose"],
+        ans: 2
+      },
+      {
+        section: "complete",
+        tag: "Read & Complete • 4",
+        passageTitle: "Choose the correct word for the blank:",
+        wordBank: ["floodwater", "sandstorm", "canals", "bricks", "irrigation"],
+        passage: "Ancient Egyptians built _____ to manage the Nile's floodwater.",
+        q: "Choose the missing word:",
+        opts: ["sandstorm", "canals", "bricks", "irrigation"],
+        ans: 1
+      },
+      {
+        section: "complete",
+        tag: "Read & Complete • 5",
+        passageTitle: "Choose the correct word for the blank:",
+        wordBank: ["flood", "thunderstorm", "wildfire", "scary", "safely"],
+        passage: "Last week, a terrible _____ hit our town, with loud lightning and heavy rain.",
+        q: "Choose the missing word:",
+        opts: ["wildfire", "thunderstorm", "scary", "safely"],
+        ans: 1
+      },
+      {
+        section: "complete",
+        tag: "Read & Complete • 6",
+        passageTitle: "Choose the correct word for the blank:",
+        wordBank: ["steel", "government", "Capital", "reducing crowding", "Icon Tower"],
+        passage: "The famous _____ will be built using strong steel in the New Administrative Capital.",
+        q: "Choose the missing word:",
+        opts: ["government", "Icon Tower", "Capital", "reducing crowding"],
+        ans: 1
+      },
+
+      // === Put the words in the correct order (text input) ===
+      {
+        section: "order",
+        type: "text",
+        tag: "Put in Order • 1",
+        q: "Nile / The / rivers / longest / the / is / one / world's / of",
+        answer: "The Nile is one of the world's longest rivers."
+      },
+      {
+        section: "order",
+        type: "text",
+        tag: "Put in Order • 2",
+        q: "Koshari / meal / a / tasty / is / Egyptian",
+        answer: "Koshari is a tasty Egyptian meal."
+      },
+      {
+        section: "order",
+        type: "text",
+        tag: "Put in Order • 3",
+        q: "cook / rice / First / you",
+        answer: "First you cook rice."
+      },
+      {
+        section: "order",
+        type: "text",
+        tag: "Put in Order • 4",
+        q: "healthy / stay / us / Sports / help",
+        answer: "Sports help us stay healthy."
+      },
+      {
+        section: "order",
+        type: "text",
+        tag: "Put in Order • 5",
+        q: "muscles / Football / grow / your / helps",
+        answer: "Football helps your muscles grow."
+      },
+      {
+        section: "order",
+        type: "text",
+        tag: "Put in Order • 6",
+        q: "helps / Exercise / lose / you / weight",
+        answer: "Exercise helps you lose weight."
+      },
+      {
+        section: "order",
+        type: "text",
+        tag: "Put in Order • 7",
+        q: "A / thunderstorm / loud / very / be / can",
+        answer: "A thunderstorm can be very loud."
+      },
+      {
+        section: "order",
+        type: "text",
+        tag: "Put in Order • 8",
+        q: "frogs / Two / a / small / pond / lived / in",
+        answer: "Two frogs lived in a small pond."
+      },
+      {
+        section: "order",
+        type: "text",
+        tag: "Put in Order • 9",
+        q: "quickly / forests / Wildfires / dry / spread / in",
+        answer: "Wildfires spread quickly in dry forests."
+      },
+      {
+        section: "order",
+        type: "text",
+        tag: "Put in Order • 10",
+        q: "weather / extreme / about / learn / We / must",
+        answer: "We must learn about extreme weather."
+      },
+
+      // === Models 1 - 6 (Key MCQ Questions) ===
+      { section: "models", tag: "Model 1 • Choose", q: "1. _____ is soft, shiny, and easy to shape, often used for coins and jewelry.", opts: ["Iron", "Copper", "Diamond", "Gold"], ans: 3 },
+      { section: "models", tag: "Model 1 • Choose", q: "2. Copper is a strong metal used for _____.", opts: ["jewelry", "electrical wires", "cars", "bridges"], ans: 1 },
+      { section: "models", tag: "Model 2 • Choose", q: "3. Billie Wind was a young Native _____ girl who lived in Florida.", opts: ["Egyptian", "American", "French", "Italian"], ans: 1 },
+      { section: "models", tag: "Model 2 • Choose", q: "4. Nadia will buy _____ fruits for her grandmother.", opts: ["any", "an", "some", "a"], ans: 2 },
+      { section: "models", tag: "Model 3 • Choose", q: "5. The _____ is a natural resource.", opts: ["plastic", "water", "car", "chair"], ans: 1 },
+      { section: "models", tag: "Model 3 • Choose", q: "6. _____ orbits the Sun once every year.", opts: ["Stars", "Winds", "Earth", "Water"], ans: 2 },
+      { section: "models", tag: "Model 4 • Choose", q: "7. Oil and natural gas are used to make _____.", opts: ["food and clothes", "jewelry and buildings", "fuel and electricity", "water and soil"], ans: 2 },
+      { section: "models", tag: "Model 4 • Choose", q: "8. The big ship was trying to load _____ when it got stuck.", opts: ["passengers", "water", "cargo", "balloons"], ans: 2 },
+      { section: "models", tag: "Model 5 • Choose", q: "9. _____ is NOT a type of sport.", opts: ["football", "swimming", "cooking", "running"], ans: 2 },
+      { section: "models", tag: "Model 5 • Choose", q: "10. During a _____, there is no rain for a long time, and the land becomes very dry.", opts: ["drought", "sandstorm", "flood", "wildfire"], ans: 0 },
+      { section: "models", tag: "Model 6 • Choose", q: "11. We have a test _____ Monday.", opts: ["in", "on", "at", "for"], ans: 1 },
+      { section: "models", tag: "Model 6 • Choose", q: "12. Eating _____ egg for breakfast is good for your health.", opts: ["any", "a", "some", "an"], ans: 3 }
+    ];
+
+    let activeFilter = "all";
+    let pool = [...QUESTIONS];
+    let currentIndex = 0;
+    let answers = {}; // idx -> { value, correct }
+
+    const sectionEl = document.getElementById("question-section");
+    const passageBox = document.getElementById("passage-box");
+    const passageTitle = document.getElementById("passage-title");
+    const wordBankEl = document.getElementById("word-bank");
+    const passageBody = document.getElementById("passage-body");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+    const inputWrap = document.getElementById("input-wrap");
+    const textAnswer = document.getElementById("text-answer");
+    const checkTextBtn = document.getElementById("check-text-btn");
+    const feedbackEl = document.getElementById("feedback");
+    const progressLabel = document.getElementById("progress-label");
+    const progressFill = document.getElementById("progress-fill");
+    const liveScoreEl = document.getElementById("live-score");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const quizCard = document.getElementById("quiz-card");
+    const resultCard = document.getElementById("result-card");
+    const finalScoreEl = document.getElementById("final-score");
+    const finalMessageEl = document.getElementById("final-message");
+    const retryBtn = document.getElementById("retry-btn");
+    const retryWrongBtn = document.getElementById("retry-wrong-btn");
+    const reviewWrongBtn = document.getElementById("review-wrong-btn");
+
+    function playFeedbackSound(isCorrect) {
+      if (typeof window.hqPlaySound === "function") {
+        window.hqPlaySound(isCorrect ? "correct" : "wrong");
+      }
+    }
+
+    function normalizeText(s) {
+      return String(s || "")
+        .toLowerCase()
+        .replace(/[.?!,'"]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function computeScore() {
+      let correct = 0;
+      let answered = 0;
+      pool.forEach((_, i) => {
+        if (answers[i] !== undefined) {
+          answered++;
+          if (answers[i].correct) correct++;
+        }
+      });
+      return { correct, answered, total: pool.length };
+    }
+
+    function updateHeader() {
+      const { correct, answered, total } = computeScore();
+      liveScoreEl.textContent = `Score: ${correct} / ${answered}`;
+      progressLabel.textContent = `Question ${Math.min(currentIndex + 1, total)} of ${total}`;
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function setFeedback(text, type) {
+      if (!text) {
+        feedbackEl.textContent = "";
+        feedbackEl.className = "feedback is-empty";
+        feedbackEl.hidden = true;
+        return;
+      }
+      feedbackEl.textContent = text;
+      feedbackEl.className = `feedback ${type}`;
+      feedbackEl.hidden = false;
+    }
+
+    function renderQuestion() {
+      const item = pool[currentIndex];
+      if (!item) return;
+
+      quizCard.hidden = false;
+      resultCard.hidden = true;
+
+      sectionEl.textContent = item.tag || "Choose the correct answer";
+
+      if (item.passage || item.wordBank) {
+        passageBox.hidden = false;
+        passageTitle.textContent = item.passageTitle || "";
+        passageBody.textContent = item.passage || "";
+        if (Array.isArray(item.wordBank) && item.wordBank.length) {
+          wordBankEl.hidden = false;
+          wordBankEl.innerHTML = item.wordBank.map((w) => `<span class="word-chip">${w}</span>`).join("");
+        } else {
+          wordBankEl.hidden = true;
+          wordBankEl.innerHTML = "";
+        }
+      } else {
+        passageBox.hidden = true;
+      }
+
+      questionText.textContent = item.q;
+      const saved = answers[currentIndex];
+
+      if (item.type === "text") {
+        optionsList.innerHTML = "";
+        optionsList.hidden = true;
+        inputWrap.hidden = false;
+        textAnswer.value = saved ? saved.value : "";
+        textAnswer.disabled = !!saved;
+        checkTextBtn.disabled = !!saved;
+
+        if (saved) {
+          if (saved.correct) {
+            setFeedback("Correct! Well done.", "correct");
+          } else {
+            setFeedback(`Incorrect — Model answer: ${item.answer}`, "wrong");
+          }
+          nextBtn.disabled = false;
+        } else {
+          setFeedback("", "");
+          nextBtn.disabled = true;
+        }
+      } else {
+        inputWrap.hidden = true;
+        optionsList.hidden = false;
+        optionsList.innerHTML = "";
+        optionsList.classList.toggle(
+          "two-col",
+          item.opts.every((o) => String(o).length <= 22)
+        );
+
+        const letters = ["a", "b", "c", "d"];
+        item.opts.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hq-opt";
+          btn.textContent = `${letters[optIdx]}) ${optText}`;
+
+          if (saved) {
+            btn.disabled = true;
+            if (optIdx === item.ans) {
+              btn.classList.add("correct");
+            } else if (optIdx === saved.value && !saved.correct) {
+              btn.classList.add("wrong");
+            }
+          }
+
+          btn.addEventListener("click", () => handleSelect(optIdx));
+          optionsList.appendChild(btn);
+        });
+
+        if (saved) {
+          if (saved.correct) {
+            setFeedback("Correct! Well done.", "correct");
+          } else {
+            setFeedback(
+              `Incorrect — Correct answer: ${letters[item.ans]}) ${item.opts[item.ans]}`,
+              "wrong"
+            );
+          }
+          nextBtn.disabled = false;
+        } else {
+          setFeedback("", "");
+          nextBtn.disabled = true;
+        }
+      }
+
+      prevBtn.disabled = currentIndex === 0;
+      prevBtn.hidden = currentIndex === 0;
+      nextBtn.textContent = currentIndex === pool.length - 1 ? "Show Results" : "Next";
+      updateHeader();
+    }
+
+    function handleSelect(optIdx) {
+      if (answers[currentIndex] !== undefined) return;
+      const isCorrect = optIdx === pool[currentIndex].ans;
+      answers[currentIndex] = { value: optIdx, correct: isCorrect };
+      playFeedbackSound(isCorrect);
+      renderQuestion();
+    }
+
+    function handleCheckText() {
+      if (answers[currentIndex] !== undefined) return;
+      const item = pool[currentIndex];
+      const userVal = textAnswer.value.trim();
+      if (!userVal) return;
+      const isCorrect = normalizeText(userVal) === normalizeText(item.answer);
+      answers[currentIndex] = { value: userVal, correct: isCorrect };
+      playFeedbackSound(isCorrect);
+      renderQuestion();
+    }
+
+    function showResults() {
+      const { correct, total } = computeScore();
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      quizCard.hidden = true;
+      resultCard.hidden = false;
+      finalScoreEl.textContent = `${correct} / ${total} (${pct}%)`;
+
+      if (pct >= 90) {
+        finalMessageEl.textContent = "Excellent! Outstanding performance and ready for the exam.";
+      } else if (pct >= 75) {
+        finalMessageEl.textContent = "Very Good! Review the wrong answers to reach 100%.";
+      } else {
+        finalMessageEl.textContent = "Good effort! Review the wrong answers and try again.";
+      }
+
+      const hasWrong = pool.some((_, i) => !answers[i] || !answers[i].correct);
+      reviewWrongBtn.hidden = !hasWrong;
+      retryWrongBtn.hidden = !hasWrong;
+
+      if (window.HeroQuizProgress && typeof window.HeroQuizProgress.markCompleted === "function") {
+        window.HeroQuizProgress.markCompleted({
+          lessonId: "35-English-Final-Review",
+          score: correct,
+          total
+        });
+      }
+      updateHeader();
+    }
+
+    function filterPool(section) {
+      if (section === "all") return [...QUESTIONS];
+      return QUESTIONS.filter((q) => q.section === section);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function preparePoolOptions(items) {
+      return items.map((item) => {
+        if (item && Array.isArray(item.options) && item.options.length > 1) {
+          return { ...item, options: shuffleArray(item.options) };
+        }
+        return { ...item };
+      });
+    }
+
+    function resetQuiz(newPool) {
+      const basePool = newPool ? [...newPool] : filterPool(activeFilter);
+      pool = preparePoolOptions(basePool);
+      currentIndex = 0;
+      answers = {};
+      renderQuestion();
+    }
+
+    document.querySelectorAll(".mode-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".mode-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeFilter = tab.dataset.section;
+        resetQuiz(filterPool(activeFilter));
+      });
+    });
+
+    checkTextBtn.addEventListener("click", handleCheckText);
+    textAnswer.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleCheckText();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < pool.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    retryBtn.addEventListener("click", () => resetQuiz(filterPool(activeFilter)));
+
+    retryWrongBtn.addEventListener("click", () => {
+      const wrongItems = pool.filter((_, i) => !answers[i] || !answers[i].correct);
+      if (wrongItems.length) {
+        resetQuiz(wrongItems);
+      }
+    });
+
+    reviewWrongBtn.addEventListener("click", () => {
+      const wrongItems = pool.filter((_, i) => !answers[i] || !answers[i].correct);
+      if (wrongItems.length) {
+        pool = [...wrongItems];
+        currentIndex = 0;
+        renderQuestion();
+      }
+    });
+
+    // Update "All" tab count dynamically
+    const allTab = document.querySelector('.mode-tab[data-section="all"]');
+    if (allTab) allTab.textContent = `All (${QUESTIONS.length})`;
+
+    renderQuestion();
+  </script>
+</body>
+</html>
