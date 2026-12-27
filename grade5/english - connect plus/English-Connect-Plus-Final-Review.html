@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect Plus 5 — Term 1 Study Guide &amp; Final Review</title>
+  <link rel="stylesheet" href="../assets/quiz-theme.css" data-hq-theme="1" />
+  <style>
+    /* Full self-contained Dark Turquoise HeroQuizzes Theme (LTR for English) */
+    :root {
+      --bg-page: #061116;
+      --bg-surface: #0b1c23;
+      --bg-surface-2: #102731;
+      --bg-option: #0f252e;
+      --bg-option-hover: #163643;
+      --border-card: rgba(94, 234, 212, 0.24);
+      --border-option: rgba(148, 210, 218, 0.28);
+      --border-focus: rgba(45, 212, 191, 0.72);
+      --text-primary: #f1f8f9;
+      --text-secondary: #9cb8be;
+      --accent: #14b8a6;
+      --accent-bright: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.16);
+      --accent-ink: #041d19;
+      --ok-bg: rgba(16, 185, 129, 0.18);
+      --ok-border: rgba(52, 211, 153, 0.88);
+      --ok-text: #a7f3d0;
+      --err-bg: rgba(239, 68, 68, 0.18);
+      --err-border: rgba(248, 113, 113, 0.88);
+      --err-text: #fecaca;
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.35);
+      --shadow-glow: 0 10px 24px rgba(20, 184, 166, 0.24);
+      --font-sans: "Segoe UI", Tahoma, "Cairo", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      direction: ltr;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 26px 16px 52px;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background:
+        radial-gradient(950px 440px at 80% -8%, rgba(45, 212, 191, 0.14), transparent 62%),
+        radial-gradient(680px 380px at 15% 6%, rgba(20, 184, 166, 0.08), transparent 58%),
+        var(--bg-page);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .quiz-container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quiz-header,
+    .progress-card,
+    .question-card {
+      background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+    }
+
+    .quiz-header {
+      padding: 22px 26px;
+    }
+
+    .progress-card {
+      padding: 16px 22px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .question-card {
+      padding: 26px 28px;
+    }
+
+    .unit-badge,
+    .question-type-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(45, 212, 191, 0.42);
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .quiz-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .quiz-subtitle {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: 1px solid rgba(94, 234, 212, 0.28);
+      background: rgba(15, 37, 46, 0.85);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-tab:hover {
+      border-color: var(--border-focus);
+      color: var(--text-primary);
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%);
+      color: var(--accent-ink);
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(20, 184, 166, 0.25);
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: var(--accent-bright);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 100%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .guide-box {
+      background: rgba(6, 17, 22, 0.55);
+      border: 1px solid rgba(94, 234, 212, 0.24);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      direction: rtl;
+      text-align: right;
+    }
+    .guide-box h3 {
+      margin: 18px 0 8px;
+      color: var(--accent-bright);
+      font-size: 1.08rem;
+    }
+    .guide-box h3:first-child { margin-top: 0; }
+    .guide-box p, .guide-box li {
+      color: #d8ecee;
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.92rem;
+    }
+    .guide-table th, .guide-table td {
+      border: 1px solid rgba(94, 234, 212, 0.22);
+      padding: 8px 12px;
+      text-align: right;
+    }
+    .guide-table th {
+      background: rgba(20, 184, 166, 0.16);
+      color: var(--accent-bright);
+    }
+
+    .passage-box {
+      background: rgba(6, 17, 22, 0.55);
+      border: 1px solid rgba(94, 234, 212, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      line-height: 1.75;
+      color: #d8ecee;
+      font-size: 0.98rem;
+    }
+
+    .passage-title {
+      font-weight: 800;
+      color: var(--accent-bright);
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .word-chip {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #e6fffa;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .question-text {
+      margin: 0 0 20px;
+      font-size: clamp(1.08rem, 1.8vw, 1.28rem);
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin: 0 0 18px;
+      width: 100%;
+    }
+
+    .options-list.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hq-opt {
+      appearance: none;
+      position: relative;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-option);
+      background: var(--bg-option);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .hq-opt::before {
+      content: "";
+      width: 15px;
+      height: 15px;
+      min-width: 15px;
+      border-radius: 50%;
+      border: 2px solid rgba(156, 184, 190, 0.72);
+      background: rgba(6, 17, 22, 0.65);
+      transition: all 0.16s ease;
+    }
+
+    .hq-opt:hover:not(:disabled) {
+      background: var(--bg-option-hover);
+      border-color: var(--border-focus);
+      transform: translateY(-1px);
+    }
+
+    .hq-opt.correct {
+      background: var(--ok-bg) !important;
+      border-color: var(--ok-border) !important;
+      color: var(--ok-text) !important;
+    }
+
+    .hq-opt.correct::before {
+      border-color: var(--ok-border);
+      background: var(--ok-border);
+    }
+
+    .hq-opt.wrong {
+      background: var(--err-bg) !important;
+      border-color: var(--err-border) !important;
+      color: var(--err-text) !important;
+    }
+
+    .hq-opt.wrong::before {
+      border-color: var(--err-border);
+      background: var(--err-border);
+    }
+
+    .input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .text-answer {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 210, 218, 0.32);
+      background: rgba(6, 17, 22, 0.72);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .text-answer:focus {
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.25);
+    }
+
+    [hidden],
+    .is-empty {
+      display: none !important;
+    }
+
+    .feedback {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      padding: 13px 18px;
+      border-radius: var(--radius-lg);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .feedback.correct {
+      border: 1px solid var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .feedback.wrong {
+      border: 1px solid var(--err-border);
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .inline-nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 11px 28px;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%);
+      color: var(--accent-ink);
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid rgba(94, 234, 212, 0.32);
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .result-card {
+      text-align: center;
+      padding: 36px 24px;
+    }
+
+    .result-score {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--accent-bright);
+      margin: 8px 0;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 12px 40px;
+      }
+      .quiz-header,
+      .question-card {
+        padding: 20px 18px;
+      }
+      .options-list.two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .quiz-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+      .inline-nav {
+        width: 100%;
+      }
+      .inline-nav .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <!-- Header Card -->
+    <header class="quiz-header">
+      <span class="unit-badge">Connect Plus 5 • Term 1 • Study &amp; Final Review</span>
+      <h1 class="quiz-title">Connect Plus 5 — First Term Interactive Review</h1>
+      <p class="quiz-subtitle">Beginner-friendly grammar guide + interactive practice covering Relative Pronouns, Present Perfect &amp; Past Simple, Second Conditional, Question Tags, Reading, Story (Jubari), and Ordering.</p>
+    </header>
+
+    <!-- Progress & Section Card -->
+    <section class="progress-card">
+      <div class="mode-bar">
+        <div class="mode-tabs" id="mode-tabs">
+          <button type="button" class="mode-tab" data-section="guide">شرح مبسط (Guide)</button>
+          <button type="button" class="mode-tab active" data-section="all">All</button>
+          <button type="button" class="mode-tab" data-section="relative">Relative Pronouns</button>
+          <button type="button" class="mode-tab" data-section="tenses">Tenses &amp; If</button>
+          <button type="button" class="mode-tab" data-section="tags">Question Tags</button>
+          <button type="button" class="mode-tab" data-section="reading">Reading &amp; Story</button>
+          <button type="button" class="mode-tab" data-section="complete">Complete</button>
+          <button type="button" class="mode-tab" data-section="order">Order</button>
+          <button type="button" class="mode-tab" data-section="writing">Writing</button>
+        </div>
+        <span class="score-pill" id="live-score">Score: 0 / 0</span>
+      </div>
+
+      <div class="progress-meta">
+        <span id="progress-label">Question 1 of 1</span>
+        <span>Instant Feedback • Single Question Mode</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 1%;"></div>
+      </div>
+    </section>
+
+    <!-- Question Card -->
+    <main class="question-card" id="quiz-card">
+      <span class="question-type-tag" id="question-section">Choose the correct answer</span>
+
+      <div class="guide-box" id="guide-box" hidden>
+        <h3>1. ضمائر الوصل (Relative Pronouns)</h3>
+        <p>نستخدمها لربط جملتين ببعض بدلاً من تكرار الاسم:</p>
+        <table class="guide-table">
+          <thead><tr><th>الضمير</th><th>الاستخدام</th><th>مثال</th></tr></thead>
+          <tbody>
+            <tr><td>who / whom / that</td><td>للأشخاص (العاقل)</td><td>This is the teacher <strong>who</strong> teaches me.</td></tr>
+            <tr><td>which / that</td><td>لغير العاقل</td><td>Bus no. 20 is the bus <strong>which</strong> goes to Giza.</td></tr>
+            <tr><td>whose</td><td>للملكية</td><td>This is the man <strong>whose</strong> car is expensive.</td></tr>
+            <tr><td>where</td><td>للمكان</td><td>Mahalla is the city <strong>where</strong> he was born.</td></tr>
+            <tr><td>when</td><td>للزمان</td><td>Ramadan is the month <strong>when</strong> Muslims fast.</td></tr>
+          </tbody>
+        </table>
+        <h3>2. المضارع التام (Present Perfect) والماضي البسيط (Past Simple)</h3>
+        <ul>
+          <li><strong>المضارع التام:</strong> <code>have/has + P.P</code> — حدث له أثر أو نتيجة الآن (كلمات دالة: already, yet, since, for, ever).</li>
+          <li><strong>الماضي البسيط:</strong> التصريف الثاني أو <code>didn't + مصدر</code> — حدث انتهى في الماضي (كلمات دالة: yesterday, last, ago, in + سنة ماضية).</li>
+        </ul>
+        <h3>3. الحالة الثانية لـ If (Second Conditional)</h3>
+        <p>للتخيل أو النصيحة عكس الواقع: <code>If + ماضي بسيط, would/could + مصدر</code> (مثال: If I <strong>were</strong> you, I <strong>would study</strong>).</p>
+        <h3>4. الأسئلة الذيلية (Question Tags)</h3>
+        <p>جملة مثبتة ← سؤال منفي. جملة منفية ← سؤال مثبت (مثال: She goes swimming, <strong>doesn't she</strong>?).</p>
+        <button type="button" class="btn" id="start-quiz-from-guide" style="margin-top:12px;">ابدأ الاختبار الآن (Start Quiz)</button>
+      </div>
+
+      <div class="passage-box" id="passage-box" hidden>
+        <div class="passage-title" id="passage-title"></div>
+        <div class="word-bank" id="word-bank" hidden></div>
+        <div id="passage-body"></div>
+      </div>
+
+      <div class="question-text" id="question-text"></div>
+
+      <div class="options-list" id="options-list"></div>
+
+      <div class="input-wrap" id="input-wrap" hidden>
+        <input type="text" class="text-answer" id="text-answer" placeholder="Type your answer here..." />
+        <button type="button" class="btn" id="check-text-btn" style="align-self:flex-start;">Check Answer</button>
+      </div>
+
+      <div class="feedback is-empty" id="feedback" hidden></div>
+
+      <div class="quiz-actions">
+        <button type="button" class="btn btn-ghost" id="prev-btn">Previous</button>
+        <div class="inline-nav">
+          <button type="button" class="btn" id="next-btn" disabled>Next</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Result Card -->
+    <section class="question-card result-card" id="result-card" hidden>
+      <span class="unit-badge">Quiz Complete</span>
+      <h2 class="quiz-title">Your Final Score</h2>
+      <div class="result-score" id="final-score">0 / 0</div>
+      <p class="quiz-subtitle" id="final-message"></p>
+      <div class="result-actions">
+        <button type="button" class="btn" id="retry-wrong-btn" hidden>Retry Wrong Questions</button>
+        <button type="button" class="btn btn-ghost" id="review-wrong-btn" hidden>Review Wrong Answers</button>
+        <button type="button" class="btn btn-ghost" id="retry-btn">Try Again</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="../assets/quiz-progress.js" data-hq-progress="1" defer></script>
+  <script src="../assets/quiz-theme.js" data-hq-theme="1" defer></script>
+  <script>
+    const QUESTIONS = [
+      // ==================== RELATIVE PRONOUNS (1 - 20) ====================
+      { section: "relative", tag: "Relative Pronouns • 1", q: "1. I have a friend _____ is a doctor.", opts: ["who", "whose", "which", "where"], ans: 0 },
+      { section: "relative", tag: "Relative Pronouns • 2", q: "2. I love people _____ are helpful.", opts: ["who", "whose", "which", "where"], ans: 0 },
+      { section: "relative", tag: "Relative Pronouns • 3", q: "3. The bike _____ is parked in the stand belongs to Essam.", opts: ["who", "whose", "whom", "which"], ans: 3 },
+      { section: "relative", tag: "Relative Pronouns • 4", q: "4. The film, _____ we watched yesterday, was amazing.", opts: ["where", "whose", "which", "who"], ans: 2 },
+      { section: "relative", tag: "Relative Pronouns • 5", q: "5. Helal thanked the man _____ helped him.", opts: ["which", "whose", "when", "who"], ans: 3 },
+      { section: "relative", tag: "Relative Pronouns • 6", q: "6. I am reading the book _____ I borrowed from Mohamed.", opts: ["where", "who", "whom", "which"], ans: 3 },
+      { section: "relative", tag: "Relative Pronouns • 7", q: "7. Mom tried to meet my teacher _____ is called Mona.", opts: ["who", "where", "which", "whose"], ans: 0 },
+      { section: "relative", tag: "Relative Pronouns • 8", q: "8. Soltan _____ lives next door is a footballer.", opts: ["where", "whose", "which", "who"], ans: 3 },
+      { section: "relative", tag: "Relative Pronouns • 9", q: "9. This is the doctor _____ lives next to the post office.", opts: ["which", "who", "whom", "where"], ans: 1 },
+      { section: "relative", tag: "Relative Pronouns • 10", q: "10. My parents live in the same house _____ they bought 50 years ago.", opts: ["who", "whose", "which", "where"], ans: 2 },
+      { section: "relative", tag: "Relative Pronouns • 11", q: "11. Sarah, _____ sings beautifully, is my friend.", opts: ["whose", "which", "what", "where"], ans: 0 },
+      { section: "relative", tag: "Relative Pronouns • 12", q: "12. The teacher went to Elmahalla _____ he was born.", opts: ["who", "where", "which", "whom"], ans: 1 },
+      { section: "relative", tag: "Relative Pronouns • 13", q: "13. I know the woman _____ helped my sister.", opts: ["who", "whom", "where", "which"], ans: 0 },
+      { section: "relative", tag: "Relative Pronouns • 14", q: "14. The house _____ I live in is 150 years old.", opts: ["where", "which", "who", "what"], ans: 1 },
+      { section: "relative", tag: "Relative Pronouns • 15", q: "15. Last week I bought a book _____ is about planting trees.", opts: ["which", "when", "who", "where"], ans: 0 },
+      { section: "relative", tag: "Relative Pronouns • 16", q: "16. This is the magazine _____ my father bought.", opts: ["which", "who", "where", "whom"], ans: 0 },
+      { section: "relative", tag: "Relative Pronouns • 17", q: "17. I like my friends _____ are friendly and honest.", opts: ["who", "whom", "where", "which"], ans: 0 },
+      { section: "relative", tag: "Relative Pronouns • 18", q: "18. I don't know the girl _____ was absent yesterday.", opts: ["whom", "where", "which", "who"], ans: 3 },
+      { section: "relative", tag: "Relative Pronouns • 19", q: "19. She hasn't given me back my book _____ she borrowed from me last month.", opts: ["which", "who", "when", "where"], ans: 0 },
+      { section: "relative", tag: "Relative Pronouns • 20", q: "20. Alexandria is the city _____ my father works.", opts: ["when", "where", "which", "that"], ans: 1 },
+
+      // ==================== TENSES & SECOND CONDITIONAL (21 - 60) ====================
+      { section: "tenses", tag: "Present Perfect • 1", q: "21. He has already _____ lunch. So, he will go out.", opts: ["eating", "eaten", "ate", "eats"], ans: 1 },
+      { section: "tenses", tag: "Present Perfect • 2", q: "22. She has _____ two hours at the cinema.", opts: ["spending", "is spending", "spent", "spends"], ans: 2 },
+      { section: "tenses", tag: "Present Perfect • 3", q: "23. They haven't _____ to the stadium before.", opts: ["been", "going", "been gone", "being"], ans: 0 },
+      { section: "tenses", tag: "Present Perfect • 4", q: "24. Hind has _____ cooking. So, she can watch TV.", opts: ["finish", "finishing", "finishes", "finished"], ans: 3 },
+      { section: "tenses", tag: "Present Perfect • 5", q: "25. They have _____ around the town.", opts: ["walked", "walks", "walking", "walk"], ans: 0 },
+      { section: "tenses", tag: "Present Perfect • 6", q: "26. Mum hasn't _____ shopping yet.", opts: ["does", "doing", "done", "did"], ans: 2 },
+      { section: "tenses", tag: "Present Perfect • 7", q: "27. I haven't _____ to the song.", opts: ["listening", "listen", "listened", "listens"], ans: 2 },
+      { section: "tenses", tag: "Present Perfect • 8", q: "28. Noha has studied French _____ 2000.", opts: ["for", "since", "already", "yet"], ans: 1 },
+      { section: "tenses", tag: "Present Perfect • 9", q: "29. I haven't met Ali _____ two weeks.", opts: ["after", "yet", "since", "for"], ans: 3 },
+      { section: "tenses", tag: "Present Perfect • 10", q: "30. Have you brought your books _____?", opts: ["since", "for", "already", "yet"], ans: 3 },
+      { section: "tenses", tag: "Past Simple • 11", q: "31. When I was in school, I _____ my friends.", opts: ["met", "meet", "meets", "meeting"], ans: 0 },
+      { section: "tenses", tag: "Past Simple • 12", q: "32. She _____ chocolate milk when she was a girl.", opts: ["like", "likes", "liked", "liking"], ans: 2 },
+      { section: "tenses", tag: "Past Simple • 13", q: "33. It always _____ when we lived in England.", opts: ["rained", "raining", "rains", "rain"], ans: 0 },
+      { section: "tenses", tag: "Past Simple • 14", q: "34. They _____ friends a long time ago.", opts: ["are", "were", "am", "was"], ans: 1 },
+      { section: "tenses", tag: "Past Simple • 15", q: "35. I _____ to Aswan last winter.", opts: ["go", "goes", "going", "went"], ans: 3 },
+      { section: "tenses", tag: "Past Simple • 16", q: "36. Last summer, my family _____ a fantastic holiday in Alexandria.", opts: ["have", "had", "has", "are having"], ans: 1 },
+      { section: "tenses", tag: "Past Simple • 17", q: "37. We visited a big beach and then we _____ in a nice hotel.", opts: ["sleeps", "are sleeping", "sleep", "slept"], ans: 3 },
+      { section: "tenses", tag: "Past Simple • 18", q: "38. We _____ in the sea. It was not very warm!", opts: ["didn't swim", "don't swim", "aren't swimming", "weren't swum"], ans: 0 },
+      { section: "tenses", tag: "Past Simple • 19", q: "39. She didn't _____ to the beach yesterday.", opts: ["gone", "went", "goes", "go"], ans: 3 },
+      { section: "tenses", tag: "Past Simple • 20", q: "40. They _____ at the park yesterday. They were at the cinema.", opts: ["didn't", "was", "wasn't", "weren't"], ans: 3 },
+      { section: "tenses", tag: "Second Conditional • 21", q: "41. If he _____ in Tokyo, he would visit us.", opts: ["were", "will be", "are", "is"], ans: 0 },
+      { section: "tenses", tag: "Second Conditional • 22", q: "42. If he _____ ill, he would stay at home.", opts: ["is", "be", "were", "are"], ans: 2 },
+      { section: "tenses", tag: "Second Conditional • 23", q: "43. What would you do if a millionaire _____ you a lot of money?", opts: ["give", "will give", "gives", "gave"], ans: 3 },
+      { section: "tenses", tag: "Second Conditional • 24", q: "44. If it _____ so late, I would not go with you.", opts: ["were", "is", "be", "are"], ans: 0 },
+      { section: "tenses", tag: "Second Conditional • 25", q: "45. If I needed the car myself, I _____ you use it.", opts: ["let", "would let", "wouldn't let", "can let"], ans: 2 },
+      { section: "tenses", tag: "Second Conditional • 26", q: "46. This house _____ better if they planted the grass and flowers.", opts: ["will look", "looks", "looked", "would look"], ans: 3 },
+      { section: "tenses", tag: "Second Conditional • 27", q: "47. If he _____ kind, he would help the poor.", opts: ["were", "is", "wasn't", "weren't"], ans: 0 },
+      { section: "tenses", tag: "Second Conditional • 28", q: "48. If I were you, I _____ French next year.", opts: ["learn", "will learn", "learned", "would learn"], ans: 3 },
+      { section: "tenses", tag: "Second Conditional • 29", q: "49. If you were rich, what _____ you do?", opts: ["would", "were", "will", "did"], ans: 0 },
+      { section: "tenses", tag: "Second Conditional • 30", q: "50. If he were here, he _____ you.", opts: ["can help", "helped", "helps", "would help"], ans: 3 },
+      { section: "tenses", tag: "Second Conditional • 31", q: "51. If I needed money, I _____ tell you.", opts: ["will", "would", "had", "did"], ans: 1 },
+      { section: "tenses", tag: "Second Conditional • 32", q: "52. If I were you, _____.", opts: ["I wait", "I would wait", "I waited", "I'm waiting"], ans: 1 },
+      { section: "tenses", tag: "Second Conditional • 33", q: "53. Would you really _____ me if I went away?", opts: ["follow", "will follow", "would follow", "followed"], ans: 0 },
+      { section: "tenses", tag: "Second Conditional • 34", q: "54. If I were you, I _____ him.", opts: ["will help", "would help", "helped", "help"], ans: 1 },
+      { section: "tenses", tag: "Second Conditional • 35", q: "55. If my brothers _____ time now, they would help me.", opts: ["have had", "have", "are having", "had"], ans: 3 },
+      { section: "tenses", tag: "Second Conditional • 36", q: "56. If I were you, I _____ harder.", opts: ["will work", "work", "worked", "would work"], ans: 3 },
+      { section: "tenses", tag: "Second Conditional • 37", q: "57. If she forgot her phone at home, she _____ you from there.", opts: ["will call", "calls", "would call", "call"], ans: 2 },
+      { section: "tenses", tag: "Second Conditional • 38", q: "58. If we arrived earlier, we _____ see the sunset.", opts: ["will have", "would be", "would", "will be"], ans: 2 },
+      { section: "tenses", tag: "Second Conditional • 39", q: "59. If you brought your car, you _____ get there fast.", opts: ["would not", "would", "will not", "would not be"], ans: 1 },
+      { section: "tenses", tag: "Second Conditional • 40", q: "60. If he had more free time, he _____ work on the project.", opts: ["will", "would", "has", "worked"], ans: 1 },
+
+      // ==================== QUESTION TAGS (61 - 80) ====================
+      { section: "tags", tag: "Question Tags • 1", q: "61. She goes swimming every week, _____?", opts: ["didn't she", "did she", "doesn't she", "does she"], ans: 2 },
+      { section: "tags", tag: "Question Tags • 2", q: "62. He is Egyptian, _____?", opts: ["isn't he", "wasn't he", "is he", "was he"], ans: 0 },
+      { section: "tags", tag: "Question Tags • 3", q: "63. I had dinner an hour ago, _____?", opts: ["didn't I", "did I", "don't I", "do I"], ans: 0 },
+      { section: "tags", tag: "Question Tags • 4", q: "64. Mona will help me, _____?", opts: ["will she", "will she not", "won't she", "she won't"], ans: 2 },
+      { section: "tags", tag: "Question Tags • 5", q: "65. Hala never goes shopping alone, _____?", opts: ["didn't she", "doesn't she", "did she", "does she"], ans: 3 },
+      { section: "tags", tag: "Question Tags • 6", q: "66. Wael wasn't late for school, _____?", opts: ["was he", "did he", "wasn't he", "he was"], ans: 0 },
+      { section: "tags", tag: "Question Tags • 7", q: "67. Ahmed cut his finger, _____?", opts: ["didn't he", "doesn't he", "hasn't he", "won't he"], ans: 0 },
+      { section: "tags", tag: "Question Tags • 8", q: "68. She never swims, _____ she?", opts: ["doesn't", "does", "isn't", "is"], ans: 1 },
+      { section: "tags", tag: "Question Tags • 9", q: "69. They go to school by bus, _____?", opts: ["didn't they", "did they", "don't they", "do they"], ans: 2 },
+      { section: "tags", tag: "Question Tags • 10", q: "70. Mahmoud didn't do homework, _____?", opts: ["didn't he", "doesn't he", "did he", "does he"], ans: 2 },
+      { section: "tags", tag: "Question Tags • 11", q: "71. Ali plays football, _____?", opts: ["isn't he", "doesn't he", "is he", "he doesn't"], ans: 1 },
+      { section: "tags", tag: "Question Tags • 12", q: "72. You didn't have any lessons this morning, _____?", opts: ["did you", "didn't you", "won't you", "can't you"], ans: 0 },
+      { section: "tags", tag: "Question Tags • 13", q: "73. Amal is on holiday, _____?", opts: ["is she", "wasn't she", "isn't she", "doesn't she"], ans: 2 },
+      { section: "tags", tag: "Question Tags • 14", q: "74. The students see it every day, _____?", opts: ["aren't they", "are they", "they don't", "don't they"], ans: 3 },
+      { section: "tags", tag: "Question Tags • 15", q: "75. Noha doesn't know your father, _____?", opts: ["does she", "is she", "was she", "doesn't she"], ans: 0 },
+      { section: "tags", tag: "Question Tags • 16", q: "76. She likes quiet places, _____?", opts: ["isn't she", "is she", "was she", "doesn't she"], ans: 3 },
+      { section: "tags", tag: "Question Tags • 17", q: "77. Nada can't play the piano, _____?", opts: ["can she", "does she", "she can't", "she isn't"], ans: 0 },
+      { section: "tags", tag: "Question Tags • 18", q: "78. They didn't hurt the child, _____?", opts: ["do they", "don't they", "will they", "did they"], ans: 3 },
+      { section: "tags", tag: "Question Tags • 19", q: "79. There were two car accidents yesterday, _____?", opts: ["were there", "are there", "weren't there", "there were"], ans: 2 },
+      { section: "tags", tag: "Question Tags • 20", q: "80. You haven't got a computer, _____?", opts: ["have you", "haven't you", "don't you", "didn't you"], ans: 0 },
+
+      // ==================== READ & COMPLETE (81 - 96) ====================
+      { section: "complete", tag: "Complete • Salt (1)", passageTitle: "Read and complete:", wordBank: ["countries", "medicine", "modern", "fresh", "ancient"], passage: "Salt was very important in _____ Egypt, and they sold it to other countries, too.", q: "81. Blank (1):", opts: ["ancient", "countries", "fresh", "medicine"], ans: 0 },
+      { section: "complete", tag: "Complete • Salt (2)", passageTitle: "Read and complete:", wordBank: ["countries", "medicine", "modern", "fresh", "ancient"], passage: "Salt was very important in ancient Egypt, and they sold it to other _____ , too.", q: "82. Blank (2):", opts: ["ancient", "countries", "fresh", "medicine"], ans: 1 },
+      { section: "complete", tag: "Complete • Salt (3)", passageTitle: "Read and complete:", wordBank: ["countries", "medicine", "modern", "fresh", "ancient"], passage: "People used salt to keep food _____ .", q: "83. Blank (3):", opts: ["ancient", "countries", "fresh", "medicine"], ans: 2 },
+      { section: "complete", tag: "Complete • Salt (4)", passageTitle: "Read and complete:", wordBank: ["countries", "medicine", "modern", "fresh", "ancient"], passage: "It was also useful in _____ .", q: "84. Blank (4):", opts: ["ancient", "countries", "fresh", "medicine"], ans: 3 },
+
+      { section: "complete", tag: "Complete • Sahara (1)", passageTitle: "Read and complete:", wordBank: ["million", "countries", "size", "smallest", "largest"], passage: "The Sahara Desert is the _____ hot desert in the world.", q: "85. Blank (1):", opts: ["largest", "countries", "million", "size"], ans: 0 },
+      { section: "complete", tag: "Complete • Sahara (2)", passageTitle: "Read and complete:", wordBank: ["million", "countries", "size", "smallest", "largest"], passage: "It covers eleven _____ .", q: "86. Blank (2):", opts: ["largest", "countries", "million", "size"], ans: 1 },
+      { section: "complete", tag: "Complete • Sahara (3)", passageTitle: "Read and complete:", wordBank: ["million", "countries", "size", "smallest", "largest"], passage: "And is nine _____ square kilometers.", q: "87. Blank (3):", opts: ["largest", "countries", "million", "size"], ans: 2 },
+      { section: "complete", tag: "Complete • Sahara (4)", passageTitle: "Read and complete:", wordBank: ["million", "countries", "size", "smallest", "largest"], passage: "That's about the _____ of the USA.", q: "88. Blank (4):", opts: ["largest", "countries", "million", "size"], ans: 3 },
+
+      { section: "complete", tag: "Complete • Space (1)", passageTitle: "Read and complete:", wordBank: ["space", "grow", "apart", "bones", "part"], passage: "On Earth, gravity pushes your _____ together.", q: "89. Blank (1):", opts: ["bones", "space", "apart", "grow"], ans: 0 },
+      { section: "complete", tag: "Complete • Space (2)", passageTitle: "Read and complete:", wordBank: ["space", "grow", "apart", "bones", "part"], passage: "There is no gravity in _____ .", q: "90. Blank (2):", opts: ["bones", "space", "apart", "grow"], ans: 1 },
+      { section: "complete", tag: "Complete • Space (3)", passageTitle: "Read and complete:", wordBank: ["space", "grow", "apart", "bones", "part"], passage: "So some bones move _____ .", q: "91. Blank (3):", opts: ["bones", "space", "apart", "grow"], ans: 2 },
+      { section: "complete", tag: "Complete • Space (4)", passageTitle: "Read and complete:", wordBank: ["space", "grow", "apart", "bones", "part"], passage: "Astronauts on the ISS can _____ taller.", q: "92. Blank (4):", opts: ["bones", "space", "apart", "grow"], ans: 3 },
+
+      { section: "complete", tag: "Complete • Mangroves (1)", passageTitle: "Read and complete:", wordBank: ["protect", "living", "damage", "environment", "marine"], passage: "Mangrove forests are important for the _____ ecosystem.", q: "93. Blank (1):", opts: ["marine", "environment", "protect", "living"], ans: 0 },
+      { section: "complete", tag: "Complete • Mangroves (2)", passageTitle: "Read and complete:", wordBank: ["protect", "living", "damage", "environment", "marine"], passage: "Mangrove trees help the _____ in many ways.", q: "94. Blank (2):", opts: ["marine", "environment", "protect", "living"], ans: 1 },
+      { section: "complete", tag: "Complete • Mangroves (3)", passageTitle: "Read and complete:", wordBank: ["protect", "living", "damage", "environment", "marine"], passage: "Mangrove trees _____ the non-living things.", q: "95. Blank (3):", opts: ["marine", "environment", "protect", "living"], ans: 2 },
+      { section: "complete", tag: "Complete • Mangroves (4)", passageTitle: "Read and complete:", wordBank: ["protect", "living", "damage", "environment", "marine"], passage: "And the _____ things in the marine ecosystem.", q: "96. Blank (4):", opts: ["marine", "environment", "protect", "living"], ans: 3 },
+
+      // ==================== READING, LISTENING & STORY (97 - 114) ====================
+      { section: "reading", tag: "Listening • Exam 1", passageTitle: "Listening Text (Exam 1)", passage: "Maged wants to be a scientist and study space. He's interested in space and wants to understand it better. He needs to do well at school, especially in science, then go to university.", q: "97. What does Maged want to be?", opts: ["A scientist", "A doctor", "A pilot", "A teacher"], ans: 0 },
+      { section: "reading", tag: "Listening • Exam 2", passageTitle: "Listening Text (Exam 2)", passage: "On the island of Java everything is made of lava. It comes from Java's volcanoes. When volcanoes erupt, there's ash and fire. Smoke fills the air. The island people have to go away to a safe place.", q: "98. Almost everything in Java is made of _____.", opts: ["glass", "lava", "snow", "wood"], ans: 1 },
+      { section: "reading", tag: "Listening • Exam 3", passageTitle: "Listening Text (Exam 3)", passage: "In South Africa, there's a monument called The Afrikaans Language Monument which is made of stone columns and opened in 1975.", q: "99. When did The Afrikaans Language Monument open?", opts: ["1950", "1965", "1975", "1990"], ans: 2 },
+      { section: "reading", tag: "Listening • Exam 4", passageTitle: "Listening Text (Exam 4)", passage: "The leaves of the mangrove trees take four times more carbon dioxide from the air than other kinds of tree. We also saw small yellow flowers with many bees and insects.", q: "100. What color were the flowers on the mangrove trees?", opts: ["Red", "Blue", "Yellow", "White"], ans: 2 },
+      { section: "reading", tag: "Listening • Exam 5", passageTitle: "Listening Text (Exam 5)", passage: "Omar and his sister Layla went to the zoo last weekend. They saw lions, elephants, and giraffes. Omar liked the lions best because they looked strong, while Layla enjoyed watching the playful monkeys. After walking around, they had ice cream.", q: "101. Who went to the zoo last weekend?", opts: ["Ali and Mona", "Omar and Layla", "Maged and Hala", "Karim only"], ans: 1 },
+
+      { section: "reading", tag: "Reading • Wadi El Rayan", passageTitle: "Wadi El Rayan Waterfalls", passage: "Last week, our class went on a trip to the waterfalls of Wadi El Rayan. It was beautiful. There are two lakes there, one at the top of the waterfalls and one at the bottom. The waterfalls are 67 meters high, so the sound of water falling is very loud.", q: "102. Our class went on a trip to _____.", opts: ["Aswan", "Wadi El Rayan", "Luxor", "Cairo"], ans: 1 },
+      { section: "reading", tag: "Reading • Wadi El Rayan", passageTitle: "Wadi El Rayan Waterfalls", passage: "Last week, our class went on a trip to the waterfalls of Wadi El Rayan. There are two lakes there, and the waterfalls are 67 meters high.", q: "103. How many lakes are there?", opts: ["One", "Two", "Three", "Four"], ans: 1 },
+      { section: "reading", tag: "Reading • Seleem", passageTitle: "Healthy Seleem", passage: "Seleem is a healthy boy. He loves sports. He plays tennis, football, and basketball. He eats healthy food like fruit, vegetables, and rice. In the evening, he relaxes and reads a book.", q: "104. How many sports does Seleem play?", opts: ["One", "Two", "Three", "Five"], ans: 2 },
+      { section: "reading", tag: "Reading • Mazen", passageTitle: "Mazen's Bike", passage: "Mazen got a new bike from his grandparents last week. He hasn't ridden a bike before. He is top of the class in science.", q: "105. Mazen got his bike from his _____.", opts: ["father", "mother", "grandparents", "friends"], ans: 2 },
+      { section: "reading", tag: "Reading • Africa Wonders", passageTitle: "Africa's Wonders", passage: "Some of the most important man-made wonders are in Egypt: the Pyramids of Giza, The Sphinx, the temples of Abu Simbel, and the Valley of the Kings.", q: "106. The natural world in Africa is _____.", opts: ["bad", "not nice", "beautiful", "messy"], ans: 2 },
+
+      { section: "reading", tag: "Story • Jubari", q: "107. Jubari was curious.", opts: ["True (T)", "False (F)"], ans: 0 },
+      { section: "reading", tag: "Story • Jubari", q: "108. Gazelles take seeds to other places.", opts: ["True (T)", "False (F)"], ans: 0 },
+      { section: "reading", tag: "Story • Jubari", q: "109. Donga lives by the Red Sea.", opts: ["True (T)", "False (F)"], ans: 0 },
+      { section: "reading", tag: "Story • Jubari", q: "110. Subira is Jubari's sister.", opts: ["True (T)", "False (F)"], ans: 0 },
+      { section: "reading", tag: "Story • Jubari", q: "111. Jubari can't drink water because it was sea _____.", opts: ["water / salty", "juice", "milk", "rain"], ans: 0 },
+      { section: "reading", tag: "Story • Jubari", q: "112. Subira said that place was _____.", opts: ["Wadi el Gemal", "Cairo", "Alexandria", "Luxor"], ans: 0 },
+      { section: "reading", tag: "Story • Jubari", q: "113. The acacia trees need _____.", opts: ["gazelles", "cars", "boats", "planes"], ans: 0 },
+      { section: "reading", tag: "Story • Jubari", q: "114. Subira and Jubari were looking for _____.", opts: ["food / green grass", "toys", "books", "shoes"], ans: 0 },
+
+      // ==================== PUT IN ORDER (115 - 126) ====================
+      { section: "order", type: "text", tag: "Put in Order • 1", q: "115. works / We / a / who / met / in / a / man / garden.", answer: "We met a man who works in a garden." },
+      { section: "order", type: "text", tag: "Put in Order • 2", q: "116. wanted / more / to / learn / about / Mona / animals.", answer: "Mona wanted to learn more about animals." },
+      { section: "order", type: "text", tag: "Put in Order • 3", q: "117. the / Where / is / rainforest / Amazon?", answer: "Where is the Amazon rainforest?" },
+      { section: "order", type: "text", tag: "Put in Order • 4", q: "118. you / Why / did / the / zoo / visit?", answer: "Why did you visit the zoo?" },
+      { section: "order", type: "text", tag: "Put in Order • 5", q: "119. other / need / They / each / survive / to.", answer: "They need each other to survive." },
+      { section: "order", type: "text", tag: "Put in Order • 6", q: "120. healthy / We / should / exercise / a / heart / to / keep.", answer: "We should exercise to keep a healthy heart." },
+      { section: "order", type: "text", tag: "Put in Order • 7", q: "121. ship / Have / traveled / you / on / a?", answer: "Have you traveled on a ship?" },
+      { section: "order", type: "text", tag: "Put in Order • 8", q: "122. Aswan / visited / He / hasn't / yet.", answer: "He hasn't visited Aswan yet." },
+      { section: "order", type: "text", tag: "Put in Order • 9", q: "123. mountain / Have / ever / you / visited / a?", answer: "Have you ever visited a mountain?" },
+      { section: "order", type: "text", tag: "Put in Order • 10", q: "124. need / Do / you / calculator / to / borrow / a?", answer: "Do you need to borrow a calculator?" },
+      { section: "order", type: "text", tag: "Put in Order • 11", q: "125. engineer / When / I / grow / up, / I'd / love / to / be / an.", answer: "When I grow up, I'd love to be an engineer." },
+      { section: "order", type: "text", tag: "Put in Order • 12", q: "126. skills / What / have / you / learned / at / school?", answer: "What skills have you learned at school?" },
+
+      // ==================== WRITING PROMPTS (127 - 130) ====================
+      {
+        section: "writing",
+        type: "writing",
+        tag: "Writing • 50 Words",
+        passageTitle: "Guiding Elements: computer games • my friends • online",
+        passage: "Sample answer (~50 words): My favorite game is playing computer games with my friends online. Every weekend, we play together and talk about our plans. It helps us think fast and work as a team. However, we only play for one hour so we can finish our homework and stay healthy.",
+        q: "127. Write a text of FIFTY (50) words about: My favorite game",
+        minWords: 15
+      },
+      {
+        section: "writing",
+        type: "writing",
+        tag: "Writing • 50 Words",
+        passageTitle: "Guiding Elements: last Friday • school bus • friends",
+        passage: "Sample answer (~50 words): Last Friday, our class went on a school trip to Al-Azhar Park. We traveled together on the school bus with our friends. We saw green trees, flowers, and fountains. We took photos, had lunch, and enjoyed the fresh air before returning home happy.",
+        q: "128. Write a text of FIFTY (50) words about: A school trip to Al-Azhar Park",
+        minWords: 15
+      },
+      {
+        section: "writing",
+        type: "writing",
+        tag: "Writing • 50 Words",
+        passageTitle: "Guiding Elements: pilot • fly a plane • different countries",
+        passage: "Sample answer (~50 words): My favorite job is being a pilot. A pilot can fly a plane safely and travel to different countries. I love learning about geography and meeting new people. If I study hard and learn English well, I will achieve my dream one day.",
+        q: "129. Write a text of FIFTY (50) words about: My favorite job",
+        minWords: 15
+      },
+      {
+        section: "writing",
+        type: "writing",
+        tag: "Writing • 50 Words",
+        passageTitle: "Guiding Elements: healthy heart • exercise • healthy food",
+        passage: "Sample answer (~50 words): Keeping healthy is very important for everyone. We should exercise every day to keep a healthy heart and strong body. We also need to eat healthy food like fruit, vegetables, and fish, and drink enough water instead of too many sweets.",
+        q: "130. Write a text of FIFTY (50) words about: Keeping healthy",
+        minWords: 15
+      }
+    ];
+
+    let activeFilter = "all";
+    let pool = [...QUESTIONS];
+    let currentIndex = 0;
+    let answers = {}; // idx -> { value, correct }
+
+    const sectionEl = document.getElementById("question-section");
+    const passageBox = document.getElementById("passage-box");
+    const passageTitle = document.getElementById("passage-title");
+    const wordBankEl = document.getElementById("word-bank");
+    const passageBody = document.getElementById("passage-body");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+    const inputWrap = document.getElementById("input-wrap");
+    const textAnswer = document.getElementById("text-answer");
+    const checkTextBtn = document.getElementById("check-text-btn");
+    const feedbackEl = document.getElementById("feedback");
+    const progressLabel = document.getElementById("progress-label");
+    const progressFill = document.getElementById("progress-fill");
+    const liveScoreEl = document.getElementById("live-score");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const guideBox = document.getElementById("guide-box");
+    const quizCard = document.getElementById("quiz-card");
+    const resultCard = document.getElementById("result-card");
+    const finalScoreEl = document.getElementById("final-score");
+    const finalMessageEl = document.getElementById("final-message");
+    const retryBtn = document.getElementById("retry-btn");
+    const retryWrongBtn = document.getElementById("retry-wrong-btn");
+    const reviewWrongBtn = document.getElementById("review-wrong-btn");
+
+    function playFeedbackSound(isCorrect) {
+      if (typeof window.hqPlaySound === "function") {
+        window.hqPlaySound(isCorrect ? "correct" : "wrong");
+      }
+    }
+
+    function normalizeText(s) {
+      return String(s || "")
+        .toLowerCase()
+        .replace(/[.?!,'"]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function computeScore() {
+      let correct = 0;
+      let answered = 0;
+      pool.forEach((_, i) => {
+        if (answers[i] !== undefined) {
+          answered++;
+          if (answers[i].correct) correct++;
+        }
+      });
+      return { correct, answered, total: pool.length };
+    }
+
+    function updateHeader() {
+      const { correct, answered, total } = computeScore();
+      liveScoreEl.textContent = `Score: ${correct} / ${answered}`;
+      progressLabel.textContent = `Question ${Math.min(currentIndex + 1, total)} of ${total}`;
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function setFeedback(text, type) {
+      if (!text) {
+        feedbackEl.textContent = "";
+        feedbackEl.className = "feedback is-empty";
+        feedbackEl.hidden = true;
+        return;
+      }
+      feedbackEl.textContent = text;
+      feedbackEl.className = `feedback ${type}`;
+      feedbackEl.hidden = false;
+    }
+
+    function renderQuestion() {
+      const item = pool[currentIndex];
+      if (!item) return;
+
+      quizCard.hidden = false;
+      resultCard.hidden = true;
+
+      sectionEl.textContent = item.tag || "Choose the correct answer";
+
+      if (item.passage || item.wordBank) {
+        passageBox.hidden = false;
+        passageTitle.textContent = item.passageTitle || "";
+        passageBody.textContent = item.passage || "";
+        if (Array.isArray(item.wordBank) && item.wordBank.length) {
+          wordBankEl.hidden = false;
+          wordBankEl.innerHTML = item.wordBank.map((w) => `<span class="word-chip">${w}</span>`).join("");
+        } else {
+          wordBankEl.hidden = true;
+          wordBankEl.innerHTML = "";
+        }
+      } else {
+        passageBox.hidden = true;
+      }
+
+      questionText.textContent = item.q;
+      const saved = answers[currentIndex];
+
+      if (item.type === "text" || item.type === "writing") {
+        optionsList.innerHTML = "";
+        optionsList.hidden = true;
+        inputWrap.hidden = false;
+        textAnswer.value = saved ? saved.value : "";
+        textAnswer.disabled = !!saved;
+        checkTextBtn.disabled = !!saved;
+
+        if (saved) {
+          if (item.type === "writing") {
+            const wc = saved.words || saved.value.split(/\s+/).filter(Boolean).length;
+            setFeedback(
+              saved.correct
+                ? `Saved (${wc} words). Compare your paragraph with the sample above.`
+                : `Too short (${wc} words). Write at least ${item.minWords || 15} words and compare with the sample above.`,
+              saved.correct ? "correct" : "wrong"
+            );
+          } else if (saved.correct) {
+            setFeedback("Correct! Well done.", "correct");
+          } else {
+            setFeedback(`Incorrect — Model answer: ${item.answer}`, "wrong");
+          }
+          nextBtn.disabled = false;
+        } else {
+          setFeedback("", "");
+          nextBtn.disabled = true;
+        }
+      } else {
+        inputWrap.hidden = true;
+        optionsList.hidden = false;
+        optionsList.innerHTML = "";
+        optionsList.classList.toggle(
+          "two-col",
+          item.opts.every((o) => String(o).length <= 22)
+        );
+
+        const letters = ["a", "b", "c", "d"];
+        item.opts.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hq-opt";
+          btn.textContent = `${letters[optIdx]}) ${optText}`;
+
+          if (saved) {
+            btn.disabled = true;
+            if (optIdx === item.ans) {
+              btn.classList.add("correct");
+            } else if (optIdx === saved.value && !saved.correct) {
+              btn.classList.add("wrong");
+            }
+          }
+
+          btn.addEventListener("click", () => handleSelect(optIdx));
+          optionsList.appendChild(btn);
+        });
+
+        if (saved) {
+          if (saved.correct) {
+            setFeedback("Correct! Well done.", "correct");
+          } else {
+            setFeedback(
+              `Incorrect — Correct answer: ${letters[item.ans]}) ${item.opts[item.ans]}`,
+              "wrong"
+            );
+          }
+          nextBtn.disabled = false;
+        } else {
+          setFeedback("", "");
+          nextBtn.disabled = true;
+        }
+      }
+
+      prevBtn.disabled = currentIndex === 0;
+      prevBtn.hidden = currentIndex === 0;
+      nextBtn.textContent = currentIndex === pool.length - 1 ? "Show Results" : "Next";
+      updateHeader();
+    }
+
+    function handleSelect(optIdx) {
+      if (answers[currentIndex] !== undefined) return;
+      const isCorrect = optIdx === pool[currentIndex].ans;
+      answers[currentIndex] = { value: optIdx, correct: isCorrect };
+      playFeedbackSound(isCorrect);
+      renderQuestion();
+    }
+
+    function handleCheckText() {
+      if (answers[currentIndex] !== undefined) return;
+      const item = pool[currentIndex];
+      const userVal = textAnswer.value.trim();
+      if (!userVal) return;
+      if (item.type === "writing") {
+        const words = userVal.split(/\s+/).filter(Boolean).length;
+        const ok = words >= (item.minWords || 15);
+        answers[currentIndex] = { value: userVal, correct: ok, words };
+        playFeedbackSound(ok);
+        renderQuestion();
+        return;
+      }
+      const isCorrect = normalizeText(userVal) === normalizeText(item.answer);
+      answers[currentIndex] = { value: userVal, correct: isCorrect };
+      playFeedbackSound(isCorrect);
+      renderQuestion();
+    }
+
+    function showResults() {
+      const { correct, total } = computeScore();
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      quizCard.hidden = true;
+      resultCard.hidden = false;
+      finalScoreEl.textContent = `${correct} / ${total} (${pct}%)`;
+
+      if (pct >= 90) {
+        finalMessageEl.textContent = "Excellent! Outstanding performance and ready for the exam.";
+      } else if (pct >= 75) {
+        finalMessageEl.textContent = "Very Good! Review the wrong answers to reach 100%.";
+      } else {
+        finalMessageEl.textContent = "Good effort! Review the wrong answers and try again.";
+      }
+
+      const hasWrong = pool.some((_, i) => !answers[i] || !answers[i].correct);
+      reviewWrongBtn.hidden = !hasWrong;
+      retryWrongBtn.hidden = !hasWrong;
+
+      if (window.HeroQuizProgress && typeof window.HeroQuizProgress.markCompleted === "function") {
+        window.HeroQuizProgress.markCompleted({
+          lessonId: "connect-plus-5-term1-review",
+          score: correct,
+          total
+        });
+      }
+      updateHeader();
+    }
+
+    function filterPool(section) {
+      if (section === "all") return [...QUESTIONS];
+      return QUESTIONS.filter((q) => q.section === section);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function preparePoolOptions(items) {
+      return items.map((item) => {
+        if (item && Array.isArray(item.options) && item.options.length > 1) {
+          return { ...item, options: shuffleArray(item.options) };
+        }
+        return { ...item };
+      });
+    }
+
+    function resetQuiz(newPool) {
+      const basePool = newPool ? [...newPool] : filterPool(activeFilter);
+      pool = preparePoolOptions(basePool);
+      currentIndex = 0;
+      answers = {};
+      renderQuestion();
+    }
+
+    document.querySelectorAll(".mode-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".mode-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeFilter = tab.dataset.section;
+        if (activeFilter === "guide") {
+          quizCard.hidden = false;
+          resultCard.hidden = true;
+          guideBox.hidden = false;
+          passageBox.hidden = true;
+          optionsList.hidden = true;
+          inputWrap.hidden = true;
+          questionText.hidden = true;
+          sectionEl.textContent = "Study Guide • شرح مبسط";
+          progressLabel.textContent = "Study Guide Mode (No quiz timer/score)";
+          progressFill.style.width = "100%";
+          document.querySelector(".quiz-actions").hidden = true;
+          setFeedback("", "");
+          return;
+        }
+        questionText.hidden = false;
+        document.querySelector(".quiz-actions").hidden = false;
+        guideBox.hidden = true;
+        resetQuiz(filterPool(activeFilter));
+      });
+    });
+
+    checkTextBtn.addEventListener("click", handleCheckText);
+    textAnswer.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleCheckText();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < pool.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    retryBtn.addEventListener("click", () => resetQuiz(filterPool(activeFilter)));
+
+    retryWrongBtn.addEventListener("click", () => {
+      const wrongItems = pool.filter((_, i) => !answers[i] || !answers[i].correct);
+      if (wrongItems.length) {
+        resetQuiz(wrongItems);
+      }
+    });
+
+    reviewWrongBtn.addEventListener("click", () => {
+      const wrongItems = pool.filter((_, i) => !answers[i] || !answers[i].correct);
+      if (wrongItems.length) {
+        pool = [...wrongItems];
+        currentIndex = 0;
+        renderQuestion();
+      }
+    });
+
+    const startQuizFromGuide = document.getElementById("start-quiz-from-guide");
+    if (startQuizFromGuide) {
+      startQuizFromGuide.addEventListener("click", (e) => {
+        e.preventDefault();
+        const allTabBtn = document.querySelector('.mode-tab[data-section="all"]');
+        if (allTabBtn) {
+          allTabBtn.click();
+        } else {
+          activeFilter = "all";
+          guideBox.hidden = true;
+          questionText.hidden = false;
+          document.querySelector(".quiz-actions").hidden = false;
+          resetQuiz(filterPool("all"));
+        }
+      });
+    }
+
+    // Update "All" tab count dynamically
+    const allTab = document.querySelector('.mode-tab[data-section="all"]');
+    if (allTab) allTab.textContent = `All (${QUESTIONS.length})`;
+
+    renderQuestion();
+  </script>
+</body>
+</html>
