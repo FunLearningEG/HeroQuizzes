@@ -2,22 +2,61 @@
 // يضم جميع الصفوف من KG1 وKG2، ومن الأول إلى السادس الابتدائي، ومن الأول إلى الثالث الإعدادي
 
 const ALL_GRADES = [
-  // المرحلة التمهيدية (KG1 & KG2)
-  { stage: "kg1", stageLabel: "KG1", stageGroup: "kg" },
-  { stage: "kg2", stageLabel: "KG2", stageGroup: "kg" },
-
-  // المرحلة الابتدائية (من الأول إلى السادس)
-  { stage: "grade1", stageLabel: "الصف الأول الابتدائي", stageGroup: "primary" },
-  { stage: "grade2", stageLabel: "الصف الثاني الابتدائي", stageGroup: "primary" },
-  { stage: "grade3", stageLabel: "الصف الثالث الابتدائي", stageGroup: "primary" },
-  { stage: "grade4", stageLabel: "الصف الرابع الابتدائي", stageGroup: "primary" },
-  { stage: "grade5", stageLabel: "الصف الخامس الابتدائي", stageGroup: "primary" },
-  { stage: "grade6", stageLabel: "الصف السادس الابتدائي", stageGroup: "primary" },
-
-  // المرحلة الإعدادية (من الأول إلى الثالث)
-  { stage: "prep1", stageLabel: "الصف الأول الإعدادي", stageGroup: "prep" },
-  { stage: "prep2", stageLabel: "الصف الثاني الإعدادي", stageGroup: "prep" },
-  { stage: "prep3", stageLabel: "الصف الثالث الإعدادي", stageGroup: "prep" }
+  {
+    "stage": "kg1",
+    "stageLabel": "KG1",
+    "stageGroup": "kg"
+  },
+  {
+    "stage": "kg2",
+    "stageLabel": "KG2",
+    "stageGroup": "kg"
+  },
+  {
+    "stage": "grade1",
+    "stageLabel": "الصف الأول الابتدائي",
+    "stageGroup": "primary"
+  },
+  {
+    "stage": "grade2",
+    "stageLabel": "الصف الثاني الابتدائي",
+    "stageGroup": "primary"
+  },
+  {
+    "stage": "grade3",
+    "stageLabel": "الصف الثالث الابتدائي",
+    "stageGroup": "primary"
+  },
+  {
+    "stage": "grade4",
+    "stageLabel": "الصف الرابع الابتدائي",
+    "stageGroup": "primary"
+  },
+  {
+    "stage": "grade5",
+    "stageLabel": "الصف الخامس الابتدائي",
+    "stageGroup": "primary"
+  },
+  {
+    "stage": "grade6",
+    "stageLabel": "الصف السادس الابتدائي",
+    "stageGroup": "primary"
+  },
+  {
+    "stage": "prep1",
+    "stageLabel": "الصف الأول الإعدادي",
+    "stageGroup": "prep"
+  },
+  {
+    "stage": "prep2",
+    "stageLabel": "الصف الثاني الإعدادي",
+    "stageGroup": "prep"
+  },
+  {
+    "stage": "prep3",
+    "stageLabel": "الصف الثالث الإعدادي",
+    "stageGroup": "prep"
+  }
 ];
 
 const LESSONS = [
@@ -1360,6 +1399,16 @@ const LESSONS = [
     "unit": "Unit 6 & Review 2",
     "title": "Unit 6 & Review 2 Comprehensive Exam",
     "path": "grade5/english/34-English-U6-comp_test.html"
+  },
+  {
+    "id": "g5-35-english-final-review",
+    "stage": "grade5",
+    "stageLabel": "الصف الخامس الابتدائي",
+    "subject": "english",
+    "subjectLabel": "English",
+    "unit": "Final Review",
+    "title": "Term 1 Final Review Quiz",
+    "path": "grade5/english/35-English-Final-Review.html"
   },
   {
     "id": "prep3-science-u1-l1",
