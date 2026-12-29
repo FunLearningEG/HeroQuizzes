@@ -73,25 +73,29 @@
       place-items: center;
     }
 
-    .student-name-input {
+    .student-name-input,
+    .student-select {
       background: #121114;
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-main);
       border-radius: 12px;
       padding: 8px 12px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      width: 200px;
       outline: none;
     }
 
-    .student-name-input:focus { border-color: var(--accent); }
+    .student-name-input { width: 190px; }
+    .student-select { min-width: 145px; }
+
+    .student-name-input:focus,
+    .student-select:focus { border-color: var(--accent); }
 
     .stats-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -113,9 +117,9 @@
       background: rgba(255, 106, 0, 0.14);
       color: #fff;
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 7px 13px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -135,6 +139,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
       font-weight: 800;
       font-size: 0.98rem;
@@ -353,8 +359,9 @@
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1200; }
     .modal-backdrop.open { display: flex; }
     .modal-card { width: min(680px, 100%); max-height: 85vh; overflow-y: auto; background: #1b191e; border: 1px solid rgba(255, 106, 0, 0.35); border-radius: 22px; padding: 24px; }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
     .modal-head h2 { margin: 0; font-size: 1.25rem; }
+    .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .progress-list { display: flex; flex-direction: column; gap: 10px; }
     .progress-item { background: #131215; border: 1px solid var(--border-soft); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.92rem; }
 
@@ -368,12 +375,19 @@
       <div class="student-box">
         <div class="avatar" id="student-avatar">ب</div>
         <input type="text" id="student-name" class="student-name-input" placeholder="اسم الطالب..." aria-label="اسم الطالب" />
+        <select id="student-profiles-select" class="student-select" aria-label="اختيار ملف طالب محفوظ" title="التبديل بين الطلاب المحفوظين">
+          <option value="">الطلاب المحفوظون</option>
+        </select>
       </div>
       <div class="stats-row">
         <span class="stat-pill">الاختبارات المكتملة: <strong id="stat-completed">0</strong></span>
         <span class="stat-pill">متوسط الدرجات: <strong id="stat-avg">0%</strong></span>
         <button type="button" class="btn-mini" id="open-profile-btn">سجل التقدم</button>
+        <button type="button" class="btn-mini" id="claim-legacy-btn" title="ترحيل سجل قديم غير مرتبط باسم إلى الطالب الحالي">دمج القديم</button>
+        <button type="button" class="btn-mini" id="export-progress-btn">تصدير JSON</button>
+        <button type="button" class="btn-mini" id="import-progress-btn">استيراد JSON</button>
         <button type="button" class="btn-mini" id="reset-progress-btn">تصفير</button>
+        <input type="file" id="import-file-input" accept="application/json,.json" hidden />
       </div>
     </header>
 
@@ -439,7 +453,10 @@
     <div class="modal-card">
       <div class="modal-head">
         <h2>سجل التقدم التفصيلي</h2>
-        <button type="button" class="btn-mini" id="close-profile-btn">إغلاق</button>
+        <div class="modal-actions">
+          <button type="button" class="btn-mini" id="modal-export-btn">تصدير JSON</button>
+          <button type="button" class="btn-mini" id="close-profile-btn">إغلاق</button>
+        </div>
       </div>
       <div class="progress-list" id="progress-list"></div>
     </div>
@@ -451,7 +468,8 @@
   <script>
     (function () {
       const STORAGE_PROFILE_KEY = "hq_student_profile_v1";
-      const STORAGE_PROGRESS_KEYS = ["hq_progress_v1", "HeroQuizProgress_v1", "heroquizzes_progress"];
+      const STORAGE_PROGRESS_PREFIX = "hq_progress_v1:";
+      const LEGACY_PROGRESS_KEYS = ["hq_progress_v1", "HeroQuizProgress_v1", "heroquizzes_progress"];
 
       const FALLBACK_GRADES = {
         kg: [
@@ -495,10 +513,13 @@
         grade: "grade5",
         term: "term1",
         subject: "all",
-        search: ""
+        search: "",
+        studentName: "بطل HeroQuizzes",
+        profiles: []
       };
 
       const studentNameInput = document.getElementById("student-name");
+      const profilesSelect = document.getElementById("student-profiles-select");
       const studentAvatar = document.getElementById("student-avatar");
       const summaryName = document.getElementById("summary-student-name");
       const summaryPercent = document.getElementById("summary-percent");
@@ -510,6 +531,121 @@
       const panelTitle = document.getElementById("panel-title");
       const lessonsPanel = document.getElementById("lessons-panel");
       const searchInput = document.getElementById("lesson-search");
+      const importFileInput = document.getElementById("import-file-input");
+
+      function slugifyStudentName(name) {
+        const clean = String(name || "").trim().toLowerCase();
+        const slug = clean
+          .replace(/[^\p{L}\p{N}]+/gu, "-")
+          .replace(/^-+|-+$/g, "");
+        return slug || "default-student";
+      }
+
+      function getStudentProgressKey(name = state.studentName) {
+        return STORAGE_PROGRESS_PREFIX + slugifyStudentName(name);
+      }
+
+      function normalizeProgressRecords(parsed) {
+        if (!parsed || typeof parsed !== "object") return {};
+        if (parsed.records && typeof parsed.records === "object") return { ...parsed.records };
+        if (parsed.progress && typeof parsed.progress === "object") return { ...parsed.progress };
+        return { ...parsed };
+      }
+
+      function renderProfilesSelect() {
+        const currentSlug = slugifyStudentName(state.studentName);
+        profilesSelect.innerHTML =
+          `<option value="">الطلاب المحفوظون</option>` +
+          state.profiles
+            .map((p) => `<option value="${p.name}" ${p.slug === currentSlug ? "selected" : ""}>${p.name}</option>`)
+            .join("");
+      }
+
+      function saveProfileState(name) {
+        const clean = (name || "").trim() || "بطل HeroQuizzes";
+        const slug = slugifyStudentName(clean);
+        const existing = state.profiles.filter((p) => p.slug !== slug);
+        state.profiles = [{ name: clean, slug }, ...existing].slice(0, 20);
+        state.studentName = clean;
+
+        studentAvatar.textContent = clean.charAt(0) || "ط";
+        summaryName.textContent = clean;
+        renderProfilesSelect();
+
+        try {
+          localStorage.setItem(
+            STORAGE_PROFILE_KEY,
+            JSON.stringify({ name: clean, profiles: state.profiles })
+          );
+        } catch (_) {}
+      }
+
+      function loadProfileState() {
+        let name = "بطل HeroQuizzes";
+        let profiles = [];
+        try {
+          const saved = localStorage.getItem(STORAGE_PROFILE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            name = parsed.name || name;
+            if (Array.isArray(parsed.profiles)) profiles = parsed.profiles;
+          }
+        } catch (_) {}
+        state.studentName = name;
+        state.profiles = profiles;
+        studentNameInput.value = name;
+        saveProfileState(name);
+      }
+
+      function readLegacyProgressMap() {
+        let map = {};
+        for (const key of LEGACY_PROGRESS_KEYS) {
+          try {
+            const raw = localStorage.getItem(key);
+            if (!raw) continue;
+            const records = normalizeProgressRecords(JSON.parse(raw));
+            map = { ...map, ...records };
+          } catch (_) {}
+        }
+        return map;
+      }
+
+      function readStudentProgressMap(name = state.studentName) {
+        const key = getStudentProgressKey(name);
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) return normalizeProgressRecords(JSON.parse(raw));
+        } catch (_) {}
+        return {};
+      }
+
+      function writeStudentProgressMap(records, name = state.studentName) {
+        const key = getStudentProgressKey(name);
+        try {
+          localStorage.setItem(
+            key,
+            JSON.stringify({
+              studentName: name,
+              updatedAt: new Date().toISOString(),
+              records
+            })
+          );
+        } catch (_) {}
+      }
+
+      function claimLegacyProgressOnce() {
+        const legacy = readLegacyProgressMap();
+        if (!Object.keys(legacy).length) {
+          alert("لا يوجد سجل قديم للترحيل.");
+          return;
+        }
+        const current = readStudentProgressMap();
+        writeStudentProgressMap({ ...legacy, ...current }, state.studentName);
+        renderStats();
+        renderLessons();
+        renderProgressModal();
+        alert(`تم دمج السجل القديم في ملف "${state.studentName}".`);
+      }
 
       function getGradesForStage(stageGroup) {
         if (typeof getGradesByStageGroup === "function") {
@@ -528,43 +664,8 @@
         return lessonsData.filter((l) => l.stage === gradeKey);
       }
 
-      function loadStudentName() {
-        let name = "بطل HeroQuizzes";
-        try {
-          const saved = localStorage.getItem(STORAGE_PROFILE_KEY);
-          if (saved) name = JSON.parse(saved).name || name;
-        } catch (_) {}
-        studentNameInput.value = name;
-        studentAvatar.textContent = name.trim().charAt(0) || "ط";
-        summaryName.textContent = name;
-      }
-
-      function saveStudentName(name) {
-        const clean = (name || "").trim() || "بطل HeroQuizzes";
-        studentAvatar.textContent = clean.charAt(0) || "ط";
-        summaryName.textContent = clean;
-        try { localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify({ name: clean })); } catch (_) {}
-      }
-
-      function readProgressMap() {
-        let map = {};
-        for (const key of STORAGE_PROGRESS_KEYS) {
-          try {
-            const raw = localStorage.getItem(key);
-            if (!raw) continue;
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === "object") {
-              map = parsed.records && typeof parsed.records === "object"
-                ? { ...map, ...parsed.records }
-                : { ...map, ...parsed };
-            }
-          } catch (_) {}
-        }
-        return map;
-      }
-
       function renderStats() {
-        const map = readProgressMap();
+        const map = readStudentProgressMap();
         const entries = Object.values(map).filter((v) => v && (v.completed || typeof v.score === "number"));
         const completed = entries.length;
         let sumPct = 0, countPct = 0;
@@ -656,7 +757,7 @@
           return subOk && searchOk;
         });
 
-        const progressMap = readProgressMap();
+        const progressMap = readStudentProgressMap();
         const gradeObj = getGradesForStage(state.stage).find((g) => g.stage === state.grade);
         const gradeLabel = gradeObj ? gradeObj.stageLabel : state.grade;
         panelTitle.textContent = `${gradeLabel} — ${filtered.length} اختبار/درس`;
@@ -685,12 +786,12 @@
       }
 
       function renderProgressModal() {
-        const map = readProgressMap();
+        const map = readStudentProgressMap();
         const byId = new Map(lessonsData.map((l) => [l.id, l]));
         const items = Object.entries(map);
         const listEl = document.getElementById("progress-list");
         if (!items.length) {
-          listEl.innerHTML = `<div class="progress-item">لم يتم تسجيل أي اختبارات مكتملة بعد.</div>`;
+          listEl.innerHTML = `<div class="progress-item">لم يتم تسجيل أي اختبارات مكتملة للطالب <strong>${state.studentName}</strong> بعد.</div>`;
           return;
         }
         listEl.innerHTML = items.map(([id, rec]) => {
@@ -702,6 +803,73 @@
           return `<div class="progress-item"><div><strong>${title}</strong><div style="color:var(--text-muted);font-size:0.82rem;">${lesson ? lesson.subjectLabel : ""}</div></div><span class="badge-done">${scoreText}</span></div>`;
         }).join("");
       }
+
+      function exportStudentProgress() {
+        const payload = {
+          app: "HeroQuizzes",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          studentName: state.studentName,
+          records: readStudentProgressMap()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `heroquizzes-progress-${slugifyStudentName(state.studentName)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function importStudentProgress(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            const targetName = (parsed.studentName || state.studentName || "بطل HeroQuizzes").trim();
+            const incoming = normalizeProgressRecords(parsed);
+            const replaceMode = confirm(
+              `هل تريد استبدال سجل "${targetName}" بالكامل؟\nموافق = استبدال | إلغاء = دمج مع السجل الحالي`
+            );
+            const existing = replaceMode ? {} : readStudentProgressMap(targetName);
+            const finalMap = { ...existing, ...incoming };
+
+            studentNameInput.value = targetName;
+            saveProfileState(targetName);
+            writeStudentProgressMap(finalMap, targetName);
+
+            renderStats();
+            renderLessons();
+            renderProgressModal();
+          } catch (_) {
+            alert("تعذر قراءة ملف JSON.");
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      }
+
+      window.HQProgress = {
+        getStudentName() {
+          return state.studentName;
+        },
+        recordResult(lessonId, score, total) {
+          const map = readStudentProgressMap();
+          const safeTotal = Number(total) || 0;
+          const safeScore = Number(score) || 0;
+          const percent = safeTotal > 0 ? Math.round((safeScore / safeTotal) * 100) : 0;
+          map[lessonId] = {
+            completed: true,
+            score: safeScore,
+            total: safeTotal,
+            percent,
+            updatedAt: new Date().toISOString()
+          };
+          writeStudentProgressMap(map);
+          renderStats();
+          renderLessons();
+        }
+      };
 
       document.querySelectorAll(".stage-card").forEach((card) => {
         card.addEventListener("click", (e) => {
@@ -730,7 +898,26 @@
         });
       });
 
-      studentNameInput.addEventListener("input", (e) => saveStudentName(e.target.value));
+      studentNameInput.addEventListener("change", (e) => {
+        saveProfileState(e.target.value);
+        renderStats();
+        renderLessons();
+      });
+
+      studentNameInput.addEventListener("input", (e) => {
+        const clean = (e.target.value || "").trim() || "بطل HeroQuizzes";
+        studentAvatar.textContent = clean.charAt(0) || "ط";
+        summaryName.textContent = clean;
+      });
+
+      profilesSelect.addEventListener("change", (e) => {
+        if (!e.target.value) return;
+        studentNameInput.value = e.target.value;
+        saveProfileState(e.target.value);
+        renderStats();
+        renderLessons();
+      });
+
       searchInput.addEventListener("input", (e) => { state.search = e.target.value; renderLessons(); });
 
       const modal = document.getElementById("profile-modal");
@@ -738,14 +925,33 @@
       document.getElementById("close-profile-btn").addEventListener("click", () => modal.classList.remove("open"));
       modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
-      document.getElementById("reset-progress-btn").addEventListener("click", () => {
-        if (!confirm("هل تريد تصفير سجل التقدم المحفوظ؟")) return;
-        STORAGE_PROGRESS_KEYS.forEach((k) => localStorage.removeItem(k));
-        renderStats();
-        renderLessons();
+      document.getElementById("claim-legacy-btn").addEventListener("click", claimLegacyProgressOnce);
+      document.getElementById("export-progress-btn").addEventListener("click", exportStudentProgress);
+      document.getElementById("modal-export-btn").addEventListener("click", exportStudentProgress);
+
+      document.getElementById("import-progress-btn").addEventListener("click", () => importFileInput.click());
+      importFileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        importStudentProgress(file);
+        e.target.value = "";
       });
 
-      loadStudentName();
+      document.getElementById("reset-progress-btn").addEventListener("click", () => {
+        if (!confirm(`هل تريد تصفير سجل التقدم المحفوظ للطالب "${state.studentName}"؟`)) return;
+        localStorage.removeItem(getStudentProgressKey());
+        renderStats();
+        renderLessons();
+        renderProgressModal();
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (!e.key || e.key === STORAGE_PROFILE_KEY || e.key.startsWith(STORAGE_PROGRESS_PREFIX)) {
+          renderStats();
+          renderLessons();
+        }
+      });
+
+      loadProfileState();
       renderStats();
       syncStageCardsUI();
       renderGrades();
