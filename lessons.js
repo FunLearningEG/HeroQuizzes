@@ -848,7 +848,7 @@ const LESSONS = [
     "subjectLabel": "التربية الدينية الإسلامية",
     "unit": "الوحدة الأولى: الإيمان والسلام",
     "title": "اختبار الدرس الأول: الإيمان بالكتب السماوية",
-    "path": "grade5/islamic/01-Islamic-U1-L1-test.html"
+    "path": "grade5/islamic/01-Islamic-U1-L1.html"
   },
   {
     "id": "g5-02-islamic-u1-l2",
@@ -858,7 +858,7 @@ const LESSONS = [
     "subjectLabel": "التربية الدينية الإسلامية",
     "unit": "الوحدة الأولى: الإيمان والسلام",
     "title": "اختبار الدرس الثاني: سورة الإنسان",
-    "path": "grade5/islamic/02-Islamic-U1-L2-test.html"
+    "path": "grade5/islamic/02-Islamic-U1-L2.html"
   },
   {
     "id": "g5-03-islamic-u1-l3",
@@ -868,7 +868,7 @@ const LESSONS = [
     "subjectLabel": "التربية الدينية الإسلامية",
     "unit": "الوحدة الأولى: الإيمان والسلام",
     "title": "اختبار الدرس الثالث: أحكام النون الساكنة والتنوين",
-    "path": "grade5/islamic/03-Islamic-U1-L3-test.html"
+    "path": "grade5/islamic/03-Islamic-U1-L3.html"
   },
   {
     "id": "g5-04-islamic-u1-l4",
@@ -878,7 +878,7 @@ const LESSONS = [
     "subjectLabel": "التربية الدينية الإسلامية",
     "unit": "الوحدة الأولى: الإيمان والسلام",
     "title": "اختبار الدرس الرابع: رمضان شهر الصيام",
-    "path": "grade5/islamic/04-Islamic-U1-L4-test.html"
+    "path": "grade5/islamic/04-Islamic-U1-L4.html"
   },
   {
     "id": "g5-05-islamic-u1-l5",
@@ -888,7 +888,7 @@ const LESSONS = [
     "subjectLabel": "التربية الدينية الإسلامية",
     "unit": "الوحدة الأولى: الإيمان والسلام",
     "title": "اختبار الدرس الخامس: صلح الحديبية",
-    "path": "grade5/islamic/05-Islamic-U1-L5-test.html"
+    "path": "grade5/islamic/05-Islamic-U1-L5.html"
   },
   {
     "id": "g5-06-islamic-u1-l6",
@@ -898,7 +898,7 @@ const LESSONS = [
     "subjectLabel": "التربية الدينية الإسلامية",
     "unit": "الوحدة الأولى: الإيمان والسلام",
     "title": "اختبار الدرس السادس: أبو ذر الغفاري رضي الله عنه",
-    "path": "grade5/islamic/06-Islamic-U1-L6-test.html"
+    "path": "grade5/islamic/06-Islamic-U1-L6.html"
   },
   {
     "id": "g5-07-islamic-u1-l7",
@@ -908,7 +908,7 @@ const LESSONS = [
     "subjectLabel": "التربية الدينية الإسلامية",
     "unit": "الوحدة الأولى: الإيمان والسلام",
     "title": "اختبار الدرس السابع: حق الجار",
-    "path": "grade5/islamic/07-Islamic-U1-L7-test.html"
+    "path": "grade5/islamic/07-Islamic-U1-L7.html"
   },
   {
     "id": "g5-08-islamic-u1-exam",
