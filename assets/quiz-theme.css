@@ -41,6 +41,11 @@ body {
   font-family: var(--font-sans) !important;
 }
 
+button,
+[role="button"] {
+  font-family: var(--font-sans) !important;
+}
+
 /* Top navigation, back links & breadcrumbs */
 .quiz-topbar,
 .topbar,
@@ -173,7 +178,28 @@ body {
   background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 100%) !important;
 }
 
-/* Quiz Options */
+/* Quiz Options Layout & States */
+.options,
+.options-list,
+.choices-list,
+.question-options,
+.answers-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.options > *,
+.options-list > *,
+.choices-list > *,
+.question-options > *,
+.answers-list > * {
+  width: 100% !important;
+  text-align: right !important;
+  justify-content: flex-start !important;
+}
+
 .hq-opt,
 .option-btn,
 .option-card,
@@ -224,7 +250,7 @@ label.option:hover {
   color: var(--err-text) !important;
 }
 
-/* Buttons */
+/* Buttons & Links */
 .btn:not(.btn-ghost),
 .btn-primary,
 .submit-btn,
@@ -243,6 +269,20 @@ label.option:hover {
 
 .btn-ghost:hover:not(:disabled) {
   background: rgba(255, 106, 0, 0.12) !important;
+}
+
+.question-card a,
+.result-card a,
+.summary-card a,
+.quiz-footer a,
+a[href*="index.html"] {
+  color: var(--accent-bright) !important;
+  text-decoration: none !important;
+  font-weight: 700 !important;
+}
+
+a[href*="index.html"]:hover {
+  text-decoration: underline !important;
 }
 
 /* Floating Scroll-to-Top Button */
