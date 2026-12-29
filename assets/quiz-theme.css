@@ -34,15 +34,41 @@
   --font-sans: "Cairo", "Segoe UI", Tahoma, sans-serif;
 }
 
+html,
 body {
   background: var(--bg-page) !important;
   color: var(--text-primary) !important;
-  font-family: var(--font-sans);
+  font-family: var(--font-sans) !important;
 }
 
+/* Top navigation, back links & breadcrumbs */
+.quiz-topbar,
+.topbar,
+.nav-bar,
+.back-link,
+.breadcrumb,
+.lesson-badge,
+.subject-pill {
+  background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%) !important;
+  border: 1px solid var(--border-card) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28) !important;
+}
+
+.back-link:hover,
+.nav-bar a:hover,
+.quiz-topbar a:hover {
+  border-color: var(--border-focus) !important;
+  color: var(--accent-bright) !important;
+}
+
+/* Cards & panels */
 .quiz-header,
 .progress-card,
 .question-card,
+.question-box,
+.summary-card,
+.result-card,
 .stage-card,
 .grade-card,
 .subject-card,
@@ -51,6 +77,7 @@ body {
   border: 1px solid var(--border-card) !important;
   border-radius: var(--radius-xl) !important;
   box-shadow: var(--shadow-card) !important;
+  color: var(--text-primary) !important;
 }
 
 /* Selected / Active Stage Card — Testat Signature Orange */
@@ -106,6 +133,8 @@ body {
 /* Badges, Tabs & Progress */
 .unit-badge,
 .question-type-tag,
+.question-type,
+.q-type,
 .score-pill {
   background: var(--accent-soft) !important;
   border: 1px solid rgba(255, 106, 0, 0.38) !important;
@@ -130,37 +159,79 @@ body {
   box-shadow: var(--shadow-glow) !important;
 }
 
-.progress-fill {
+.progress-bar,
+.progress-track,
+.quiz-progress-track {
+  background: #141316 !important;
+  border-radius: var(--radius-pill) !important;
+  overflow: hidden !important;
+}
+
+.progress-fill,
+.progress-value,
+.quiz-progress-fill {
   background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 100%) !important;
 }
 
 /* Quiz Options */
-.hq-opt {
+.hq-opt,
+.option-btn,
+.option-card,
+.choice-btn,
+.answer-option,
+label.option {
   background: var(--bg-option) !important;
-  border-color: var(--border-option) !important;
+  border: 1px solid var(--border-option) !important;
+  border-radius: var(--radius-lg) !important;
   color: var(--text-primary) !important;
 }
 
-.hq-opt:hover:not(:disabled) {
+.hq-opt:hover:not(:disabled),
+.option-btn:hover:not(:disabled),
+.option-card:hover:not(:disabled),
+.choice-btn:hover:not(:disabled),
+.answer-option:hover:not(:disabled),
+label.option:hover {
   background: var(--bg-option-hover) !important;
   border-color: var(--border-focus) !important;
 }
 
-.hq-opt.correct {
+.hq-opt.selected,
+.option-btn.selected,
+.option-card.selected,
+.choice-btn.active,
+.answer-option.selected,
+.is-selected {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%) !important;
+  border-color: rgba(255, 180, 120, 0.7) !important;
+  color: var(--accent-ink) !important;
+}
+
+.hq-opt.correct,
+.option-btn.correct,
+.is-correct {
   background: var(--ok-bg) !important;
   border-color: var(--ok-border) !important;
   color: var(--ok-text) !important;
 }
 
-.hq-opt.wrong {
+.hq-opt.wrong,
+.option-btn.wrong,
+.incorrect,
+.is-wrong {
   background: var(--err-bg) !important;
   border-color: var(--err-border) !important;
   color: var(--err-text) !important;
 }
 
 /* Buttons */
-.btn:not(.btn-ghost) {
+.btn:not(.btn-ghost),
+.btn-primary,
+.submit-btn,
+.next-btn,
+.restart-btn {
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%) !important;
+  border: none !important;
   color: var(--accent-ink) !important;
   box-shadow: var(--shadow-glow) !important;
 }
