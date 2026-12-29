@@ -67,7 +67,7 @@ button,
   color: var(--accent-bright) !important;
 }
 
-/* Cards, panels & Islamic quiz containers */
+/* Cards & panels */
 .quiz-header,
 .progress-card,
 .question-card,
@@ -78,12 +78,10 @@ button,
 .grade-card,
 .subject-card,
 .hq-card,
+.hq-q-card,
 .header,
 .quiz-container,
-.section,
-.card-box,
 .exam-header,
-.exam-section,
 .q-block,
 .question-item,
 [class*="header-card"],
@@ -93,6 +91,14 @@ button,
   border-radius: var(--radius-xl) !important;
   box-shadow: var(--shadow-card) !important;
   color: var(--text-primary) !important;
+}
+
+/* Flatten outer section wrappers that were split into cards by JS */
+.hq-split-host {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
 }
 
 /* Selected / Active Stage Card — Testat Signature Orange */
@@ -188,7 +194,7 @@ button,
   background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 100%) !important;
 }
 
-/* Dividers (neutralize stray green/neon lines) */
+/* Dividers */
 hr,
 .divider,
 .section-divider,
@@ -208,7 +214,8 @@ hr,
 .answers-list,
 .radio-group,
 .mcq-options,
-.options-wrap {
+.options-wrap,
+.hq-q-options {
   display: flex !important;
   flex-direction: column !important;
   gap: 10px !important;
@@ -219,7 +226,8 @@ hr,
 .options-list > *,
 .choices-list > *,
 .question-options > *,
-.answers-list > * {
+.answers-list > *,
+.hq-q-options > * {
   width: 100% !important;
   text-align: right !important;
   justify-content: flex-start !important;
