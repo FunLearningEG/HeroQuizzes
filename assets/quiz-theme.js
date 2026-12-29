@@ -1,4 +1,4 @@
-/* quiz-theme.js — HeroQuizzes Unified Theme Loader & Inline Style Guard */
+/* quiz-theme.js — HeroQuizzes Unified Theme Loader, Card Splitter & Inline Guard */
 (function () {
   "use strict";
 
@@ -105,6 +105,98 @@
     const rect = el.getBoundingClientRect();
     const h = parseFloat(el.style.height || "") || rect.height || 0;
     return h > 0 && h <= 4 && rect.width > 120;
+  }
+
+  /**
+   * Splits multi-question Islamic quiz sections into individual Arabic-style cards
+   * while preserving radio/checkbox inputs, names, and event listeners.
+   */
+  function splitIslamicSectionsIntoCards() {
+    if (!document.body) return;
+    if (document.querySelector(".question-card")) return;
+
+    const candidates = Array.from(
+      document.querySelectorAll(".section, .exam-section, .card-box, .quiz-container")
+    ).filter((el) => {
+      if (el.dataset.hqSplitDone === "1") return false;
+      if (el.closest(".hq-q-card")) return false;
+      const radios = el.querySelectorAll('input[type="radio"], input[type="checkbox"]');
+      return radios.length >= 4;
+    });
+
+    candidates.forEach((section) => {
+      const children = Array.from(section.children);
+      if (children.length < 3) return;
+
+      // Identify question stems (numbered headings/paragraphs/divs)
+      const stemIndices = [];
+      children.forEach((child, idx) => {
+        const text = (child.textContent || "").trim();
+        const hasInput = Boolean(child.querySelector('input[type="radio"], input[type="checkbox"]'));
+        const isNumberedStem =
+          !hasInput &&
+          (/^(\d+[\.\-\)\:]|س\s*\d+|السؤال\s*\d+)/.test(text) ||
+            (child.matches("h3, h4, p, .q-title, .question-title") && text.length > 8 && text.length < 320));
+        if (isNumberedStem) {
+          stemIndices.push(idx);
+        }
+      });
+
+      if (stemIndices.length < 2) return;
+
+      const frag = document.createDocumentFragment();
+      let sectionHeading = null;
+      const firstStem = stemIndices[0];
+      if (firstStem > 0) {
+        const lead = children.slice(0, firstStem);
+        const leadText = lead.map((n) => (n.textContent || "").trim()).join(" ");
+        if (leadText && !lead[0].querySelector('input[type="radio"]')) {
+          sectionHeading = document.createElement("div");
+          sectionHeading.className = "hq-q-card";
+          sectionHeading.style.marginBottom = "14px";
+          lead.forEach((n) => sectionHeading.appendChild(n));
+          frag.appendChild(sectionHeading);
+        }
+      }
+
+      for (let i = 0; i < stemIndices.length; i++) {
+        const start = stemIndices[i];
+        const end = i + 1 < stemIndices.length ? stemIndices[i + 1] : children.length;
+        const slice = children.slice(start, end);
+        if (!slice.length) continue;
+
+        const card = document.createElement("div");
+        card.className = "hq-q-card question-card";
+        card.style.marginBottom = "14px";
+        card.style.padding = "18px 20px";
+
+        const optWrap = document.createElement("div");
+        optWrap.className = "hq-q-options";
+
+        slice.forEach((node, idx) => {
+          if (idx === 0) {
+            card.appendChild(node);
+          } else if (
+            node.matches("label") ||
+            node.querySelector('input[type="radio"], input[type="checkbox"]')
+          ) {
+            optWrap.appendChild(node);
+          } else {
+            card.appendChild(node);
+          }
+        });
+
+        if (optWrap.children.length > 0) {
+          card.appendChild(optWrap);
+        }
+        frag.appendChild(card);
+      }
+
+      section.innerHTML = "";
+      section.classList.add("hq-split-host");
+      section.dataset.hqSplitDone = "1";
+      section.appendChild(frag);
+    });
   }
 
   function neutralizeInlineStyles(root = document) {
@@ -231,6 +323,7 @@
     ensureCairoFont();
     ensureThemeStylesheet();
     cleanupStrayCommentMarkers(document.body);
+    splitIslamicSectionsIntoCards();
     neutralizeInlineStyles(document);
     ensureScrollTopButton();
     startObserver();
