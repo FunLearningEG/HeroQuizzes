@@ -3,452 +3,870 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HeroQuizzes — منصة الاختبارات التفاعلية</title>
+  <title>HeroQuizzes — ابحث عن المادة وابدأ رحلة التعلّم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/quiz-theme.css" data-hq-theme="1" />
   <style>
     :root {
-      --bg-base: #0b1118;
-      --bg-surface: #121b26;
-      --bg-elevated: #182433;
-      --bg-elevated-hover: #1e2d40;
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --text-primary: #e6edf5;
-      --text-secondary: #9fb0c3;
-      --text-muted: #76889c;
-      --accent: #045d7d;
-      --accent-hover: #07739b;
-      --accent-soft: rgba(4, 93, 125, 0.22);
-      --success-soft: rgba(45, 138, 117, 0.18);
-      --success-border: rgba(45, 138, 117, 0.45);
-      --success-text: #7fd4c0;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-pill: 999px;
+      --bg-page: #262428;
+      --bg-card: #171619;
+      --bg-card-hover: #201e23;
+      --bg-pill: #151417;
+      --accent: #ff6a00;
+      --accent-2: #ff8533;
+      --text-main: #f5f5f7;
+      --text-muted: #a19fa6;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --ok: #22c55e;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top, #122030 0%, var(--bg-base) 58%);
-      color: var(--text-primary);
-      line-height: 1.65;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      direction: rtl;
     }
 
-    .container {
-      max-width: 980px;
+    .page-wrap {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 32px 20px 60px;
+      padding: 28px 18px 80px;
     }
 
-    .hero {
-      text-align: center;
-      padding: 28px 22px;
-      margin-bottom: 20px;
-      background: linear-gradient(180deg, rgba(24, 36, 51, 0.88), rgba(18, 27, 38, 0.8));
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 18px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      border: 1px solid rgba(7, 115, 155, 0.4);
-      color: #8fd3ea;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
-      font-weight: 800;
-    }
-
-    .hero p {
-      margin: 0 auto;
-      max-width: 640px;
-      color: var(--text-secondary);
-      font-size: 0.96rem;
-    }
-
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      margin-bottom: 20px;
-    }
-
-    .card-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 14px;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .step-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      background: var(--accent-soft);
-      border: 1px solid rgba(7, 115, 155, 0.35);
-      color: #7ccbe6;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .student-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .select-control,
-    .input-control,
-    .btn {
-      height: 42px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.92rem;
-      padding: 0 14px;
-    }
-
-    .select-control {
-      min-width: 190px;
-    }
-
-    .input-control {
-      flex: 1 1 200px;
-    }
-
-    .input-control::placeholder {
-      color: var(--text-muted);
-    }
-
-    .btn {
-      cursor: pointer;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
-    }
-
-    .btn:hover {
-      background: var(--bg-elevated-hover);
-      border-color: rgba(148, 163, 184, 0.35);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      border-color: var(--accent-hover);
-      color: #fff;
-    }
-
-    .btn-accent:hover {
-      background: var(--accent-hover);
-    }
-
-    .student-summary {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
+    /* Top Student Profile & Progress Bar */
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
+      gap: 14px;
+      background: linear-gradient(180deg, #2d2a30 0%, #19181b 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 14px 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
-    .done-pill {
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--success-soft);
-      border: 1px solid var(--success-border);
-      color: var(--success-text);
+    .student-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(255, 106, 0, 0.35);
+    }
+
+    .student-name-input {
+      background: #121114;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
       font-weight: 700;
-      font-size: 0.84rem;
+      width: 190px;
+      outline: none;
     }
 
+    .student-name-input:focus {
+      border-color: var(--accent);
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #141316;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stat-pill strong {
+      color: var(--accent-2);
+    }
+
+    .btn-mini {
+      appearance: none;
+      border: 1px solid rgba(255, 106, 0, 0.45);
+      background: rgba(255, 106, 0, 0.14);
+      color: #fff;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      background: var(--accent);
+    }
+
+    /* Hero Title */
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 26px 0 16px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .section-heading::before,
+    .section-heading::after {
+      content: "";
+      height: 1px;
+      width: 90px;
+      background: linear-gradient(90deg, transparent, rgba(255, 106, 0, 0.55), transparent);
+    }
+
+    /* Stage Cards Grid (Testat Style) */
     .stages-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
     }
 
-    .stage-btn {
+    .stages-grid-bottom {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .stages-grid-bottom .stage-card {
+      width: min(350px, 100%);
+    }
+
+    .stage-card {
+      position: relative;
       appearance: none;
-      width: 100%;
-      text-align: right;
+      border: 1px solid var(--border-soft);
+      background: linear-gradient(180deg, #1b1a1e 0%, #121114 100%);
+      border-radius: 18px;
+      padding: 26px 18px;
+      color: var(--text-main);
       font-family: inherit;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      color: var(--text-primary);
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
-    .stage-btn:hover {
+    .stage-card:hover {
       transform: translateY(-2px);
-      background: var(--bg-elevated-hover);
-      border-color: rgba(7, 115, 155, 0.7);
+      border-color: rgba(255, 106, 0, 0.45);
     }
 
-    .stage-tag {
-      align-self: flex-start;
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      color: #8fd3ea;
-      font-size: 0.8rem;
-      font-weight: 700;
+    .stage-card.active {
+      background: linear-gradient(135deg, #ff6a00 0%, #ff7f1a 100%);
+      border-color: rgba(255, 200, 155, 0.65);
+      box-shadow: 0 0 28px rgba(255, 106, 0, 0.45);
+    }
+
+    .stage-card.active::before {
+      content: "✓";
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #141316;
+      color: #ff6a00;
+      font-size: 0.85rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+
+    .stage-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .stage-card.active .stage-icon {
+      background: rgba(0, 0, 0, 0.18);
     }
 
     .stage-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .stage-card[data-stage="secondary"]:not(.active) .stage-title { color: #ff6a00; }
+    .stage-card[data-stage="prep"]:not(.active) .stage-title { color: #d946ef; }
+
+    .stage-count {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .stage-card.active .stage-count {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Grade & Term Pills */
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-pill);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 11px 24px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: rgba(255, 106, 0, 0.55);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, #ff6a00 0%, #ff8533 100%);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(255, 106, 0, 0.36);
+    }
+
+    /* Lessons / Subjects Panel */
+    .lessons-panel {
+      margin-top: 28px;
+      background: linear-gradient(180deg, #1d1b20 0%, #141316 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .panel-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      margin: 0;
       font-size: 1.15rem;
       font-weight: 800;
     }
 
-    .stage-desc {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
+    .search-input {
+      background: #100f12;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      min-width: 240px;
+      outline: none;
     }
 
-    .stage-enter {
-      margin-top: 6px;
-      font-size: 0.9rem;
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .subjects-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .sub-chip {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: #121114;
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
       font-weight: 700;
-      color: #7ccbe6;
+      cursor: pointer;
     }
 
-    :is(button, a, input, select):focus-visible {
-      outline: 2px solid #5bc0de;
-      outline-offset: 2px;
+    .sub-chip.active {
+      background: rgba(255, 106, 0, 0.18);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .lesson-card {
+      background: #17161a;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 106, 0, 0.55);
+    }
+
+    .lesson-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .badge-done {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-weight: 700;
+    }
+
+    .lesson-title {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .lesson-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff6a00 0%, #ff8533 100%);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* Profile Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(680px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #1b191e;
+      border: 1px solid rgba(255, 106, 0, 0.35);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-item {
+      background: #131215;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 820px) {
+      .stages-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header class="hero">
-      <div class="brand-badge">HeroQuizzes</div>
-      <h1>منصة الاختبارات التفاعلية</h1>
-      <p>اختر ملف الطالب أو أضف طالباً جديداً، ثم اضغط على المرحلة الدراسية للانتقال مباشرة إلى الدروس والاختبارات.</p>
+  <div class="page-wrap">
+    <!-- Student Profile & Progress Bar -->
+    <header class="topbar">
+      <div class="student-box">
+        <div class="avatar" id="student-avatar">ط</div>
+        <div>
+          <input
+            type="text"
+            id="student-name"
+            class="student-name-input"
+            placeholder="اسم الطالب..."
+            aria-label="اسم الطالب"
+          />
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <span class="stat-pill">الاختبارات المكتملة: <strong id="stat-completed">0</strong></span>
+        <span class="stat-pill">متوسط الدرجات: <strong id="stat-avg">0%</strong></span>
+        <button type="button" class="btn-mini" id="open-profile-btn">سجل التقدم</button>
+        <button type="button" class="btn-mini" id="reset-progress-btn">تصفير</button>
+      </div>
     </header>
 
-    <section class="card" aria-labelledby="student-section-title">
-      <h2 class="card-title" id="student-section-title">
-        <span class="step-badge">1</span>
-        <span>ملف الطالب ومتابعة التقدم</span>
-      </h2>
-
-      <div class="student-row">
-        <select id="studentSelect" class="select-control" aria-label="اختر الطالب"></select>
-        <input
-          id="newStudentInput"
-          class="input-control"
-          type="text"
-          maxlength="40"
-          placeholder="اسم طالب جديد (مثال: أحمد أو سلمى)..."
-          aria-label="اسم طالب جديد"
-        />
-        <button id="addStudentBtn" class="btn btn-accent" type="button">إضافة واختيار</button>
-      </div>
-
-      <div class="student-summary">
-        <div>
-          الطالب النشط: <strong id="activeStudentName">طالب افتراضي</strong>
-          <span id="doneCountBadge" class="done-pill">0 درس مكتمل</span>
-        </div>
-        <a id="resumeLastBtn" class="btn" href="lessons.html" style="display: none;">استئناف آخر درس ←</a>
-      </div>
+    <!-- Hero -->
+    <section class="hero">
+      <h1>ابحث عن المادة وابدأ رحلة التعلّم</h1>
+      <p>اختر المرحلة والصف الدراسي والتخصص لعرض جميع المواد المتاحة</p>
     </section>
 
-    <section class="card" aria-labelledby="stage-section-title">
-      <h2 class="card-title" id="stage-section-title">
-        <span class="step-badge">2</span>
-        <span>اختر المرحلة الدراسية للبدء</span>
-      </h2>
+    <!-- Stage Selection -->
+    <h2 class="section-heading">اختر المرحلة الدراسية</h2>
+    <div class="stages-grid">
+      <button type="button" class="stage-card" data-stage="secondary">
+        <div class="stage-icon">🎓</div>
+        <div class="stage-title">الثانوي</div>
+        <div class="stage-count">3 صفوف دراسية</div>
+      </button>
 
-      <div class="stages-grid">
-        <button type="button" class="stage-btn" data-stage="kg">
-          <span class="stage-tag">KG1 • KG2</span>
-          <span class="stage-title">المرحلة التمهيدية</span>
-          <span class="stage-desc">أنشطة وتأسيس مبكر لمرحلة رياض الأطفال.</span>
-          <span class="stage-enter">دخول المرحلة ←</span>
-        </button>
+      <button type="button" class="stage-card" data-stage="prep">
+        <div class="stage-icon">🎒</div>
+        <div class="stage-title">الإعدادي</div>
+        <div class="stage-count">3 صفوف دراسية</div>
+      </button>
 
-        <button type="button" class="stage-btn" data-stage="primary">
-          <span class="stage-tag">الأول إلى السادس الابتدائي</span>
-          <span class="stage-title">المرحلة الابتدائية</span>
-          <span class="stage-desc">اختبارات وتدريبات متدرجة للمواد الدراسية الأساسية.</span>
-          <span class="stage-enter">دخول المرحلة ←</span>
-        </button>
+      <button type="button" class="stage-card active" data-stage="primary">
+        <div class="stage-icon">📖</div>
+        <div class="stage-title">الابتدائي</div>
+        <div class="stage-count">4 صفوف دراسية</div>
+      </button>
+    </div>
 
-        <button type="button" class="stage-btn" data-stage="prep">
-          <span class="stage-tag">الأول إلى الثالث الإعدادي</span>
-          <span class="stage-title">المرحلة الإعدادية</span>
-          <span class="stage-desc">اختبارات دروس ومراجعات شاملة للمرحلة الإعدادية.</span>
-          <span class="stage-enter">دخول المرحلة ←</span>
-        </button>
+    <div class="stages-grid-bottom">
+      <button type="button" class="stage-card" data-stage="university">
+        <div class="stage-icon">🏛️</div>
+        <div class="stage-title">جامعي</div>
+        <div class="stage-count">1 صفوف دراسية</div>
+      </button>
+    </div>
+
+    <!-- Grade Selection -->
+    <h2 class="section-heading">اختر الصف الدراسي</h2>
+    <div class="pills-row" id="grades-row"></div>
+
+    <!-- Term Selection -->
+    <h2 class="section-heading">اختر الترم الدراسي</h2>
+    <div class="pills-row" id="terms-row">
+      <button type="button" class="pill-btn active" data-term="term1">الترم الأول ✓</button>
+      <button type="button" class="pill-btn" data-term="term2">الترم الثاني</button>
+    </div>
+
+    <!-- Lessons & Subjects Panel -->
+    <section class="lessons-panel">
+      <div class="panel-top">
+        <h3 class="panel-title" id="panel-title">الدروس والاختبارات المتاحة</h3>
+        <input type="search" id="lesson-search" class="search-input" placeholder="ابحث عن درس أو مراجعة..." />
       </div>
+      <div class="subjects-filter" id="subjects-filter"></div>
+      <div class="lessons-grid" id="lessons-grid"></div>
     </section>
-  </main>
+  </div>
 
+  <!-- Student Progress Modal -->
+  <div class="modal-backdrop" id="profile-modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>ملف الطالب ومتابعة التقدم</h2>
+        <button type="button" class="btn-mini" id="close-profile-btn">إغلاق</button>
+      </div>
+      <div class="progress-list" id="progress-list"></div>
+    </div>
+  </div>
+
+  <script src="lessons-v2.js"></script>
+  <script src="assets/quiz-progress.js" data-hq-progress="1" defer></script>
+  <script src="assets/quiz-theme.js" data-hq-theme="1" defer></script>
   <script>
-    const STORAGE_PROFILES_KEY = "heroquizzes_profiles_v1";
-    const STORAGE_ACTIVE_KEY = "heroquizzes_active_student_v1";
-    const STORAGE_SELECTED_STAGE_KEY = "heroquizzes_selected_stage_v1";
+    (function () {
+      const STORAGE_PROFILE_KEY = "hq_student_profile_v1";
+      const STORAGE_PROGRESS_KEYS = ["hq_progress_v1", "HeroQuizProgress_v1", "heroquizzes_progress"];
 
-    function loadProfiles() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_PROFILES_KEY) || "null");
-        if (raw && typeof raw === "object" && Object.keys(raw).length > 0) {
-          return raw;
-        }
-      } catch (_) {}
-      return {
-        "طالب افتراضي": { done: [], last: null, stage: "primary", scores: {} }
+      const STAGE_GRADES = {
+        primary: [
+          { key: "grade3", label: "الصف الثالث" },
+          { key: "grade4", label: "الصف الرابع" },
+          { key: "grade5", label: "الصف الخامس" },
+          { key: "grade6", label: "الصف السادس" }
+        ],
+        prep: [
+          { key: "prep1", label: "الأول الإعدادي" },
+          { key: "prep2", label: "الثاني الإعدادي" },
+          { key: "prep3", label: "الثالث الإعدادي" }
+        ],
+        secondary: [
+          { key: "sec1", label: "الأول الثانوي" },
+          { key: "sec2", label: "الثاني الثانوي" },
+          { key: "sec3", label: "الثالث الثانوي" }
+        ],
+        university: [
+          { key: "uni1", label: "المستوى الجامعي" }
+        ]
       };
-    }
 
-    let profiles = loadProfiles();
-    let activeStudent = localStorage.getItem(STORAGE_ACTIVE_KEY) || "";
-    if (!activeStudent || !profiles[activeStudent]) {
-      activeStudent = Object.keys(profiles)[0];
-    }
+      let state = {
+        stage: "primary",
+        grade: "grade5",
+        term: "term1",
+        subject: "all",
+        search: ""
+      };
 
-    function ensureProfile(name) {
-      if (!profiles[name]) {
-        profiles[name] = { done: [], last: null, stage: "primary", scores: {} };
-      }
-      if (!Array.isArray(profiles[name].done)) profiles[name].done = [];
-      if (!profiles[name].scores || typeof profiles[name].scores !== "object") profiles[name].scores = {};
-      return profiles[name];
-    }
+      const studentNameInput = document.getElementById("student-name");
+      const studentAvatar = document.getElementById("student-avatar");
+      const gradesRow = document.getElementById("grades-row");
+      const termsRow = document.getElementById("terms-row");
+      const subjectsFilter = document.getElementById("subjects-filter");
+      const lessonsGrid = document.getElementById("lessons-grid");
+      const panelTitle = document.getElementById("panel-title");
+      const searchInput = document.getElementById("lesson-search");
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_PROFILES_KEY, JSON.stringify(profiles));
-        localStorage.setItem(STORAGE_ACTIVE_KEY, activeStudent);
-      } catch (_) {}
-    }
-
-    const studentSelect = document.getElementById("studentSelect");
-    const newStudentInput = document.getElementById("newStudentInput");
-    const addStudentBtn = document.getElementById("addStudentBtn");
-    const activeStudentName = document.getElementById("activeStudentName");
-    const doneCountBadge = document.getElementById("doneCountBadge");
-    const resumeLastBtn = document.getElementById("resumeLastBtn");
-
-    function renderStudentUI() {
-      const prof = ensureProfile(activeStudent);
-      const names = Object.keys(profiles);
-
-      studentSelect.innerHTML = "";
-      names.forEach((name) => {
-        const opt = document.createElement("option");
-        opt.value = name;
-        opt.textContent = name;
-        if (name === activeStudent) opt.selected = true;
-        studentSelect.appendChild(opt);
-      });
-
-      activeStudentName.textContent = activeStudent;
-      doneCountBadge.textContent = `${prof.done.length} درس مكتمل`;
-
-      if (prof.last && prof.last.path) {
-        resumeLastBtn.href = prof.last.path;
-        resumeLastBtn.style.display = "inline-flex";
-      } else {
-        resumeLastBtn.style.display = "none";
-      }
-    }
-
-    studentSelect.addEventListener("change", (e) => {
-      activeStudent = e.target.value;
-      ensureProfile(activeStudent);
-      saveState();
-      renderStudentUI();
-    });
-
-    function addNewStudent() {
-      const name = newStudentInput.value.trim();
-      if (!name) {
-        newStudentInput.focus();
-        return;
-      }
-      ensureProfile(name);
-      activeStudent = name;
-      newStudentInput.value = "";
-      saveState();
-      renderStudentUI();
-    }
-
-    addStudentBtn.addEventListener("click", addNewStudent);
-    newStudentInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        addNewStudent();
-      }
-    });
-
-    document.querySelectorAll(".stage-btn[data-stage]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const stage = btn.getAttribute("data-stage") || "primary";
-        const prof = ensureProfile(activeStudent);
-        prof.stage = stage;
+      function loadStudentName() {
         try {
-          localStorage.setItem(STORAGE_SELECTED_STAGE_KEY, stage);
+          const saved = localStorage.getItem(STORAGE_PROFILE_KEY);
+          const name = saved ? JSON.parse(saved).name || "بطل HeroQuizzes" : "بطل HeroQuizzes";
+          studentNameInput.value = name;
+          studentAvatar.textContent = name.trim().charAt(0) || "ط";
         } catch (_) {}
-        saveState();
-
-        const url = new URL("lessons.html", window.location.href);
-        url.searchParams.set("student", activeStudent);
-        url.searchParams.set("stage", stage);
-        window.location.href = url.toString();
-      });
-    });
-
-    window.addEventListener("pageshow", () => {
-      profiles = loadProfiles();
-      const latestActive = localStorage.getItem(STORAGE_ACTIVE_KEY);
-      if (latestActive && profiles[latestActive]) {
-        activeStudent = latestActive;
       }
-      renderStudentUI();
-    });
 
-    saveState();
-    renderStudentUI();
+      function saveStudentName(name) {
+        const clean = (name || "").trim() || "بطل HeroQuizzes";
+        studentAvatar.textContent = clean.charAt(0) || "ط";
+        try {
+          localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify({ name: clean }));
+        } catch (_) {}
+      }
+
+      function readProgressMap() {
+        let map = {};
+        for (const key of STORAGE_PROGRESS_KEYS) {
+          try {
+            const raw = localStorage.getItem(key);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              if (parsed.records && typeof parsed.records === "object") {
+                map = { ...map, ...parsed.records };
+              } else {
+                map = { ...map, ...parsed };
+              }
+            }
+          } catch (_) {}
+        }
+        return map;
+      }
+
+      function renderStats() {
+        const map = readProgressMap();
+        const entries = Object.values(map).filter((v) => v && (v.completed || typeof v.score === "number"));
+        const completed = entries.length;
+        let sumPct = 0;
+        let countPct = 0;
+        entries.forEach((e) => {
+          if (typeof e.score === "number" && typeof e.total === "number" && e.total > 0) {
+            sumPct += (e.score / e.total) * 100;
+            countPct++;
+          } else if (typeof e.percent === "number") {
+            sumPct += e.percent;
+            countPct++;
+          }
+        });
+        document.getElementById("stat-completed").textContent = String(completed);
+        document.getElementById("stat-avg").textContent = countPct ? `${Math.round(sumPct / countPct)}%` : "0%";
+      }
+
+      function renderGrades() {
+        const list = STAGE_GRADES[state.stage] || [];
+        if (!list.some((g) => g.key === state.grade)) {
+          state.grade = list[0] ? list[0].key : "";
+        }
+        gradesRow.innerHTML = list
+          .map(
+            (g) =>
+              `<button type="button" class="pill-btn ${g.key === state.grade ? "active" : ""}" data-grade="${g.key}">${g.label}</button>`
+          )
+          .join("");
+
+        gradesRow.querySelectorAll("[data-grade]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.grade = btn.dataset.grade;
+            state.subject = "all";
+            renderGrades();
+            renderLessons();
+          });
+        });
+      }
+
+      function getAllLessons() {
+        return Array.isArray(window.LESSONS) ? window.LESSONS : [];
+      }
+
+      function renderSubjects(gradeLessons) {
+        const map = new Map();
+        gradeLessons.forEach((l) => {
+          if (l.subject && !map.has(l.subject)) {
+            map.set(l.subject, l.subjectLabel || l.subject);
+          }
+        });
+        const chips = [`<button type="button" class="sub-chip ${state.subject === "all" ? "active" : ""}" data-sub="all">الكل (${gradeLessons.length})</button>`];
+        map.forEach((label, key) => {
+          const cnt = gradeLessons.filter((l) => l.subject === key).length;
+          chips.push(
+            `<button type="button" class="sub-chip ${state.subject === key ? "active" : ""}" data-sub="${key}">${label} (${cnt})</button>`
+          );
+        });
+        subjectsFilter.innerHTML = chips.join("");
+        subjectsFilter.querySelectorAll("[data-sub]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.subject = btn.dataset.sub;
+            renderLessons();
+          });
+        });
+      }
+
+      function renderLessons() {
+        const all = getAllLessons();
+        const gradeLessons = all.filter((l) => l.stage === state.grade);
+        renderSubjects(gradeLessons);
+
+        const q = state.search.trim().toLowerCase();
+        const filtered = gradeLessons.filter((l) => {
+          const subOk = state.subject === "all" || l.subject === state.subject;
+          const searchOk =
+            !q ||
+            String(l.title || "").toLowerCase().includes(q) ||
+            String(l.unit || "").toLowerCase().includes(q) ||
+            String(l.subjectLabel || "").toLowerCase().includes(q);
+          return subOk && searchOk;
+        });
+
+        const progressMap = readProgressMap();
+        const gradeLabel = (STAGE_GRADES[state.stage] || []).find((g) => g.key === state.grade)?.label || state.grade;
+        panelTitle.textContent = `${gradeLabel} — ${filtered.length} اختبار/درس`;
+
+        if (!filtered.length) {
+          lessonsGrid.innerHTML = `<div class="progress-item">لا توجد دروس مطابقة لهذا الاختيار حاليًا في <code>lessons-v2.js</code>.</div>`;
+          return;
+        }
+
+        lessonsGrid.innerHTML = filtered
+          .map((item) => {
+            const rec = progressMap[item.id] || progressMap[item.path];
+            const doneBadge = rec
+              ? `<span class="badge-done">مكتمل${typeof rec.score === "number" && rec.total ? ` • ${rec.score}/${rec.total}` : ""}</span>`
+              : `<span>${item.unit || ""}</span>`;
+            return `
+              <a class="lesson-card" href="${item.path}">
+                <div class="lesson-meta">
+                  <span>${item.subjectLabel || item.subject}</span>
+                  ${doneBadge}
+                </div>
+                <div class="lesson-title">${item.title}</div>
+                <span class="lesson-cta">ابدأ الاختبار</span>
+              </a>
+            `;
+          })
+          .join("");
+      }
+
+      function renderProgressModal() {
+        const map = readProgressMap();
+        const all = getAllLessons();
+        const byId = new Map(all.map((l) => [l.id, l]));
+        const items = Object.entries(map);
+        const listEl = document.getElementById("progress-list");
+
+        if (!items.length) {
+          listEl.innerHTML = `<div class="progress-item">لم يتم تسجيل أي اختبارات مكتملة بعد.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = items
+          .map(([id, rec]) => {
+            const lesson = byId.get(id);
+            const title = lesson ? lesson.title : id;
+            const scoreText =
+              typeof rec.score === "number" && typeof rec.total === "number"
+                ? `${rec.score} / ${rec.total}`
+                : typeof rec.percent === "number"
+                ? `${rec.percent}%`
+                : "مكتمل";
+            return `
+              <div class="progress-item">
+                <div>
+                  <strong>${title}</strong>
+                  <div style="color:var(--text-muted);font-size:0.82rem;">${lesson ? lesson.subjectLabel : ""}</div>
+                </div>
+                <span class="badge-done">${scoreText}</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // Stage clicks
+      document.querySelectorAll(".stage-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".stage-card").forEach((c) => c.classList.remove("active"));
+          card.classList.add("active");
+          state.stage = card.dataset.stage;
+          state.subject = "all";
+          renderGrades();
+          renderLessons();
+        });
+      });
+
+      // Term clicks
+      termsRow.querySelectorAll("[data-term]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          termsRow.querySelectorAll("[data-term]").forEach((b) => {
+            b.classList.remove("active");
+            b.textContent = b.dataset.term === "term1" ? "الترم الأول" : "الترم الثاني";
+          });
+          btn.classList.add("active");
+          btn.textContent = `${btn.dataset.term === "term1" ? "الترم الأول" : "الترم الثاني"} ✓`;
+          state.term = btn.dataset.term;
+        });
+      });
+
+      studentNameInput.addEventListener("input", (e) => saveStudentName(e.target.value));
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderLessons();
+      });
+
+      const modal = document.getElementById("profile-modal");
+      document.getElementById("open-profile-btn").addEventListener("click", () => {
+        renderProgressModal();
+        modal.classList.add("open");
+      });
+      document.getElementById("close-profile-btn").addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+
+      document.getElementById("reset-progress-btn").addEventListener("click", () => {
+        if (!confirm("هل تريد تصفير سجل التقدم المحفوظ؟")) return;
+        STORAGE_PROGRESS_KEYS.forEach((k) => localStorage.removeItem(k));
+        renderStats();
+        renderLessons();
+      });
+
+      loadStudentName();
+      renderStats();
+      renderGrades();
+      renderLessons();
+    })();
   </script>
 </body>
 </html>
