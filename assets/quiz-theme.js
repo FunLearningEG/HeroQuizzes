@@ -110,78 +110,73 @@
   function splitIslamicSectionsIntoCards() {
     if (!document.body) return;
 
-    const hosts = Array.from(
-      document.querySelectorAll(".section, .exam-section, .card-box, .quiz-container, form")
-    ).filter((el) => {
+    const hosts = Array.from(document.querySelectorAll("section, form, div, main")).filter((el) => {
       if (el.dataset.hqSplitDone === "1") return false;
       if (el.closest(".hq-q-card")) return false;
+      if (el === document.body || el.tagName === "MAIN") return false;
+
       const inputs = el.querySelectorAll(
-        'input[type="radio"], input[type="checkbox"], textarea, input[type="text"]'
+        'input[type="radio"], input[type="checkbox"], input[type="text"], textarea'
       );
-      return inputs.length >= 2;
+      if (inputs.length < 2) return false;
+
+      const hasNestedHost = Array.from(el.children).some(
+        (ch) =>
+          ch.querySelectorAll(
+            'input[type="radio"], input[type="checkbox"], input[type="text"], textarea'
+          ).length >= 2
+      );
+      return !hasNestedHost;
     });
 
-    hosts.forEach((hostEl) => {
-      let host = hostEl;
-      let blocks = Array.from(host.children).filter((ch) =>
-        ch.querySelector('input[type="radio"], input[type="checkbox"], textarea, input[type="text"]')
+    hosts.forEach((host) => {
+      const children = Array.from(host.children);
+      const questionBlocks = children.filter((ch) =>
+        ch.querySelector('input[type="radio"], input[type="checkbox"], input[type="text"], textarea')
       );
-
-      if (blocks.length === 1 && blocks[0].children.length >= 2) {
-        const inner = blocks[0];
-        const innerBlocks = Array.from(inner.children).filter((ch) =>
-          ch.querySelector('input[type="radio"], input[type="checkbox"], textarea, input[type="text"]')
-        );
-        if (innerBlocks.length >= 2) {
-          host = inner;
-          blocks = innerBlocks;
-        }
-      }
-
-      if (blocks.length < 2) return;
-
-      const firstBlock = blocks[0];
-      const leadNodes = [];
-      let cur = host.firstElementChild;
-      while (cur && cur !== firstBlock) {
-        if ((cur.textContent || "").trim()) leadNodes.push(cur);
-        cur = cur.nextElementSibling;
-      }
-
-      const trailing = [];
-      let after = blocks[blocks.length - 1].nextElementSibling;
-      while (after) {
-        if ((after.textContent || "").trim() || after.querySelector("button,input")) {
-          trailing.push(after);
-        }
-        after = after.nextElementSibling;
-      }
+      if (questionBlocks.length < 2) return;
 
       const frag = document.createDocumentFragment();
+      let currentGroup = [];
 
-      if (leadNodes.length) {
-        const headCard = document.createElement("div");
-        headCard.className = "hq-q-card hq-section-head";
-        headCard.style.cssText =
-          "background:linear-gradient(180deg,#2f2c32 0%,#1e1c20 100%)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:20px!important;padding:16px 20px!important;margin-bottom:14px!important;";
-        leadNodes.forEach((n) => headCard.appendChild(n));
-        frag.appendChild(headCard);
-      }
-
-      blocks.forEach((blk) => {
+      const flushGroup = (nodes) => {
+        if (!nodes.length) return;
         const card = document.createElement("div");
         card.className = "hq-q-card";
         card.style.cssText =
           "background:linear-gradient(180deg,#2f2c32 0%,#1e1c20 100%)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:20px!important;padding:18px 20px!important;margin-bottom:14px!important;box-shadow:0 12px 32px rgba(0,0,0,.38)!important;";
-        card.appendChild(blk);
+        nodes.forEach((n) => card.appendChild(n));
         frag.appendChild(card);
+      };
+
+      children.forEach((ch) => {
+        const hasInput = Boolean(
+          ch.querySelector('input[type="radio"], input[type="checkbox"], input[type="text"], textarea')
+        );
+        const isActionBtn =
+          !hasInput &&
+          ch.matches("button, .btn, [class*='submit'], [class*='check'], [class*='result']");
+
+        if (isActionBtn) {
+          flushGroup(currentGroup);
+          currentGroup = [];
+          frag.appendChild(ch);
+          return;
+        }
+
+        currentGroup.push(ch);
+        if (hasInput) {
+          flushGroup(currentGroup);
+          currentGroup = [];
+        }
       });
+
+      flushGroup(currentGroup);
 
       host.innerHTML = "";
       host.classList.add("hq-split-host");
       host.dataset.hqSplitDone = "1";
       host.appendChild(frag);
-      trailing.forEach((t) => host.appendChild(t));
     });
   }
 
@@ -314,6 +309,8 @@
     ensureScrollTopButton();
     startObserver();
   }
+
+  window.hqSplitIslamic = splitIslamicSectionsIntoCards;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
