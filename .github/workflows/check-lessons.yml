@@ -1,0 +1,23 @@
+name: Check Lessons & Repo Paths
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-lessons:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository root
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run lessons path check from repo root
+        working-directory: .
+        run: python3 scripts/check_lessons.py
