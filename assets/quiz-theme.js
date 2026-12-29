@@ -107,95 +107,81 @@
     return h > 0 && h <= 4 && rect.width > 120;
   }
 
-  /**
-   * Splits multi-question Islamic quiz sections into individual Arabic-style cards
-   * while preserving radio/checkbox inputs, names, and event listeners.
-   */
   function splitIslamicSectionsIntoCards() {
     if (!document.body) return;
-    if (document.querySelector(".question-card")) return;
 
-    const candidates = Array.from(
-      document.querySelectorAll(".section, .exam-section, .card-box, .quiz-container")
+    const hosts = Array.from(
+      document.querySelectorAll(".section, .exam-section, .card-box, .quiz-container, form")
     ).filter((el) => {
       if (el.dataset.hqSplitDone === "1") return false;
       if (el.closest(".hq-q-card")) return false;
-      const radios = el.querySelectorAll('input[type="radio"], input[type="checkbox"]');
-      return radios.length >= 4;
+      const inputs = el.querySelectorAll(
+        'input[type="radio"], input[type="checkbox"], textarea, input[type="text"]'
+      );
+      return inputs.length >= 2;
     });
 
-    candidates.forEach((section) => {
-      const children = Array.from(section.children);
-      if (children.length < 3) return;
+    hosts.forEach((hostEl) => {
+      let host = hostEl;
+      let blocks = Array.from(host.children).filter((ch) =>
+        ch.querySelector('input[type="radio"], input[type="checkbox"], textarea, input[type="text"]')
+      );
 
-      // Identify question stems (numbered headings/paragraphs/divs)
-      const stemIndices = [];
-      children.forEach((child, idx) => {
-        const text = (child.textContent || "").trim();
-        const hasInput = Boolean(child.querySelector('input[type="radio"], input[type="checkbox"]'));
-        const isNumberedStem =
-          !hasInput &&
-          (/^(\d+[\.\-\)\:]|س\s*\d+|السؤال\s*\d+)/.test(text) ||
-            (child.matches("h3, h4, p, .q-title, .question-title") && text.length > 8 && text.length < 320));
-        if (isNumberedStem) {
-          stemIndices.push(idx);
+      if (blocks.length === 1 && blocks[0].children.length >= 2) {
+        const inner = blocks[0];
+        const innerBlocks = Array.from(inner.children).filter((ch) =>
+          ch.querySelector('input[type="radio"], input[type="checkbox"], textarea, input[type="text"]')
+        );
+        if (innerBlocks.length >= 2) {
+          host = inner;
+          blocks = innerBlocks;
         }
-      });
+      }
 
-      if (stemIndices.length < 2) return;
+      if (blocks.length < 2) return;
+
+      const firstBlock = blocks[0];
+      const leadNodes = [];
+      let cur = host.firstElementChild;
+      while (cur && cur !== firstBlock) {
+        if ((cur.textContent || "").trim()) leadNodes.push(cur);
+        cur = cur.nextElementSibling;
+      }
+
+      const trailing = [];
+      let after = blocks[blocks.length - 1].nextElementSibling;
+      while (after) {
+        if ((after.textContent || "").trim() || after.querySelector("button,input")) {
+          trailing.push(after);
+        }
+        after = after.nextElementSibling;
+      }
 
       const frag = document.createDocumentFragment();
-      let sectionHeading = null;
-      const firstStem = stemIndices[0];
-      if (firstStem > 0) {
-        const lead = children.slice(0, firstStem);
-        const leadText = lead.map((n) => (n.textContent || "").trim()).join(" ");
-        if (leadText && !lead[0].querySelector('input[type="radio"]')) {
-          sectionHeading = document.createElement("div");
-          sectionHeading.className = "hq-q-card";
-          sectionHeading.style.marginBottom = "14px";
-          lead.forEach((n) => sectionHeading.appendChild(n));
-          frag.appendChild(sectionHeading);
-        }
+
+      if (leadNodes.length) {
+        const headCard = document.createElement("div");
+        headCard.className = "hq-q-card hq-section-head";
+        headCard.style.cssText =
+          "background:linear-gradient(180deg,#2f2c32 0%,#1e1c20 100%)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:20px!important;padding:16px 20px!important;margin-bottom:14px!important;";
+        leadNodes.forEach((n) => headCard.appendChild(n));
+        frag.appendChild(headCard);
       }
 
-      for (let i = 0; i < stemIndices.length; i++) {
-        const start = stemIndices[i];
-        const end = i + 1 < stemIndices.length ? stemIndices[i + 1] : children.length;
-        const slice = children.slice(start, end);
-        if (!slice.length) continue;
-
+      blocks.forEach((blk) => {
         const card = document.createElement("div");
-        card.className = "hq-q-card question-card";
-        card.style.marginBottom = "14px";
-        card.style.padding = "18px 20px";
-
-        const optWrap = document.createElement("div");
-        optWrap.className = "hq-q-options";
-
-        slice.forEach((node, idx) => {
-          if (idx === 0) {
-            card.appendChild(node);
-          } else if (
-            node.matches("label") ||
-            node.querySelector('input[type="radio"], input[type="checkbox"]')
-          ) {
-            optWrap.appendChild(node);
-          } else {
-            card.appendChild(node);
-          }
-        });
-
-        if (optWrap.children.length > 0) {
-          card.appendChild(optWrap);
-        }
+        card.className = "hq-q-card";
+        card.style.cssText =
+          "background:linear-gradient(180deg,#2f2c32 0%,#1e1c20 100%)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:20px!important;padding:18px 20px!important;margin-bottom:14px!important;box-shadow:0 12px 32px rgba(0,0,0,.38)!important;";
+        card.appendChild(blk);
         frag.appendChild(card);
-      }
+      });
 
-      section.innerHTML = "";
-      section.classList.add("hq-split-host");
-      section.dataset.hqSplitDone = "1";
-      section.appendChild(frag);
+      host.innerHTML = "";
+      host.classList.add("hq-split-host");
+      host.dataset.hqSplitDone = "1";
+      host.appendChild(frag);
+      trailing.forEach((t) => host.appendChild(t));
     });
   }
 
