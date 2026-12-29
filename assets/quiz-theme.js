@@ -115,66 +115,66 @@
       if (el.closest(".hq-q-card")) return false;
       if (el === document.body || el.tagName === "MAIN") return false;
 
-      const inputs = el.querySelectorAll(
-        'input[type="radio"], input[type="checkbox"], input[type="text"], textarea'
-      );
-      if (inputs.length < 2) return false;
-
-      const hasNestedHost = Array.from(el.children).some(
-        (ch) =>
-          ch.querySelectorAll(
-            'input[type="radio"], input[type="checkbox"], input[type="text"], textarea'
-          ).length >= 2
-      );
-      return !hasNestedHost;
+      const radios = el.querySelectorAll('input[type="radio"], input[type="checkbox"]');
+      const fields = el.querySelectorAll('input[type="text"], textarea');
+      return radios.length >= 4 || fields.length >= 2;
     });
 
-    hosts.forEach((host) => {
-      const children = Array.from(host.children);
-      const questionBlocks = children.filter((ch) =>
-        ch.querySelector('input[type="radio"], input[type="checkbox"], input[type="text"], textarea')
-      );
-      if (questionBlocks.length < 2) return;
+    // Pick innermost qualifying hosts only
+    const leafHosts = hosts.filter(
+      (el) => !hosts.some((other) => other !== el && el.contains(other))
+    );
+
+    leafHosts.forEach((host) => {
+      const groups = new Map();
+      const loose = [];
+
+      Array.from(host.children).forEach((child) => {
+        const inputs = Array.from(
+          child.querySelectorAll(
+            'input[type="radio"], input[type="checkbox"], input[type="text"], textarea'
+          )
+        );
+        if (!inputs.length) {
+          loose.push(child);
+          return;
+        }
+
+        const key = inputs[0].name || `grp-${inputs[0].type}-${groups.size}`;
+        if (inputs[0].type === "radio" || inputs[0].type === "checkbox") {
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(child);
+        } else {
+          groups.set(`field-${loose.length}-${groups.size}`, [child]);
+        }
+      });
+
+      if (groups.size < 2) return;
 
       const frag = document.createDocumentFragment();
-      let currentGroup = [];
 
-      const flushGroup = (nodes) => {
-        if (!nodes.length) return;
+      if (loose.length) {
+        const headCard = document.createElement("div");
+        headCard.className = "hq-q-card hq-section-head";
+        headCard.style.cssText =
+          "background:linear-gradient(180deg,#2f2c32 0%,#1e1c20 100%)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:20px!important;padding:16px 20px!important;margin-bottom:14px!important;";
+        loose.forEach((n) => headCard.appendChild(n));
+        frag.appendChild(headCard);
+      }
+
+      groups.forEach((nodes) => {
         const card = document.createElement("div");
         card.className = "hq-q-card";
         card.style.cssText =
           "background:linear-gradient(180deg,#2f2c32 0%,#1e1c20 100%)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:20px!important;padding:18px 20px!important;margin-bottom:14px!important;box-shadow:0 12px 32px rgba(0,0,0,.38)!important;";
         nodes.forEach((n) => card.appendChild(n));
         frag.appendChild(card);
-      };
-
-      children.forEach((ch) => {
-        const hasInput = Boolean(
-          ch.querySelector('input[type="radio"], input[type="checkbox"], input[type="text"], textarea')
-        );
-        const isActionBtn =
-          !hasInput &&
-          ch.matches("button, .btn, [class*='submit'], [class*='check'], [class*='result']");
-
-        if (isActionBtn) {
-          flushGroup(currentGroup);
-          currentGroup = [];
-          frag.appendChild(ch);
-          return;
-        }
-
-        currentGroup.push(ch);
-        if (hasInput) {
-          flushGroup(currentGroup);
-          currentGroup = [];
-        }
       });
-
-      flushGroup(currentGroup);
 
       host.innerHTML = "";
       host.classList.add("hq-split-host");
+      host.style.cssText =
+        "background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;";
       host.dataset.hqSplitDone = "1";
       host.appendChild(frag);
     });
