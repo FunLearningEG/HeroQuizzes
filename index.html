@@ -1,4 +1,11 @@
-<!DOCTYPE html>
+import os
+
+base_html = ""
+if os.path.exists("index.html"):
+    with open("index.html", "r", encoding="utf-8", errors="ignore") as f:
+        base_html = f.read()
+
+index_html = """<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -84,7 +91,7 @@
       font-family: inherit;
       font-size: 0.95rem;
       font-weight: 700;
-      width: 190px;
+      width: 200px;
       outline: none;
     }
 
@@ -134,7 +141,7 @@
     /* Hero Title */
     .hero {
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .hero h1 {
@@ -170,22 +177,13 @@
       background: linear-gradient(90deg, transparent, rgba(255, 106, 0, 0.55), transparent);
     }
 
-    /* Stage Cards Grid (Testat Style) */
+    /* Stage Cards Grid: 3 stages from right to left (التمهيدي - الابتدائي - الإعدادي) */
     .stages-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
-      margin-bottom: 18px;
-    }
-
-    .stages-grid-bottom {
-      display: flex;
-      justify-content: center;
       margin-bottom: 24px;
-    }
-
-    .stages-grid-bottom .stage-card {
-      width: min(350px, 100%);
+      direction: rtl;
     }
 
     .stage-card {
@@ -251,7 +249,7 @@
       font-weight: 800;
     }
 
-    .stage-card[data-stage="secondary"]:not(.active) .stage-title { color: #ff6a00; }
+    .stage-card[data-stage="kg"]:not(.active) .stage-title { color: #38bdf8; }
     .stage-card[data-stage="prep"]:not(.active) .stage-title { color: #d946ef; }
 
     .stage-count {
@@ -304,6 +302,7 @@
       border: 1px solid var(--border-soft);
       border-radius: 22px;
       padding: 22px;
+      scroll-margin-top: 20px;
     }
 
     .panel-top {
@@ -425,7 +424,7 @@
       text-align: center;
     }
 
-    /* Profile Modal / Drawer */
+    /* Profile Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -492,7 +491,7 @@
 <body>
   <div class="page-wrap">
     <!-- Student Profile & Progress Bar -->
-    <header class="topbar">
+    <header class="topbar" id="student-profile-bar">
       <div class="student-box">
         <div class="avatar" id="student-avatar">ط</div>
         <div>
@@ -520,33 +519,25 @@
       <p>اختر المرحلة والصف الدراسي والتخصص لعرض جميع المواد المتاحة</p>
     </section>
 
-    <!-- Stage Selection -->
+    <!-- Stage Selection: التمهيدي - الابتدائي - الإعدادي (from right to left) -->
     <h2 class="section-heading">اختر المرحلة الدراسية</h2>
-    <div class="stages-grid">
-      <button type="button" class="stage-card" data-stage="secondary">
-        <div class="stage-icon">🎓</div>
-        <div class="stage-title">الثانوي</div>
-        <div class="stage-count">3 صفوف دراسية</div>
+    <div class="stages-grid" id="stages-grid">
+      <button type="button" class="stage-card" data-stage="kg">
+        <div class="stage-icon">🌱</div>
+        <div class="stage-title">التمهيدي</div>
+        <div class="stage-count">KG1 - KG2</div>
+      </button>
+
+      <button type="button" class="stage-card active" data-stage="primary">
+        <div class="stage-icon">📖</div>
+        <div class="stage-title">الابتدائي</div>
+        <div class="stage-count">6 صفوف دراسية</div>
       </button>
 
       <button type="button" class="stage-card" data-stage="prep">
         <div class="stage-icon">🎒</div>
         <div class="stage-title">الإعدادي</div>
         <div class="stage-count">3 صفوف دراسية</div>
-      </button>
-
-      <button type="button" class="stage-card active" data-stage="primary">
-        <div class="stage-icon">📖</div>
-        <div class="stage-title">الابتدائي</div>
-        <div class="stage-count">4 صفوف دراسية</div>
-      </button>
-    </div>
-
-    <div class="stages-grid-bottom">
-      <button type="button" class="stage-card" data-stage="university">
-        <div class="stage-icon">🏛️</div>
-        <div class="stage-title">جامعي</div>
-        <div class="stage-count">1 صفوف دراسية</div>
       </button>
     </div>
 
@@ -562,7 +553,7 @@
     </div>
 
     <!-- Lessons & Subjects Panel -->
-    <section class="lessons-panel">
+    <section class="lessons-panel" id="lessons-panel">
       <div class="panel-top">
         <h3 class="panel-title" id="panel-title">الدروس والاختبارات المتاحة</h3>
         <input type="search" id="lesson-search" class="search-input" placeholder="ابحث عن درس أو مراجعة..." />
@@ -592,7 +583,13 @@
       const STORAGE_PROGRESS_KEYS = ["hq_progress_v1", "HeroQuizProgress_v1", "heroquizzes_progress"];
 
       const STAGE_GRADES = {
+        kg: [
+          { key: "kg1", label: "KG1" },
+          { key: "kg2", label: "KG2" }
+        ],
         primary: [
+          { key: "grade1", label: "الصف الأول" },
+          { key: "grade2", label: "الصف الثاني" },
           { key: "grade3", label: "الصف الثالث" },
           { key: "grade4", label: "الصف الرابع" },
           { key: "grade5", label: "الصف الخامس" },
@@ -602,14 +599,6 @@
           { key: "prep1", label: "الأول الإعدادي" },
           { key: "prep2", label: "الثاني الإعدادي" },
           { key: "prep3", label: "الثالث الإعدادي" }
-        ],
-        secondary: [
-          { key: "sec1", label: "الأول الثانوي" },
-          { key: "sec2", label: "الثاني الثانوي" },
-          { key: "sec3", label: "الثالث الثانوي" }
-        ],
-        university: [
-          { key: "uni1", label: "المستوى الجامعي" }
         ]
       };
 
@@ -628,6 +617,7 @@
       const subjectsFilter = document.getElementById("subjects-filter");
       const lessonsGrid = document.getElementById("lessons-grid");
       const panelTitle = document.getElementById("panel-title");
+      const lessonsPanel = document.getElementById("lessons-panel");
       const searchInput = document.getElementById("lesson-search");
 
       function loadStudentName() {
@@ -814,15 +804,16 @@
           .join("");
       }
 
-      // Stage clicks
+      // Stage clicks: select stage, update grades/lessons, and smoothly focus lessons panel
       document.querySelectorAll(".stage-card").forEach((card) => {
         card.addEventListener("click", () => {
-          document.querySelectorAll(".stage-card").forEach((c) => c.classList.remove("active"));
+          document.querySelectorAll(".stage-card").forEach((c) => c.classList.remove("active", "is-selected", "selected"));
           card.classList.add("active");
           state.stage = card.dataset.stage;
           state.subject = "all";
           renderGrades();
           renderLessons();
+          lessonsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
 
@@ -870,3 +861,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(index_html)
+
+print("Updated index.html successfully")
