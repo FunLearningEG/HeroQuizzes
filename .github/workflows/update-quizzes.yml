@@ -13,10 +13,20 @@ on:
           - comment
           - keep
       targets:
-        description: "Space-separated target folders"
+        description: "Space-separated target folders (islamic quizzes are handled by convert_islamic_quizzes.py)"
         required: false
         default: "prep3 grade5"
         type: string
+      convert_islamic:
+        description: "Convert grade5/islamic quizzes using scripts/convert_islamic_quizzes.py"
+        required: false
+        default: "true"
+        type: boolean
+      force_islamic_convert:
+        description: "Re-convert already converted grade5/islamic files (--force)"
+        required: false
+        default: "true"
+        type: boolean
       dry_run:
         description: "Preview changes without committing"
         required: false
@@ -42,11 +52,34 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Convert Islamic Studies quizzes
+        id: convert_islamic
+        if: ${{ inputs.convert_islamic == 'true' }}
+        env:
+          FORCE_ISLAMIC: ${{ inputs.force_islamic_convert || 'true' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            cp -r grade5/islamic /tmp/islamic_dry_run
+            CMD="python scripts/convert_islamic_quizzes.py --dir /tmp/islamic_dry_run"
+            if [ "$FORCE_ISLAMIC" = "true" ]; then
+              CMD="$CMD --force"
+            fi
+            eval "$CMD"
+          else
+            CMD="python scripts/convert_islamic_quizzes.py --dir grade5/islamic"
+            if [ "$FORCE_ISLAMIC" = "true" ]; then
+              CMD="$CMD --force"
+            fi
+            eval "$CMD"
+          fi
+
       - name: Update quiz HTML files
         id: update_quiz
         env:
           STYLE_MODE: ${{ inputs.style_mode || 'remove' }}
           TARGETS: ${{ inputs.targets || 'prep3 grade5' }}
+          CONVERT_ISLAMIC: ${{ inputs.convert_islamic || 'true' }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
         run: |
           python - <<'PY'
@@ -59,6 +92,7 @@ jobs:
           if style_mode not in {"remove", "comment", "keep"}:
               style_mode = "remove"
 
+          convert_islamic = os.environ.get("CONVERT_ISLAMIC", "true").strip().lower() == "true"
           dry_run = os.environ.get("DRY_RUN", "false").strip().lower() == "true"
           targets = [t.strip() for t in os.environ.get("TARGETS", "prep3 grade5").split() if t.strip()]
 
@@ -70,10 +104,19 @@ jobs:
           any_progress_re = re.compile(r'<script[^>]+assets/quiz-progress\.js[^>]*>\s*</script>\s*', flags=re.I)
 
           SOCIAL_KEYWORDS = ("social", "دراسات", "history", "geography", "civics")
+          ISLAMIC_DIR = (repo_root / "grade5/islamic").resolve()
 
           def is_social_quiz(path: Path) -> bool:
               haystack = "/".join(p.lower() for p in path.parts)
               return any(k in haystack for k in SOCIAL_KEYWORDS)
+
+          def is_converted_islamic(path: Path) -> bool:
+              if not convert_islamic:
+                  return False
+              try:
+                  return path.resolve().parent == ISLAMIC_DIR
+              except OSError:
+                  return False
 
           def rel_asset_path(html_path: Path, asset_rel: str) -> str:
               rel = os.path.relpath(repo_root / asset_rel, start=html_path.parent)
@@ -99,6 +142,9 @@ jobs:
                   continue
 
               for html_path in sorted(target_dir.rglob("*.html")):
+                  if is_converted_islamic(html_path):
+                      continue
+
                   original = html_path.read_text(encoding="utf-8", errors="replace")
                   updated = original
 
@@ -152,6 +198,7 @@ jobs:
                           html_path.write_text(updated, encoding="utf-8")
 
           print(f"Style mode: {style_mode}")
+          print(f"Convert islamic: {convert_islamic}")
           print(f"Dry run: {dry_run}")
           print(f"Changed files ({len(changed_files)}):")
           for f in changed_files:
@@ -163,6 +210,7 @@ jobs:
               with open(summary_path, "a", encoding="utf-8") as s:
                   s.write("### Quiz Theme Update Summary\n")
                   s.write(f"- **Style mode:** `{style_mode}`\n")
+                  s.write(f"- **Convert Islamic:** `{convert_islamic}`\n")
                   s.write(f"- **Updated files:** `{len(changed_files)}`\n")
                   s.write(f"- **Cleaned `<--` artifacts:** `{removed_arrows_count}`\n")
           PY
@@ -177,5 +225,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "chore(quizzes): unify theme, remove legacy styles, and clean artifacts"
+          git commit -m "chore(quizzes): convert islamic quizzes and unify theme hooks"
           git push
