@@ -841,7 +841,7 @@ const LESSONS = [
     "path": "grade5/social/15-First-Term-General-Review.html"
   },
   {
-    "id": "g5-01-islamic-u1-l1-test",
+    "id": "g5-01-islamic-u1-l1",
     "stage": "grade5",
     "stageLabel": "الصف الخامس الابتدائي",
     "subject": "islamic",
@@ -851,7 +851,7 @@ const LESSONS = [
     "path": "grade5/islamic/01-Islamic-U1-L1-test.html"
   },
   {
-    "id": "g5-02-islamic-u1-l2-test",
+    "id": "g5-02-islamic-u1-l2",
     "stage": "grade5",
     "stageLabel": "الصف الخامس الابتدائي",
     "subject": "islamic",
@@ -861,7 +861,7 @@ const LESSONS = [
     "path": "grade5/islamic/02-Islamic-U1-L2-test.html"
   },
   {
-    "id": "g5-03-islamic-u1-l3-test",
+    "id": "g5-03-islamic-u1-l3",
     "stage": "grade5",
     "stageLabel": "الصف الخامس الابتدائي",
     "subject": "islamic",
@@ -871,7 +871,7 @@ const LESSONS = [
     "path": "grade5/islamic/03-Islamic-U1-L3-test.html"
   },
   {
-    "id": "g5-04-islamic-u1-l4-test",
+    "id": "g5-04-islamic-u1-l4",
     "stage": "grade5",
     "stageLabel": "الصف الخامس الابتدائي",
     "subject": "islamic",
@@ -881,7 +881,7 @@ const LESSONS = [
     "path": "grade5/islamic/04-Islamic-U1-L4-test.html"
   },
   {
-    "id": "g5-05-islamic-u1-l5-test",
+    "id": "g5-05-islamic-u1-l5",
     "stage": "grade5",
     "stageLabel": "الصف الخامس الابتدائي",
     "subject": "islamic",
@@ -891,7 +891,7 @@ const LESSONS = [
     "path": "grade5/islamic/05-Islamic-U1-L5-test.html"
   },
   {
-    "id": "g5-06-islamic-u1-l6-test",
+    "id": "g5-06-islamic-u1-l6",
     "stage": "grade5",
     "stageLabel": "الصف الخامس الابتدائي",
     "subject": "islamic",
@@ -901,7 +901,7 @@ const LESSONS = [
     "path": "grade5/islamic/06-Islamic-U1-L6-test.html"
   },
   {
-    "id": "g5-07-islamic-u1-l7-test",
+    "id": "g5-07-islamic-u1-l7",
     "stage": "grade5",
     "stageLabel": "الصف الخامس الابتدائي",
     "subject": "islamic",
