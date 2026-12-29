@@ -67,7 +67,7 @@ button,
   color: var(--accent-bright) !important;
 }
 
-/* Cards & panels */
+/* Cards, panels & Islamic quiz containers */
 .quiz-header,
 .progress-card,
 .question-card,
@@ -77,7 +77,17 @@ button,
 .stage-card,
 .grade-card,
 .subject-card,
-.hq-card {
+.hq-card,
+.header,
+.quiz-container,
+.section,
+.card-box,
+.exam-header,
+.exam-section,
+.q-block,
+.question-item,
+[class*="header-card"],
+[class*="quiz-box"] {
   background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%) !important;
   border: 1px solid var(--border-card) !important;
   border-radius: var(--radius-xl) !important;
@@ -178,12 +188,27 @@ button,
   background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 100%) !important;
 }
 
+/* Dividers (neutralize stray green/neon lines) */
+hr,
+.divider,
+.section-divider,
+[class*="divider"] {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  height: 1px !important;
+  background: var(--border-card) !important;
+  box-shadow: none !important;
+}
+
 /* Quiz Options Layout & States */
 .options,
 .options-list,
 .choices-list,
 .question-options,
-.answers-list {
+.answers-list,
+.radio-group,
+.mcq-options,
+.options-wrap {
   display: flex !important;
   flex-direction: column !important;
   gap: 10px !important;
@@ -205,11 +230,20 @@ button,
 .option-card,
 .choice-btn,
 .answer-option,
-label.option {
+label.option,
+label:has(input[type="radio"]),
+.radio-option,
+.mcq-option {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
   background: var(--bg-option) !important;
   border: 1px solid var(--border-option) !important;
   border-radius: var(--radius-lg) !important;
+  padding: 12px 16px !important;
   color: var(--text-primary) !important;
+  cursor: pointer !important;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease !important;
 }
 
 .hq-opt:hover:not(:disabled),
@@ -217,7 +251,10 @@ label.option {
 .option-card:hover:not(:disabled),
 .choice-btn:hover:not(:disabled),
 .answer-option:hover:not(:disabled),
-label.option:hover {
+label.option:hover,
+label:has(input[type="radio"]):hover,
+.radio-option:hover,
+.mcq-option:hover {
   background: var(--bg-option-hover) !important;
   border-color: var(--border-focus) !important;
 }
@@ -227,10 +264,13 @@ label.option:hover {
 .option-card.selected,
 .choice-btn.active,
 .answer-option.selected,
-.is-selected {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%) !important;
-  border-color: rgba(255, 180, 120, 0.7) !important;
-  color: var(--accent-ink) !important;
+.is-selected,
+label:has(input[type="radio"]):has(input:checked),
+.radio-option.selected,
+.mcq-option.selected {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+  color: var(--text-primary) !important;
 }
 
 .hq-opt.correct,
@@ -248,6 +288,11 @@ label.option:hover {
   background: var(--err-bg) !important;
   border-color: var(--err-border) !important;
   color: var(--err-text) !important;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--accent) !important;
 }
 
 /* Buttons & Links */
@@ -275,13 +320,18 @@ label.option:hover {
 .result-card a,
 .summary-card a,
 .quiz-footer a,
-a[href*="index.html"] {
+a[href*="index.html"],
+a[href*="index.html"]:visited,
+.back-home,
+.return-home {
   color: var(--accent-bright) !important;
   text-decoration: none !important;
   font-weight: 700 !important;
 }
 
-a[href*="index.html"]:hover {
+a[href*="index.html"]:hover,
+.back-home:hover,
+.return-home:hover {
   text-decoration: underline !important;
 }
 
