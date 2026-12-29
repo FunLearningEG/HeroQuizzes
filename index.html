@@ -1,11 +1,4 @@
-import os
-
-base_html = ""
-if os.path.exists("index.html"):
-    with open("index.html", "r", encoding="utf-8", errors="ignore") as f:
-        base_html = f.read()
-
-index_html = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -574,7 +567,7 @@ index_html = """<!DOCTYPE html>
     </div>
   </div>
 
-  <script src="lessons-v2.js"></script>
+  <script src="lessons.js"></script>
   <script src="assets/quiz-progress.js" data-hq-progress="1" defer></script>
   <script src="assets/quiz-theme.js" data-hq-theme="1" defer></script>
   <script>
@@ -745,7 +738,7 @@ index_html = """<!DOCTYPE html>
         panelTitle.textContent = `${gradeLabel} — ${filtered.length} اختبار/درس`;
 
         if (!filtered.length) {
-          lessonsGrid.innerHTML = `<div class="progress-item">لا توجد دروس مطابقة لهذا الاختيار حاليًا في <code>lessons-v2.js</code>.</div>`;
+          lessonsGrid.innerHTML = `<div class="progress-item">لا توجد دروس مطابقة لهذا الاختيار حاليًا في <code>lessons.js</code>.</div>`;
           return;
         }
 
@@ -861,9 +854,3 @@ index_html = """<!DOCTYPE html>
   </script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(index_html)
-
-print("Updated index.html successfully")
