@@ -6,324 +6,227 @@
   <title>اختبار الدرس الثاني: مظاهر سطح مصر</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <!-- old-style-disabled: <!-- old-style-disabled: <!-- old-style-disabled: <!-- old-style-disabled: <!-- old-style-disabled: <!-- old-style-disabled:  --> --> --> --> --> -->
-                    <link rel="stylesheet" href="../../assets/quiz-theme.css" data-hq-theme="1" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/quiz-theme.css" data-hq-theme="1" />
+  <style>
+    :root { --bg-page: #262428; --bg-surface: #1e1c20; --bg-surface-2: #2f2c32; --bg-option: #2a272d; --bg-option-hover: #36323a; --border-card: rgba(255, 255, 255, 0.08); --border-option: rgba(255, 255, 255, 0.14); --text-primary: #f5f5f7; --text-secondary: #a19fa6; --accent: #ff6a00; --accent-bright: #ff8533; --accent-soft: rgba(255, 106, 0, 0.16); --ok-bg: rgba(16, 185, 129, 0.16); --ok-border: rgba(52, 211, 153, 0.85); --ok-text: #a7f3d0; --err-bg: rgba(239, 68, 68, 0.16); --err-border: rgba(248, 113, 113, 0.85); --err-text: #fecaca; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; background: var(--bg-page); color: var(--text-primary); line-height: 1.75; }
+    .wrap { max-width: 900px; margin: 24px auto; padding: 0 16px 56px; }
+    .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 16px; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%); border: 1px solid var(--border-card); color: var(--text-primary); font-size: 0.9rem; font-weight: 700; text-decoration: none; }
+    .back-btn:hover { border-color: rgba(255, 106, 0, 0.72); color: var(--accent-bright); }
+    .quiz-header, .question-card, .summary-card { background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%); border: 1px solid var(--border-card); border-radius: 20px; padding: 22px 24px; margin-bottom: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38); }
+    .unit-badge { display: inline-block; background: var(--accent-soft); border: 1px solid rgba(255, 106, 0, 0.42); color: var(--accent-bright); font-weight: 800; padding: 4px 14px; border-radius: 999px; font-size: 0.85rem; margin-bottom: 10px; }
+    h1 { margin: 0 0 8px; font-size: 1.55rem; font-weight: 800; }
+    .subtitle { color: var(--text-secondary); font-size: 0.95rem; margin: 0 0 16px; }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; }
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: #141316; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 100%); transition: width 0.25s ease; }
+    .q-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .question-type-tag { display: inline-block; padding: 5px 14px; border-radius: 999px; background: var(--accent-soft); border: 1px solid rgba(255, 106, 0, 0.42); color: var(--accent-bright); font-size: 0.85rem; font-weight: 800; }
+    .q-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 16px; color: var(--text-primary); }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn { width: 100%; text-align: right; font-family: inherit; font-size: 1rem; font-weight: 700; color: var(--text-primary); background: var(--bg-option); border: 1px solid var(--border-option); border-radius: 14px; padding: 13px 16px; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
+    .option-btn:hover:not(:disabled) { background: var(--bg-option-hover); border-color: rgba(255, 106, 0, 0.72); }
+    .option-btn:disabled { cursor: default; opacity: 0.92; }
+    .option-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); opacity: 1; }
+    .option-btn.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); opacity: 1; }
+    .essay-box { display: flex; flex-direction: column; gap: 12px; }
+    .essay-input, .essay-textarea { width: 100%; padding: 13px 15px; border-radius: 14px; border: 1px solid var(--border-option); background: #18161a; color: var(--text-primary); font-family: inherit; font-size: 1rem; font-weight: 600; outline: none; }
+    .essay-textarea { min-height: 110px; resize: vertical; }
+    .essay-input:focus, .essay-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.18); }
+    .feedback-box { margin-top: 14px; padding: 12px 15px; border-radius: 12px; font-size: 0.95rem; font-weight: 700; display: none; }
+    .feedback-box.ok { display: block; background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text); }
+    .feedback-box.bad { display: block; background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err-text); }
+    .model-answer { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(255, 106, 0, 0.12); border: 1px solid rgba(255, 106, 0, 0.35); color: #ffd8bd; font-size: 0.92rem; }
+    .actions-row { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    button, .btn-secondary { font-family: inherit; border: none; border-radius: 12px; padding: 11px 20px; font-size: 0.98rem; font-weight: 800; cursor: pointer; text-decoration: none; }
+    .btn-next { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%); color: #fff; box-shadow: 0 10px 26px rgba(255, 106, 0, 0.32); display: none; }
+    .btn-retry-wrong { background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%); color: #fff; display: none; }
+    .btn-secondary { background: var(--bg-option); color: var(--text-primary); border: 1px solid var(--border-option); }
+    .result-box { text-align: center; display: none; }
+    .score-circle { width: 132px; height: 132px; margin: 14px auto 18px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--accent-soft); border: 3px solid var(--accent-bright); }
+    .score-num { font-size: 2rem; font-weight: 900; color: var(--accent-bright); }
+    .score-label { font-size: 0.88rem; color: var(--text-secondary); font-weight: 700; }
+    .result-msg { font-size: 1.22rem; font-weight: 800; margin-bottom: 6px; }
+    .result-sub { color: var(--text-secondary); margin-bottom: 20px; }
+    .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  </style>
 </head>
 <body>
-  <audio id="audio-correct" src="../../assets/correct.mp3" preload="auto"></audio>
-  <audio id="audio-wrong" src="../../assets/wrong.mp3" preload="auto"></audio>
-
-  <div class="container">
-    <div class="top-nav">
-      <a class="back-link" href="../../lessons.html">← العودة إلى منصة الاختبارات التفاعلية</a>
-      <span class="lesson-badge">الدراسات الاجتماعية • الوحدة الأولى • الدرس الثاني</span>
-    </div>
-
-    <div class="header-card">
+  <audio id="audio-correct" src="/HeroQuizzes/assets/correct.mp3" preload="auto"></audio>
+  <audio id="audio-wrong" src="/HeroQuizzes/assets/wrong.mp3" preload="auto"></audio>
+  <div class="wrap">
+    <div class="topbar-row"><a class="back-btn" href="../../lessons.html">← العودة إلى منصة الاختبارات التفاعلية</a></div>
+    <div class="quiz-header">
+      <span class="unit-badge">الصف الخامس الابتدائي • الدراسات الاجتماعية • الوحدة الأولى</span>
       <h1>اختبار الدرس الثاني: مظاهر سطح مصر</h1>
-      <p>اختبار شامل لكل أجزاء الدرس: وادي النيل والدلتا ومنخفض الفيوم، الصحراء الغربية، الصحراء الشرقية، شبه جزيرة سيناء، وعوامل تشكيل السطح.</p>
-      <div class="progress-wrap">
-        <div class="progress-meta">
-          <span id="q-counter">السؤال 1 من 20</span>
-          <span id="score-live">الدرجة: 0 / 20</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
-      </div>
+      <p class="subtitle">اختبار تفاعلي على الأقسام التضاريسية الأربعة في مصر وعوامل تشكيل سطحها.</p>
+      <div class="meta-row"><span id="q-counter">السؤال 1 من 11</span><span id="score-live">الدرجة: 0 / 11</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
     </div>
-
-    <div class="quiz-card" id="quiz-card">
+    <div class="question-card" id="quiz-card">
       <div id="question-view">
-        <span class="q-type" id="q-type">اختر الإجابة الصحيحة</span>
-        <h2 class="q-text" id="q-text"></h2>
+        <div class="q-top"><span class="question-type-tag" id="q-type">اختر الإجابة الصحيحة</span></div>
+        <h2 class="q-title" id="q-text"></h2>
         <div class="options-list" id="options-list"></div>
         <div class="feedback-box" id="feedback-box"></div>
-        <div class="actions-row">
-          <button type="button" class="btn-next" id="next-btn">السؤال التالي</button>
-        </div>
+        <div class="actions-row"><div></div><button type="button" class="btn-next" id="next-btn">السؤال التالي</button></div>
       </div>
-
       <div class="result-box" id="result-box">
-        <span class="q-type" id="result-tag">نتيجة الاختبار</span>
-        <div class="score-circle">
-          <div class="score-num" id="final-score">0/20</div>
-          <div class="score-label" id="final-percent">0%</div>
-        </div>
+        <span class="question-type-tag" id="result-tag">نتيجة الاختبار</span>
+        <div class="score-circle"><div class="score-num" id="final-score">0/11</div><div class="score-label" id="final-percent">0%</div></div>
         <div class="result-msg" id="result-msg"></div>
         <div class="result-sub" id="result-sub"></div>
         <div class="result-actions">
           <button type="button" class="btn-retry-wrong" id="retry-wrong-btn">إعادة الأسئلة الخاطئة</button>
-          <button type="button" class="btn-next" style="display: inline-block;" id="restart-btn">إعادة الاختبار كاملاً</button>
+          <button type="button" class="btn-next" style="display:inline-block;" id="restart-btn">إعادة الاختبار كاملًا</button>
           <a class="btn-secondary" href="../../lessons.html">العودة للقائمة الرئيسية</a>
         </div>
       </div>
     </div>
   </div>
-
   <script>
     const ALL_QUESTIONS = [
       {
-        id: 1,
-        type: "اختر الإجابة الصحيحة",
-        question: "يُعد أصغر أقسام سطح مصر مساحة من حيث الوحدات التضاريسية:",
-        options: [
-          "وادي النيل والدلتا ومنخفض الفيوم",
-          "الصحراء الغربية",
-          "الصحراء الشرقية",
-          "شبه جزيرة سيناء"
-        ],
-        answer: 0,
-        explain: "وادي النيل والدلتا ومنخفض الفيوم هو أصغر أقسام سطح مصر مساحة، ويضم أراضي زراعية خصبة."
+            "id": 1,
+            "type": "صواب أم خطأ",
+            "question": "يمتد وادي النيل من حدود مصر الجنوبية حتى مدينة العريش.",
+            "options": [
+                  "صواب",
+                  "خطأ"
+            ],
+            "answer": 1,
+            "explain": "يمتد وادي النيل من الحدود الجنوبية لمصر حتى القاهرة."
       },
       {
-        id: 2,
-        type: "اختر الإجابة الصحيحة",
-        question: "تأخذ دلتا النيل شكل مثلث وتبلغ حوالي:",
-        options: [
-          "نصف مساحة الأراضي الزراعية",
-          "ربع مساحة الأراضي الزراعية",
-          "ثلاثة أرباع مساحة الأراضي الزراعية",
-          "كامل مساحة الأراضي الزراعية"
-        ],
-        answer: 0,
-        explain: "كون نهر النيل دلتا النيل نتيجة ترسيب الطمي عند المصب، وتأخذ شكل مثلث وتبلغ حوالي نصف مساحة الأراضي الزراعية."
+            "id": 2,
+            "type": "صواب أم خطأ",
+            "question": "يقع منخفض الفيوم في الصحراء الشرقية قرب نهر النيل.",
+            "options": [
+                  "صواب",
+                  "خطأ"
+            ],
+            "answer": 1,
+            "explain": "يقع منخفض الفيوم في الصحراء الغربية وتصله مياه النيل عبر ترعة بحر يوسف."
       },
       {
-        id: 3,
-        type: "اختر الإجابة الصحيحة",
-        question: "يمتد وادي النيل من الحدود الجنوبية لمصر حتى:",
-        options: [
-          "القاهرة",
-          "الإسكندرية",
-          "العريش",
-          "أسوان"
-        ],
-        answer: 0,
-        explain: "وادي النيل هو الأراضي الممتدة على جانبي نهر النيل، ويمتد من الحدود الجنوبية لمصر حتى القاهرة."
+            "id": 3,
+            "type": "صواب أم خطأ",
+            "question": "تُعد هضبة الجلف الكبير أحد مظاهر السطح في الصحراء الغربية.",
+            "options": [
+                  "صواب",
+                  "خطأ"
+            ],
+            "answer": 0,
+            "explain": "تقع هضبة الجلف الكبير في جنوب الصحراء الغربية."
       },
       {
-        id: 4,
-        type: "اختر الإجابة الصحيحة",
-        question: "تصل مياه نهر النيل والطمي إلى منخفض الفيوم عن طريق:",
-        options: [
-          "ترعة بحر يوسف",
-          "وادي العريش",
-          "بحيرة ناصر",
-          "خليج السويس"
-        ],
-        answer: 0,
-        explain: "يتميز منخفض الفيوم بوصول مياه نهر النيل والطمي إليه عن طريق ترعة بحر يوسف، لذلك يُعد بيئة زراعية رغم وقوعه في الصحراء الغربية."
+            "id": 4,
+            "type": "صواب أم خطأ",
+            "question": "تُعد الصحراء الشرقية من أغنى مناطق مصر بمعدن الذهب.",
+            "options": [
+                  "صواب",
+                  "خطأ"
+            ],
+            "answer": 0,
+            "explain": "الصحراء الشرقية غنية بالمعادن مثل الذهب، وحقول البترول والغاز الطبيعي."
       },
       {
-        id: 5,
-        type: "اختر الإجابة الصحيحة",
-        question: "ساهمت الزراعة في استقرار المصري القديم حول نهر النيل وقيام:",
-        options: [
-          "الحضارة المصرية القديمة",
-          "البحيرات المرة",
-          "الكثبان الرملية",
-          "الحركات الانكسارية"
-        ],
-        answer: 0,
-        explain: "ساهمت الزراعة في استقرار المصري القديم حول نهر النيل وقيام الحضارة المصرية القديمة التي تُعد واحدة من أقدم حضارات العالم."
+            "id": 5,
+            "type": "اختر الإجابة الصحيحة",
+            "question": "أصغر أقسام سطح مصر مساحة:",
+            "options": [
+                  "الوادي والدلتا ومنخفض الفيوم",
+                  "شبه جزيرة سيناء",
+                  "الصحراء الغربية",
+                  "الصحراء الشرقية"
+            ],
+            "answer": 0,
+            "explain": "وادي النيل والدلتا ومنخفض الفيوم هو أصغر الوحدات التضاريسية مساحة."
       },
       {
-        id: 6,
-        type: "اختر الإجابة الصحيحة",
-        question: "أكبر الوحدات التضاريسية في مصر من حيث المساحة ويغلب عليها المظهر الهضبي هي:",
-        options: [
-          "الصحراء الغربية",
-          "الصحراء الشرقية",
-          "شبه جزيرة سيناء",
-          "وادي النيل"
-        ],
-        answer: 0,
-        explain: "الصحراء الغربية هي أكبر الوحدات التضاريسية في مصر من حيث المساحة ويغلب عليها المظهر الهضبي."
+            "id": 6,
+            "type": "اختر الإجابة الصحيحة",
+            "question": "تكوّنت جبال البحر الأحمر بفعل:",
+            "options": [
+                  "الانكسارات",
+                  "حركة المياه",
+                  "حركة الهواء",
+                  "الالتواءات"
+            ],
+            "answer": 0,
+            "explain": "الانكسارات من العوامل الباطنية التي شكلت جبال البحر الأحمر."
       },
       {
-        id: 7,
-        type: "اختر الإجابة الصحيحة",
-        question: "تقع هضبة الجلف الكبير في جنوب الصحراء الغربية، بينما تقع هضبة مارمريكا في:",
-        options: [
-          "الشمال الغربي",
-          "الجنوب الشرقي",
-          "الشرق",
-          "الوسط"
-        ],
-        answer: 0,
-        explain: "من الهضاب في الصحراء الغربية: هضبة الجلف الكبير في الجنوب وهضبة مارمريكا في الشمال الغربي."
+            "id": 7,
+            "type": "اختر الإجابة الصحيحة",
+            "question": "يوجد في شبه جزيرة سيناء:",
+            "options": [
+                  "جبل سانت كاترين",
+                  "جبل شايب البنات",
+                  "هضبة الجلالة القبلية",
+                  "هضبة الجلالة البحرية"
+            ],
+            "answer": 0,
+            "explain": "جبل سانت كاترين وجبل موسى من جبال جنوب سيناء."
       },
       {
-        id: 8,
-        type: "اختر الإجابة الصحيحة",
-        question: "من أشهر الجبال في جنوب غرب الصحراء الغربية:",
-        options: [
-          "جبل العوينات",
-          "جبل شايب البنات",
-          "جبل سانت كاترين",
-          "جبل الحلال"
-        ],
-        answer: 0,
-        explain: "من أشهر الجبال في الصحراء الغربية جبل العوينات في الجنوب الغربي."
+            "id": 8,
+            "type": "أكمل الفراغ",
+            "mode": "fill",
+            "question": "توجد شمال الصحراء الشرقية هضبة ..........",
+            "accepted": [
+                  "المعازة",
+                  "معازة"
+            ],
+            "modelAnswer": "هضبة المعازة.",
+            "explain": "في الصحراء الشرقية: هضبة المعازة شمالًا، وهضبة العبابدة جنوبًا."
       },
       {
-        id: 9,
-        type: "اختر الإجابة الصحيحة",
-        question: "يُعد منخفض القطارة أكبر منخفضات الصحراء الغربية وهو نادر السكان، بينما تعمر الواحات (كسيوة والداخلة والخارجة والبحرية والفرافرة) لوجود:",
-        options: [
-          "المياه الجوفية والنشاط الزراعي",
-          "الجبال الوعرة فقط",
-          "الانفجارات البركانية فقط",
-          "السهول الساحلية الشمالية"
-        ],
-        answer: 0,
-        explain: "منخفض القطارة نادر السكان، بينما هناك منخفضات مأهولة بالسكان لوجود المياه الجوفية والنشاط الزراعي مثل سيوة والداخلة والخارجة والبحرية والفرافرة."
+            "id": 9,
+            "type": "أكمل الفراغ",
+            "mode": "fill",
+            "question": "أكبر منخفضات الصحراء الغربية مساحةً ونادر السكان هو منخفض ..........",
+            "accepted": [
+                  "القطارة",
+                  "قطارة"
+            ],
+            "modelAnswer": "منخفض القطارة.",
+            "explain": "يُعد منخفض القطارة أكبر منخفضات الصحراء الغربية وهو نادر السكان."
       },
       {
-        id: 10,
-        type: "اختر الإجابة الصحيحة",
-        question: "تُعد الصحراء الشرقية صحراء جبلية هضبية وغنية بالمعادن كالذهب، ويوجد بها:",
-        options: [
-          "حقول البترول والغاز الطبيعي",
-          "بحر الرمال العظيم",
-          "هضبة التيه",
-          "منخفض القطارة"
-        ],
-        answer: 0,
-        explain: "الصحراء الشرقية صحراء جبلية هضبية لكثرة الجبال والهضاب بها، وهي غنية بالمعادن كالذهب ويوجد بها حقول البترول والغاز الطبيعي."
+            "id": 10,
+            "type": "أجب عن السؤال",
+            "mode": "essay",
+            "question": "ما المقصود بالأودية الجافة؟",
+            "keywords": [
+                  "أودية",
+                  "المياه",
+                  "قديما",
+                  "جفت",
+                  "السيول"
+            ],
+            "modelAnswer": "هي أودية كانت تملؤها المياه قديمًا ثم جفت مثل وادي قنا، ويمكن استخدامها في تخزين المياه عند حدوث السيول.",
+            "explain": "تنتشر الأودية الجافة في الصحراء الشرقية وسيناء."
       },
       {
-        id: 11,
-        type: "اختر الإجابة الصحيحة",
-        question: "توجد في شمال الصحراء الشرقية هضبة المعازة، وفي جنوبها هضبة:",
-        options: [
-          "العبابدة",
-          "مارمريكا",
-          "الجلف الكبير",
-          "التيه"
-        ],
-        answer: 0,
-        explain: "من هضاب الصحراء الشرقية: هضبة المعازة في شمالها والعبابدة في جنوبها."
-      },
-      {
-        id: 12,
-        type: "اختر الإجابة الصحيحة",
-        question: "أعلى قمم سلسلة جبال البحر الأحمر في الصحراء الشرقية هي:",
-        options: [
-          "جبل شايب البنات",
-          "جبل موسى",
-          "جبل العوينات",
-          "جبل الحلال"
-        ],
-        answer: 0,
-        explain: "أشهر جبال الصحراء الشرقية سلسلة جبال البحر الأحمر وأعلى قممها جبل شايب البنات."
-      },
-      {
-        id: 13,
-        type: "اختر الإجابة الصحيحة",
-        question: "الأودية الجافة (مثل وادي قنا) هي أودية كانت تملؤها المياه قديماً ثم جفت، ويمكن استخدامها في:",
-        options: [
-          "تخزين المياه عند حدوث السيول",
-          "توليد الكهرباء من الرياح",
-          "زراعة الأرز في الدلتا",
-          "بناء السدود البحرية"
-        ],
-        answer: 0,
-        explain: "الأودية الجافة مثل وادي قنا كانت تملؤها المياه قديماً ثم جفت، ويمكن استخدامها في تخزين المياه عند حدوث السيول."
-      },
-      {
-        id: 14,
-        type: "اختر الإجابة الصحيحة",
-        question: "يتميز جنوب شبه جزيرة سيناء بوجود جبال وعرة مثل:",
-        options: [
-          "جبل سانت كاترين وجبل موسى",
-          "جبل العوينات وجبل شايب البنات",
-          "جبل الحلال وهضبة العبابدة",
-          "هضبة المعازة وهضبة مارمريكا"
-        ],
-        answer: 0,
-        explain: "يتميز جنوب شبه جزيرة سيناء بالجبال الوعرة مثل جبل سانت كاترين وجبل موسى."
-      },
-      {
-        id: 15,
-        type: "اختر الإجابة الصحيحة",
-        question: "في وسط شبه جزيرة سيناء تنتشر الهضاب مثل هضبة التيه ويقطعها بعض الأودية الجافة ومنها:",
-        options: [
-          "وادي العريش",
-          "وادي قنا",
-          "بحر الرمال العظيم",
-          "ترعة بحر يوسف"
-        ],
-        answer: 0,
-        explain: "في وسط شبه جزيرة سيناء تنتشر الهضاب مثل هضبة التيه ويقطعها بعض الأودية الجافة منها وادي العريش، وفي شمالها السهول الساحلية وجبل الحلال."
-      },
-      {
-        id: 16,
-        type: "اختر الإجابة الصحيحة",
-        question: "من العوامل الباطنية التي تحدث في باطن الأرض وساهمت في تشكيل جبال البحر الأحمر:",
-        options: [
-          "الانكسارات",
-          "التعرية الهوائية",
-          "التعرية المائية",
-          "ترسيب الطمي"
-        ],
-        answer: 0,
-        explain: "تُعد الانكسارات من العوامل الباطنية التي تحدث في باطن الأرض وساهمت في تشكيل جبال البحر الأحمر (إلى جانب الالتواءات من العوامل الباطنية)."
-      },
-      {
-        id: 17,
-        type: "اختر الإجابة الصحيحة",
-        question: "من العوامل الخارجية التي تحدث على سطح الأرض: التعرية بفعل الرياح التي شكلت الكثبان الرملية، والتعرية المائية التي شكلت:",
-        options: [
-          "وادي النيل والأودية الجافة",
-          "جبال البحر الأحمر",
-          "جبل سانت كاترين",
-          "هضبة الجلف الكبير"
-        ],
-        answer: 0,
-        explain: "التعرية بفعل الرياح شكلت الكثبان الرملية، والتعرية المائية شكلت وادي النيل والأودية الجافة."
-      },
-      {
-        id: 18,
-        type: "اختر الإجابة الصحيحة",
-        question: "تقع الصحراء البيضاء في واحة الفرافرة بمحافظة الوادي الجديد وتتميز بتكويناتها الصخرية الجيرية الفريدة بفعل الرياح، بينما الصحراء السوداء بالوادي الجديد يغطيها اللون الأسود بسبب:",
-        options: [
-          "بقايا الانفجارات البركانية التي جفت على مدى ملايين السنين",
-          "ترسيب الطمي عند المصب",
-          "المياه الجوفية العذبة",
-          "السهول الساحلية الشمالية"
-        ],
-        answer: 0,
-        explain: "الصحراء البيضاء تتميز بالتكوينات الصخرية الجيرية الفريدة بفعل الرياح وبقايا الكائنات، بينما الصحراء السوداء يغطيها اللون الأسود بسبب بقايا الانفجارات البركانية التي جفت عبر ملايين السنين."
-      },
-      {
-        id: 19,
-        type: "صواب أم خطأ",
-        question: "يمتد وادي النيل من حدود مصر الجنوبية حتى مدينة العريش.",
-        options: ["صواب", "خطأ"],
-        answer: 1,
-        explain: "العبارة خطأ؛ يمتد وادي النيل من الحدود الجنوبية لمصر حتى القاهرة."
-      },
-      {
-        id: 20,
-        type: "صواب أم خطأ",
-        question: "ساعد تنوع مظاهر السطح في مصر على تنوع الثروات الطبيعية وتعدد الأنشطة الاقتصادية.",
-        options: ["صواب", "خطأ"],
-        answer: 0,
-        explain: "العبارة صحيحة؛ ساعد تنوع مظاهر السطح في مصر على تنوع الثروات الطبيعية وتعدد الأنشطة الاقتصادية."
+            "id": 11,
+            "type": "أجب عن السؤال",
+            "mode": "essay",
+            "question": "بم تفسر: يُعد منخفض الفيوم بيئة زراعية رغم وقوعه في الصحراء الغربية؟",
+            "keywords": [
+                  "نهر النيل",
+                  "الطمي",
+                  "ترعة",
+                  "بحر يوسف"
+            ],
+            "modelAnswer": "لوصول مياه نهر النيل والطمي إليه عن طريق ترعة بحر يوسف.",
+            "explain": "هذا ما يميز منخفض الفيوم عن باقي منخفضات الصحراء الغربية."
       }
-    ];
-
-    let activeQuestions = [...ALL_QUESTIONS];
-    let missedQuestions = [];
-    let isRetryMode = false;
-    let currentIdx = 0;
-    let score = 0;
-    let answered = false;
-    let currentCorrectIdx = 0;
-
+];
+    let activeQuestions = [...ALL_QUESTIONS], missedQuestions = [], isRetryMode = false, currentIdx = 0, score = 0, answered = false, currentCorrectIdx = 0;
     const qCounterEl = document.getElementById("q-counter");
     const scoreLiveEl = document.getElementById("score-live");
     const progressFillEl = document.getElementById("progress-fill");
@@ -337,149 +240,167 @@
     const nextBtnEl = document.getElementById("next-btn");
     const retryWrongBtnEl = document.getElementById("retry-wrong-btn");
     const restartBtnEl = document.getElementById("restart-btn");
-
     const audioCorrect = document.getElementById("audio-correct");
     const audioWrong = document.getElementById("audio-wrong");
 
     function shuffleOptions(item) {
-      const indexed = item.options.map((text, idx) => ({
-        text,
-        isCorrect: idx === item.answer
-      }));
-
+      const indexed = item.options.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
       if (item.type === "صواب أم خطأ") {
         currentCorrectIdx = item.answer;
         return indexed;
       }
-
       for (let i = indexed.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
       }
-
-      currentCorrectIdx = indexed.findIndex((opt) => opt.isCorrect);
+      currentCorrectIdx = indexed.findIndex(o => o.isCorrect);
       return indexed;
     }
 
     function playFeedbackSound(isCorrect) {
       try {
-        const sound = isCorrect ? audioCorrect : audioWrong;
-        if (!sound) return;
-        sound.currentTime = 0;
-        const promise = sound.play();
-        if (promise && typeof promise.catch === "function") {
-          promise.catch(() => {});
-        }
+        const s = isCorrect ? audioCorrect : audioWrong;
+        if (!s) return;
+        s.currentTime = 0;
+        s.play()?.catch(() => {});
       } catch (_) {}
-    }
-
-    function addMissedQuestion(item) {
-      if (!missedQuestions.some((q) => q.id === item.id)) {
-        missedQuestions.push(item);
-      }
-    }
-
-    function removeMissedQuestion(item) {
-      missedQuestions = missedQuestions.filter((q) => q.id !== item.id);
     }
 
     function renderQuestion() {
       answered = false;
       const item = activeQuestions[currentIdx];
-      const prefix = isRetryMode ? "مراجعة الأخطاء • " : "";
-      qCounterEl.textContent = `${prefix}السؤال ${currentIdx + 1} من ${activeQuestions.length}`;
+      qCounterEl.textContent = `${isRetryMode ? "مراجعة الأخطاء • " : ""}السؤال ${currentIdx + 1} من ${activeQuestions.length}`;
       scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
       progressFillEl.style.width = `${(currentIdx / activeQuestions.length) * 100}%`;
-
       qTypeEl.textContent = item.type;
       qTextEl.textContent = item.question;
       feedbackBoxEl.className = "feedback-box";
       feedbackBoxEl.textContent = "";
       nextBtnEl.style.display = "none";
       nextBtnEl.textContent = currentIdx === activeQuestions.length - 1 ? "عرض النتيجة" : "السؤال التالي";
-
-      const preparedOptions = shuffleOptions(item);
       optionsListEl.innerHTML = "";
-      preparedOptions.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        btn.textContent = opt.text;
-        btn.addEventListener("click", () => handleSelectOption(idx, btn));
-        optionsListEl.appendChild(btn);
-      });
-    }
 
-    function handleSelectOption(selectedIdx, clickedBtn) {
-      if (answered) return;
-      answered = true;
-
-      const item = activeQuestions[currentIdx];
-      const allBtns = optionsListEl.querySelectorAll(".option-btn");
-      allBtns.forEach((b) => {
-        b.disabled = true;
-      });
-
-      const isRight = selectedIdx === currentCorrectIdx;
-      if (isRight) {
-        score += 1;
-        removeMissedQuestion(item);
-        scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
-        clickedBtn.classList.add("correct");
-        feedbackBoxEl.className = "feedback-box ok";
-        feedbackBoxEl.textContent = `إجابة صحيحة! ${item.explain}`;
-        playFeedbackSound(true);
-      } else {
-        addMissedQuestion(item);
-        clickedBtn.classList.add("wrong");
-        if (allBtns[currentCorrectIdx]) {
-          allBtns[currentCorrectIdx].classList.add("correct");
+      if (item.mode === "fill" || item.mode === "essay") {
+        const wrap = document.createElement("div");
+        wrap.className = "essay-box";
+        const inputEl = item.mode === "essay" ? document.createElement("textarea") : document.createElement("input");
+        if (item.mode === "essay") {
+          inputEl.className = "essay-textarea";
+          inputEl.placeholder = "اكتب إجابتك المقالية هنا...";
+        } else {
+          inputEl.type = "text";
+          inputEl.className = "essay-input";
+          inputEl.placeholder = "اكتب الكلمة المناسبة لإكمال الفراغ...";
         }
-        feedbackBoxEl.className = "feedback-box bad";
-        feedbackBoxEl.textContent = `إجابة غير صحيحة. ${item.explain}`;
-        playFeedbackSound(false);
+        const checkBtn = document.createElement("button");
+        checkBtn.type = "button";
+        checkBtn.className = "btn-next";
+        checkBtn.style.display = "inline-block";
+        checkBtn.textContent = "تحقق من الإجابة وعرض النموذج";
+        checkBtn.addEventListener("click", () => {
+          if (answered) return;
+          const val = (inputEl.value || "").trim();
+          if (!val) {
+            feedbackBoxEl.className = "feedback-box bad";
+            feedbackBoxEl.textContent = "من فضلك اكتب إجابة أولًا قبل التحقق.";
+            return;
+          }
+          answered = true;
+          inputEl.disabled = true;
+          checkBtn.disabled = true;
+          const norm = s => s.replace(/[ًٌٍَُِّْـ]/g, "").replace(/ة/g, "ه").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").toLowerCase();
+          const vNorm = norm(val);
+          let isOk = false;
+          if (item.mode === "fill" && Array.isArray(item.accepted)) {
+            isOk = item.accepted.some(a => vNorm.includes(norm(a)) || norm(a).includes(vNorm));
+          } else if (item.mode === "essay" && Array.isArray(item.keywords)) {
+            const hits = item.keywords.filter(k => vNorm.includes(norm(k))).length;
+            isOk = hits >= Math.max(1, Math.ceil(item.keywords.length * 0.4));
+          }
+          if (isOk) {
+            score += 1;
+            missedQuestions = missedQuestions.filter(q => q.id !== item.id);
+            scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
+            feedbackBoxEl.className = "feedback-box ok";
+            feedbackBoxEl.innerHTML = `إجابة موفقة! ${item.explain}<div class="model-answer"><strong>الإجابة النموذجية:</strong> ${item.modelAnswer}</div>`;
+            playFeedbackSound(true);
+          } else {
+            if (!missedQuestions.some(q => q.id === item.id)) missedQuestions.push(item);
+            feedbackBoxEl.className = "feedback-box bad";
+            feedbackBoxEl.innerHTML = `راجع إجابتك مع النموذج الآتي. ${item.explain}<div class="model-answer"><strong>الإجابة النموذجية:</strong> ${item.modelAnswer}</div>`;
+            playFeedbackSound(false);
+          }
+          progressFillEl.style.width = `${((currentIdx + 1) / activeQuestions.length) * 100}%`;
+          nextBtnEl.style.display = "inline-block";
+        });
+        wrap.appendChild(inputEl);
+        wrap.appendChild(checkBtn);
+        optionsListEl.appendChild(wrap);
+      } else {
+        const prepared = shuffleOptions(item);
+        prepared.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.textContent = opt.text;
+          btn.addEventListener("click", () => {
+            if (answered) return;
+            answered = true;
+            optionsListEl.querySelectorAll(".option-btn").forEach(b => b.disabled = true);
+            if (idx === currentCorrectIdx) {
+              score += 1;
+              missedQuestions = missedQuestions.filter(q => q.id !== item.id);
+              scoreLiveEl.textContent = `الدرجة: ${score} / ${activeQuestions.length}`;
+              btn.classList.add("correct");
+              feedbackBoxEl.className = "feedback-box ok";
+              feedbackBoxEl.textContent = `إجابة صحيحة! ${item.explain}`;
+              playFeedbackSound(true);
+            } else {
+              if (!missedQuestions.some(q => q.id === item.id)) missedQuestions.push(item);
+              btn.classList.add("wrong");
+              optionsListEl.querySelectorAll(".option-btn")[currentCorrectIdx]?.classList.add("correct");
+              feedbackBoxEl.className = "feedback-box bad";
+              feedbackBoxEl.textContent = `إجابة غير صحيحة. ${item.explain}`;
+              playFeedbackSound(false);
+            }
+            progressFillEl.style.width = `${((currentIdx + 1) / activeQuestions.length) * 100}%`;
+            nextBtnEl.style.display = "inline-block";
+          });
+          optionsListEl.appendChild(btn);
+        });
       }
-
-      progressFillEl.style.width = `${((currentIdx + 1) / activeQuestions.length) * 100}%`;
-      nextBtnEl.style.display = "inline-block";
     }
 
     function showResult() {
       if (window.HeroQuizProgress) {
-        const _score = typeof score !== "undefined" ? Number(score) : undefined;
-        const _total = typeof activeQuestions !== "undefined" && Array.isArray(activeQuestions)
-          ? activeQuestions.length
-          : (typeof ALL_QUESTIONS !== "undefined" && Array.isArray(ALL_QUESTIONS) ? ALL_QUESTIONS.length : undefined);
-        window.HeroQuizProgress.markCompleted({ score: _score, total: _total });
+        window.HeroQuizProgress.markCompleted({ score: Number(score), total: activeQuestions.length });
       }
-
       progressFillEl.style.width = "100%";
       questionViewEl.style.display = "none";
       resultBoxEl.style.display = "block";
-
       const total = activeQuestions.length;
       const pct = Math.round((score / total) * 100);
       document.getElementById("final-score").textContent = `${score}/${total}`;
       document.getElementById("final-percent").textContent = `${pct}%`;
-
-      const msgEl = document.getElementById("result-msg");
-      const subEl = document.getElementById("result-sub");
-
       if (missedQuestions.length > 0) {
         resultTagEl.textContent = isRetryMode ? "نتيجة مراجعة الأخطاء" : "نتيجة الاختبار";
         retryWrongBtnEl.style.display = "inline-block";
         retryWrongBtnEl.textContent = `إعادة الأسئلة الخاطئة (${missedQuestions.length})`;
-        msgEl.textContent = `أنهيت الجولة ولديك ${missedQuestions.length} ${missedQuestions.length === 1 ? "سؤال يحتاج لمراجعة" : "أسئلة تحتاج لمراجعة"}`;
-        subEl.textContent = "اضغط على «إعادة الأسئلة الخاطئة» للتدرب على الأسئلة التي أخطأت فيها فقط.";
+        document.getElementById("result-msg").textContent = `لديك ${missedQuestions.length} أسئلة تحتاج لمراجعة`;
+        document.getElementById("result-sub").textContent = "اضغط على «إعادة الأسئلة الخاطئة» للتدرب عليها.";
       } else {
         resultTagEl.textContent = "نتيجة ممتازة";
         retryWrongBtnEl.style.display = "none";
-        msgEl.textContent = "ممتاز جداً! أجبت على جميع الأسئلة بنجاح";
-        subEl.textContent = "لا توجد أسئلة متبقية للمراجعة في هذه الجولة.";
+        document.getElementById("result-msg").textContent = "ممتاز جدًا! أجبت على جميع الأسئلة بنجاح";
+        document.getElementById("result-sub").textContent = "لا توجد أسئلة متبقية للمراجعة.";
       }
     }
 
-    function startFullQuiz() {
+    nextBtnEl.addEventListener("click", () => {
+      currentIdx += 1;
+      currentIdx < activeQuestions.length ? renderQuestion() : showResult();
+    });
+    restartBtnEl.addEventListener("click", () => {
       isRetryMode = false;
       activeQuestions = [...ALL_QUESTIONS];
       missedQuestions = [];
@@ -488,9 +409,8 @@
       resultBoxEl.style.display = "none";
       questionViewEl.style.display = "block";
       renderQuestion();
-    }
-
-    function startWrongOnlyQuiz() {
+    });
+    retryWrongBtnEl.addEventListener("click", () => {
       if (!missedQuestions.length) return;
       isRetryMode = true;
       activeQuestions = [...missedQuestions];
@@ -500,24 +420,18 @@
       resultBoxEl.style.display = "none";
       questionViewEl.style.display = "block";
       renderQuestion();
-    }
-
-    nextBtnEl.addEventListener("click", () => {
-      currentIdx += 1;
-      if (currentIdx < activeQuestions.length) {
-        renderQuestion();
-      } else {
-        showResult();
-      }
     });
 
-    retryWrongBtnEl.addEventListener("click", startWrongOnlyQuiz);
-    restartBtnEl.addEventListener("click", startFullQuiz);
-
-    renderQuestion();
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        renderQuestion();
+      } catch (err) {
+        feedbackBoxEl.className = "feedback-box bad";
+        feedbackBoxEl.textContent = "تعذر تحميل السؤال: " + (err && err.message ? err.message : String(err));
+      }
+    });
   </script>
-  <script src="../../assets/quiz-theme.js" data-hq-theme-js="1"></script>
+  <script src="/HeroQuizzes/assets/quiz-theme.js"></script>
   <script src="../../quiz-progress.js"></script>
-                  <script src="../../assets/quiz-theme.js" data-hq-theme="1" defer></script>
 </body>
 </html>
